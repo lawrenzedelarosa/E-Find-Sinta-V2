@@ -124,7 +124,7 @@
         <Component class="Swing.RoundedButton" name="btnOSA">
           <Properties>
             <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="26" green="b5" red="d3" type="rgb"/>
+              <Color blue="26" green="a5" red="c3" type="rgb"/>
             </Property>
             <Property name="text" type="java.lang.String" value="OSA"/>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">

@@ -143,7 +143,7 @@ lblLogo.setIcon(
         btnGuard.setFont(new java.awt.Font("Segoe UI Black", 1, 28)); // NOI18N
         btnGuard.addActionListener(this::btnGuardActionPerformed);
 
-        btnOSA.setBackground(new java.awt.Color(211, 181, 38));
+        btnOSA.setBackground(new java.awt.Color(195, 165, 38));
         btnOSA.setText("OSA");
         btnOSA.setFont(new java.awt.Font("Segoe UI Black", 1, 28)); // NOI18N
         btnOSA.addActionListener(this::btnOSAActionPerformed);

@@ -50,15 +50,7 @@ lblLogo.setIcon(
     initComponents();
 
     this.currentUser = user;
-    System.out.println(
-    "Logged In As: "
-    + currentUser.getEmployeeId()
-);
-
-System.out.println(
-    "Role: "
-    + currentUser.getRole()
-);
+    
     lblWelcome.setText(
         "Welcome, " +
         user.getFullName());
@@ -192,7 +184,7 @@ lblBackground.setIcon(
         shadowLabel1.setFont(new java.awt.Font("Segoe UI", 1, 72)); // NOI18N
         getContentPane().add(shadowLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 120, 480, 90));
 
-        btnUnclaimed.setBackground(new java.awt.Color(211, 181, 38));
+        btnUnclaimed.setBackground(new java.awt.Color(195, 165, 38));
         btnUnclaimed.setForeground(new java.awt.Color(102, 0, 25));
         btnUnclaimed.setText("UNCLAIMED");
         btnUnclaimed.setFont(new java.awt.Font("Segoe UI Black", 1, 28)); // NOI18N
@@ -204,9 +196,10 @@ lblBackground.setIcon(
                 btnUnclaimedMouseExited(evt);
             }
         });
+        btnUnclaimed.addActionListener(this::btnUnclaimedActionPerformed);
         getContentPane().add(btnUnclaimed, new org.netbeans.lib.awtextra.AbsoluteConstraints(1010, 350, 260, 70));
 
-        btnFound.setBackground(new java.awt.Color(211, 181, 38));
+        btnFound.setBackground(new java.awt.Color(195, 165, 38));
         btnFound.setForeground(new java.awt.Color(102, 0, 25));
         btnFound.setText("FOUND");
         btnFound.setFont(new java.awt.Font("Segoe UI Black", 1, 28)); // NOI18N
@@ -218,9 +211,10 @@ lblBackground.setIcon(
                 btnFoundMouseExited(evt);
             }
         });
+        btnFound.addActionListener(this::btnFoundActionPerformed);
         getContentPane().add(btnFound, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 350, 260, 70));
 
-        btnClaim.setBackground(new java.awt.Color(211, 181, 38));
+        btnClaim.setBackground(new java.awt.Color(195, 165, 38));
         btnClaim.setForeground(new java.awt.Color(102, 0, 25));
         btnClaim.setText("CLAIM");
         btnClaim.setFont(new java.awt.Font("Segoe UI Black", 1, 28)); // NOI18N
@@ -232,6 +226,7 @@ lblBackground.setIcon(
                 btnClaimMouseExited(evt);
             }
         });
+        btnClaim.addActionListener(this::btnClaimActionPerformed);
         getContentPane().add(btnClaim, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 350, 260, 70));
 
         lblBackground.setBackground(new java.awt.Color(255, 255, 255));
@@ -239,31 +234,62 @@ lblBackground.setIcon(
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
+private final int HOVER_OFFSET = 5;
     private void btnFoundMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnFoundMouseEntered
-        btnFound.setBackground(new Color(235, 205, 50));        // TODO add your handling code here:
+        btnFound.setBackground(new Color(235, 205, 50));
+        btnFound.setLocation(
+        btnFound.getX(),
+        btnFound.getY() - HOVER_OFFSET
+);
+        // TODO add your handling code here:
     }//GEN-LAST:event_btnFoundMouseEntered
 
     private void btnFoundMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnFoundMouseExited
-        btnFound.setBackground(new Color(211, 181, 38));        // TODO add your handling code here:
+        btnFound.setBackground(new Color(211, 181, 38));
+        
+        btnFound.setLocation(
+        btnFound.getX(),
+        btnFound.getY() + HOVER_OFFSET
+);
+        // TODO add your handling code here:
     }//GEN-LAST:event_btnFoundMouseExited
 
     private void btnClaimMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnClaimMouseEntered
         btnClaim.setBackground(new Color(235, 205, 50));
+        
+        btnClaim.setLocation(
+        btnClaim.getX(),
+        btnClaim.getY() - HOVER_OFFSET
+);
 // TODO add your handling code here:
     }//GEN-LAST:event_btnClaimMouseEntered
 
     private void btnClaimMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnClaimMouseExited
         btnClaim.setBackground(new Color(211, 181, 38));
+        
+        btnClaim.setLocation(
+        btnClaim.getX(),
+        btnClaim.getY() + HOVER_OFFSET
+);
 // TODO add your handling code here:
     }//GEN-LAST:event_btnClaimMouseExited
 
     private void btnUnclaimedMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnUnclaimedMouseEntered
-        btnUnclaimed.setBackground(new Color(235, 205, 50));// TODO add your handling code here:
+        btnUnclaimed.setBackground(new Color(235, 205, 50));
+        btnUnclaimed.setLocation(
+        btnUnclaimed.getX(),
+        btnUnclaimed.getY() - HOVER_OFFSET
+);
+// TODO add your handling code here:
     }//GEN-LAST:event_btnUnclaimedMouseEntered
 
     private void btnUnclaimedMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnUnclaimedMouseExited
-        btnUnclaimed.setBackground(new Color(211, 181, 38));// TODO add your handling code here:
+        btnUnclaimed.setBackground(new Color(211, 181, 38));
+        btnUnclaimed.setLocation(
+        btnUnclaimed.getX(),
+        btnUnclaimed.getY() + HOVER_OFFSET
+);
+// TODO add your handling code here:
     }//GEN-LAST:event_btnUnclaimedMouseExited
 
     private void btnLogoutMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnLogoutMouseEntered
@@ -279,6 +305,34 @@ lblBackground.setIcon(
 
     this.dispose();         // TODO add your handling code here:
     }//GEN-LAST:event_btnLogoutActionPerformed
+
+    private void btnFoundActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFoundActionPerformed
+        CategoryForm category =
+        new CategoryForm(currentUser);
+
+        category.setVisible(true);
+
+        dispose();
+// TODO add your handling code here:
+    }//GEN-LAST:event_btnFoundActionPerformed
+
+    private void btnClaimActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClaimActionPerformed
+        ClaimCategoryForm category =
+        new ClaimCategoryForm(currentUser);
+
+        category.setVisible(true);
+
+        dispose();// TODO add your handling code here:
+    }//GEN-LAST:event_btnClaimActionPerformed
+
+    private void btnUnclaimedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUnclaimedActionPerformed
+        UnclaimedCategoryForm category =
+        new UnclaimedCategoryForm(currentUser);
+
+        category.setVisible(true);
+
+        dispose();// TODO add your handling code here:
+    }//GEN-LAST:event_btnUnclaimedActionPerformed
 
     /**
      * @param args the command line arguments
