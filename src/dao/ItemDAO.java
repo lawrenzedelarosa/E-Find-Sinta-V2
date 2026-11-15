@@ -17,22 +17,25 @@ public class ItemDAO {
     public boolean addItem(Item item) {
 
     String sql =
-        "INSERT INTO items (" +
-        "category," +
-        "item_name," +
-        "description," +
-        "color," +
-        "brand_model," +
-        "surrendered_by," +
-        "surrendered_student_id," +
-        "storage_location," +
-        "receiver," +
-        "date_found," +
-        "time_found," +
-        "location_found," +
-        "status," +
-        "reported_by" +
-        ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+    "INSERT INTO items (" +
+    "category," +
+    "item_name," +
+    "description," +
+    "color," +
+    "brand_model," +
+    "amount," +
+    "unique_identifier," +
+    "surrendered_by," +
+    "surrendered_student_id," +
+    "storage_location," +
+    "receiver," +
+    "image_path," +
+    "date_found," +
+    "time_found," +
+    "location_found," +
+    "status," +
+    "reported_by" +
+    ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
 
     try {
 
@@ -47,15 +50,24 @@ public class ItemDAO {
         pst.setString(3, item.getDescription());
         pst.setString(4, item.getColor());
         pst.setString(5, item.getBrandModel());
-        pst.setString(6, item.getSurrenderedBy());
-        pst.setString(7, item.getSurrenderedStudentId());
-        pst.setString(8, item.getStorageLocation());
-        pst.setString(9, item.getReceiver());
-        pst.setString(10, item.getDateFound());
-        pst.setString(11, item.getTimeFound());
-        pst.setString(12, item.getLocationFound());
-        pst.setString(13, item.getStatus());
-        pst.setInt(14, item.getReportedBy());
+
+        pst.setDouble(6, item.getAmount());
+
+        pst.setString(7, item.getUniqueIdentifier());
+
+        pst.setString(8, item.getSurrenderedBy());
+        pst.setString(9, item.getSurrenderedStudentId());
+        pst.setString(10, item.getStorageLocation());
+        pst.setString(11, item.getReceiver());
+
+        pst.setString(12, item.getImagePath());
+
+        pst.setString(13, item.getDateFound());
+        pst.setString(14, item.getTimeFound());
+        pst.setString(15, item.getLocationFound());
+        pst.setString(16, item.getStatus());
+
+        pst.setInt(17, item.getReportedBy());
 
         return pst.executeUpdate() > 0;
 

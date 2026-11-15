@@ -17,6 +17,11 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerDateModel;
 import javax.swing.JFileChooser;
 import java.io.File;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import javax.swing.JOptionPane;
+import dao.ItemDAO;
+import models.Item;
 public class FoundForm extends javax.swing.JFrame {
     private User currentUser;
     private String category;
@@ -175,28 +180,29 @@ btnBack.setIcon(
         lblBrand = new javax.swing.JLabel();
         txtBrand = new javax.swing.JTextField();
         lblUnique = new javax.swing.JLabel();
-        jTextField5 = new javax.swing.JTextField();
+        txtUniqueIdentifier = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
-        jTextField6 = new javax.swing.JTextField();
+        txtLocation = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
         jLabel15 = new javax.swing.JLabel();
-        jDateChooser1 = new com.toedter.calendar.JDateChooser();
+        jdcDate = new com.toedter.calendar.JDateChooser();
         txtAmount = new javax.swing.JTextField();
         spnTime = new javax.swing.JSpinner();
         jPanel6 = new javax.swing.JPanel();
         jPanel7 = new javax.swing.JPanel();
         shadowLabel3 = new Swing.ShadowLabel();
         jLabel9 = new javax.swing.JLabel();
-        jTextField8 = new javax.swing.JTextField();
+        txtDescription = new javax.swing.JTextField();
         jLabel10 = new javax.swing.JLabel();
-        jTextField9 = new javax.swing.JTextField();
+        txtSurrenderedBy = new javax.swing.JTextField();
         jLabel11 = new javax.swing.JLabel();
-        jTextField10 = new javax.swing.JTextField();
+        txtStorageLocation = new javax.swing.JTextField();
         jLabel12 = new javax.swing.JLabel();
-        jTextField11 = new javax.swing.JTextField();
+        txtStudentId = new javax.swing.JTextField();
         jLabel13 = new javax.swing.JLabel();
         btnChooseImage = new javax.swing.JButton();
         lblImageName = new javax.swing.JLabel();
+        btnsave = new Swing.RoundedButton();
         lblBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -308,13 +314,13 @@ btnBack.setIcon(
         lblUnique.setForeground(new java.awt.Color(102, 0, 25));
         lblUnique.setText("Unique identifier");
 
-        jTextField5.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        txtUniqueIdentifier.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         jLabel7.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(102, 0, 25));
         jLabel7.setText("Date");
 
-        jTextField6.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        txtLocation.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         jLabel8.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(102, 0, 25));
@@ -324,7 +330,7 @@ btnBack.setIcon(
         jLabel15.setForeground(new java.awt.Color(102, 0, 25));
         jLabel15.setText("Time");
 
-        jDateChooser1.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
+        jdcDate.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
 
         txtAmount.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         txtAmount.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -354,9 +360,9 @@ btnBack.setIcon(
                     .addComponent(txtItem)
                     .addComponent(txtColor)
                     .addComponent(txtBrand)
-                    .addComponent(jTextField5)
-                    .addComponent(jTextField6)
-                    .addComponent(jDateChooser1, javax.swing.GroupLayout.DEFAULT_SIZE, 505, Short.MAX_VALUE)
+                    .addComponent(txtUniqueIdentifier)
+                    .addComponent(txtLocation)
+                    .addComponent(jdcDate, javax.swing.GroupLayout.DEFAULT_SIZE, 505, Short.MAX_VALUE)
                     .addComponent(txtAmount)
                     .addComponent(spnTime))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -384,11 +390,11 @@ btnBack.setIcon(
                 .addGap(18, 18, 18)
                 .addComponent(lblUnique)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtUniqueIdentifier, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel7)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jDateChooser1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jdcDate, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel15)
                 .addGap(8, 8, 8)
@@ -396,7 +402,7 @@ btnBack.setIcon(
                 .addGap(18, 18, 18)
                 .addComponent(jLabel8)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField6, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtLocation, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 17, Short.MAX_VALUE))
         );
 
@@ -432,25 +438,25 @@ btnBack.setIcon(
         jLabel9.setForeground(new java.awt.Color(102, 0, 25));
         jLabel9.setText("Description");
 
-        jTextField8.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        txtDescription.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         jLabel10.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(102, 0, 25));
         jLabel10.setText("Person who surrendered");
 
-        jTextField9.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        txtSurrenderedBy.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         jLabel11.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         jLabel11.setForeground(new java.awt.Color(102, 0, 25));
         jLabel11.setText("Storage Location (Cabinet, Shelf, Box)");
 
-        jTextField10.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        txtStorageLocation.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         jLabel12.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         jLabel12.setForeground(new java.awt.Color(102, 0, 25));
         jLabel12.setText("Student ID");
 
-        jTextField11.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        txtStudentId.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         jLabel13.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         jLabel13.setForeground(new java.awt.Color(102, 0, 25));
@@ -459,7 +465,14 @@ btnBack.setIcon(
         btnChooseImage.setText("Choose Image");
         btnChooseImage.addActionListener(this::btnChooseImageActionPerformed);
 
+        lblImageName.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblImageName.setText("No image selected");
+
+        btnsave.setBackground(new java.awt.Color(102, 0, 25));
+        btnsave.setForeground(new java.awt.Color(195, 165, 38));
+        btnsave.setText("SAVE ITEM");
+        btnsave.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        btnsave.addActionListener(this::btnsaveActionPerformed);
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
         jPanel6.setLayout(jPanel6Layout);
@@ -473,16 +486,20 @@ btnBack.setIcon(
                     .addComponent(jLabel11)
                     .addComponent(jLabel10)
                     .addComponent(jLabel9)
-                    .addComponent(jTextField8, javax.swing.GroupLayout.DEFAULT_SIZE, 505, Short.MAX_VALUE)
-                    .addComponent(jTextField9)
-                    .addComponent(jTextField11)
-                    .addComponent(jTextField10)
+                    .addComponent(txtDescription, javax.swing.GroupLayout.DEFAULT_SIZE, 505, Short.MAX_VALUE)
+                    .addComponent(txtSurrenderedBy)
+                    .addComponent(txtStudentId)
+                    .addComponent(txtStorageLocation)
+                    .addComponent(jLabel13)
                     .addGroup(jPanel6Layout.createSequentialGroup()
                         .addComponent(btnChooseImage)
                         .addGap(18, 18, 18)
-                        .addComponent(lblImageName, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jLabel13))
+                        .addComponent(lblImageName, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(33, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel6Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnsave, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel6Layout.setVerticalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -491,26 +508,28 @@ btnBack.setIcon(
                 .addGap(28, 28, 28)
                 .addComponent(jLabel9)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField8, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtDescription, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel10)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField9, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtSurrenderedBy, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel12)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField11, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtStudentId, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(12, 12, 12)
                 .addComponent(jLabel11)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTextField10, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtStorageLocation, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel13)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnChooseImage)
                     .addComponent(lblImageName))
-                .addGap(0, 282, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 98, Short.MAX_VALUE)
+                .addComponent(btnsave, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(129, 129, 129))
         );
 
         getContentPane().add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(830, 100, 570, 760));
@@ -571,6 +590,193 @@ if(result == JFileChooser.APPROVE_OPTION){
 }// TODO add your handling code here:
     }//GEN-LAST:event_btnChooseImageActionPerformed
 
+    private void btnsaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnsaveActionPerformed
+        if(txtItem.getText().trim().isEmpty()){
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Please enter Item Name.");
+
+    return;
+}
+        if(txtDescription.getText().trim().isEmpty()){
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Please enter Description.");
+
+    return;
+}
+        if(txtLocation.getText().trim().isEmpty()){
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Please enter Location Found.");
+
+    return;
+}
+        if(jdcDate.getDate() == null){
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Please select Date Found.");
+
+    return;
+}
+        if(selectedImagePath == null){
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Please select an image.");
+
+    return;
+}
+        if(txtUniqueIdentifier.getText().trim().isEmpty()){
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Please enter Unique Identifier.");
+
+    return;
+}
+        if(txtSurrenderedBy.getText().trim().isEmpty()){
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Please enter the person who surrendered the item.");
+
+    return;
+}
+        if(txtStudentId.getText().trim().isEmpty()){
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Please enter Student ID.");
+
+    return;
+}
+        
+        if(txtStorageLocation.getText().trim().isEmpty()){
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Please enter Storage Location.");
+
+    return;
+}
+        
+        Item item = new Item();
+        
+        item.setCategory(category);
+
+item.setItemName(
+        txtItem.getText().trim());
+
+item.setDescription(
+        txtDescription.getText().trim());
+
+item.setLocationFound(
+        txtLocation.getText().trim());
+
+item.setSurrenderedBy(
+        txtSurrenderedBy.getText().trim());
+
+item.setSurrenderedStudentId(
+        txtStudentId.getText().trim());
+
+item.setStorageLocation(
+        txtStorageLocation.getText().trim());
+
+item.setStatus("Found");
+
+item.setReportedBy(
+        currentUser.getUserId());
+
+SimpleDateFormat sdf =
+        new SimpleDateFormat(
+                "yyyy-MM-dd");
+
+item.setDateFound(
+        sdf.format(
+                jdcDate.getDate()));
+
+Date time =
+        (Date) spnTime.getValue();
+
+SimpleDateFormat timeFormat =
+        new SimpleDateFormat(
+                "HH:mm:ss");
+
+item.setTimeFound(
+        timeFormat.format(time));
+
+item.setImagePath(
+        selectedImagePath);
+
+if(category.equals("Electronics")){
+
+    item.setColor(
+            txtColor.getText().trim());
+
+    item.setBrandModel(
+            txtBrand.getText().trim());
+
+    item.setUniqueIdentifier(
+            txtUniqueIdentifier.getText().trim());
+}
+
+if(category.equals("Documents")){
+
+    item.setUniqueIdentifier(
+            txtUniqueIdentifier.getText().trim());
+}
+
+if(category.equals("Personal Items")){
+
+    if(category.equals("Personal Items")
+        && txtAmount.getText().trim().isEmpty()){
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Please enter amount.");
+
+    return;
+}
+    item.setAmount(
+            Double.parseDouble(
+                    txtAmount.getText()));
+
+    item.setUniqueIdentifier(
+            txtUniqueIdentifier.getText().trim());
+    
+    item.setColor(
+        txtColor.getText().trim());
+}
+
+ItemDAO dao =
+        new ItemDAO();
+
+boolean success =
+        dao.addItem(item);
+
+if(success){
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Item saved successfully.");
+
+}
+else{
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Failed to save item.");
+}
+
+
+// TODO add your handling code here:
+    }//GEN-LAST:event_btnsaveActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -599,7 +805,7 @@ if(result == JFileChooser.APPROVE_OPTION){
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBack;
     private javax.swing.JButton btnChooseImage;
-    private com.toedter.calendar.JDateChooser jDateChooser1;
+    private Swing.RoundedButton btnsave;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
@@ -613,12 +819,7 @@ if(result == JFileChooser.APPROVE_OPTION){
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
-    private javax.swing.JTextField jTextField10;
-    private javax.swing.JTextField jTextField11;
-    private javax.swing.JTextField jTextField5;
-    private javax.swing.JTextField jTextField6;
-    private javax.swing.JTextField jTextField8;
-    private javax.swing.JTextField jTextField9;
+    private com.toedter.calendar.JDateChooser jdcDate;
     private javax.swing.JLabel lblAmount;
     private javax.swing.JLabel lblBackground;
     private javax.swing.JLabel lblBrand;
@@ -634,6 +835,12 @@ if(result == JFileChooser.APPROVE_OPTION){
     private javax.swing.JTextField txtAmount;
     private javax.swing.JTextField txtBrand;
     private javax.swing.JTextField txtColor;
+    private javax.swing.JTextField txtDescription;
     private javax.swing.JTextField txtItem;
+    private javax.swing.JTextField txtLocation;
+    private javax.swing.JTextField txtStorageLocation;
+    private javax.swing.JTextField txtStudentId;
+    private javax.swing.JTextField txtSurrenderedBy;
+    private javax.swing.JTextField txtUniqueIdentifier;
     // End of variables declaration//GEN-END:variables
 }
