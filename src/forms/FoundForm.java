@@ -371,7 +371,7 @@ btnBack.setIcon(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(28, 28, 28)
+                .addGap(30, 30, 30)
                 .addComponent(lblItem)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtItem, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -403,7 +403,7 @@ btnBack.setIcon(
                 .addComponent(jLabel8)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtLocation, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 17, Short.MAX_VALUE))
+                .addGap(0, 15, Short.MAX_VALUE))
         );
 
         getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 100, 570, 760));
@@ -591,31 +591,72 @@ if(result == JFileChooser.APPROVE_OPTION){
     }//GEN-LAST:event_btnChooseImageActionPerformed
 
     private void btnsaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnsaveActionPerformed
-        if(txtItem.getText().trim().isEmpty()){
+        // ITEM NAME
+if(txtItem.getText().trim().isEmpty()){
 
     JOptionPane.showMessageDialog(
             this,
             "Please enter Item Name.");
 
+    txtItem.requestFocus();
+
     return;
 }
-        if(txtDescription.getText().trim().isEmpty()){
+
+// COLOR
+if((category.equals("Electronics")
+        || category.equals("Personal Items"))
+        && txtColor.getText().trim().isEmpty()){
 
     JOptionPane.showMessageDialog(
             this,
-            "Please enter Description.");
+            "Please enter Color.");
+
+    txtColor.requestFocus();
 
     return;
 }
-        if(txtLocation.getText().trim().isEmpty()){
+
+// BRAND/MODEL
+if(category.equals("Electronics")
+        && txtBrand.getText().trim().isEmpty()){
 
     JOptionPane.showMessageDialog(
             this,
-            "Please enter Location Found.");
+            "Please enter Brand/Model.");
+
+    txtBrand.requestFocus();
 
     return;
 }
-        if(jdcDate.getDate() == null){
+
+// AMOUNT
+if(category.equals("Personal Items")
+        && txtAmount.getText().trim().isEmpty()){
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Please enter Amount.");
+
+    txtAmount.requestFocus();
+
+    return;
+}
+
+// UNIQUE IDENTIFIER
+if(txtUniqueIdentifier.getText().trim().isEmpty()){
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Please enter Unique Identifier.");
+
+    txtUniqueIdentifier.requestFocus();
+
+    return;
+}
+
+// DATE
+if(jdcDate.getDate() == null){
 
     JOptionPane.showMessageDialog(
             this,
@@ -623,44 +664,73 @@ if(result == JFileChooser.APPROVE_OPTION){
 
     return;
 }
-        if(selectedImagePath == null){
+
+// LOCATION
+if(txtLocation.getText().trim().isEmpty()){
 
     JOptionPane.showMessageDialog(
             this,
-            "Please select an image.");
+            "Please enter Location Found.");
+
+    txtLocation.requestFocus();
 
     return;
 }
-        if(txtUniqueIdentifier.getText().trim().isEmpty()){
+
+// DESCRIPTION
+if(txtDescription.getText().trim().isEmpty()){
 
     JOptionPane.showMessageDialog(
             this,
-            "Please enter Unique Identifier.");
+            "Please enter Description.");
+
+    txtDescription.requestFocus();
 
     return;
 }
-        if(txtSurrenderedBy.getText().trim().isEmpty()){
+
+// PERSON WHO SURRENDERED
+if(txtSurrenderedBy.getText().trim().isEmpty()){
 
     JOptionPane.showMessageDialog(
             this,
             "Please enter the person who surrendered the item.");
 
+    txtSurrenderedBy.requestFocus();
+
     return;
 }
-        if(txtStudentId.getText().trim().isEmpty()){
+
+// STUDENT ID
+if(txtStudentId.getText().trim().isEmpty()){
 
     JOptionPane.showMessageDialog(
             this,
             "Please enter Student ID.");
 
+    txtStudentId.requestFocus();
+
     return;
 }
-        
-        if(txtStorageLocation.getText().trim().isEmpty()){
+
+// STORAGE LOCATION
+if(txtStorageLocation.getText().trim().isEmpty()){
 
     JOptionPane.showMessageDialog(
             this,
             "Please enter Storage Location.");
+
+    txtStorageLocation.requestFocus();
+
+    return;
+}
+
+// IMAGE
+if(selectedImagePath == null){
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Please select an image.");
 
     return;
 }
@@ -733,15 +803,7 @@ if(category.equals("Documents")){
 
 if(category.equals("Personal Items")){
 
-    if(category.equals("Personal Items")
-        && txtAmount.getText().trim().isEmpty()){
-
-    JOptionPane.showMessageDialog(
-            this,
-            "Please enter amount.");
-
-    return;
-}
+    
     item.setAmount(
             Double.parseDouble(
                     txtAmount.getText()));
@@ -764,6 +826,15 @@ if(success){
     JOptionPane.showMessageDialog(
             this,
             "Item saved successfully.");
+
+    SintaPointsCategoryForm sinta =
+            new SintaPointsCategoryForm(
+        currentUser,
+        item);
+
+    sinta.setVisible(true);
+
+    dispose();
 
 }
 else{
