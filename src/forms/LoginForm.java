@@ -62,7 +62,7 @@ revalidate();
         
         
         ImageIcon icon = new ImageIcon(
-        getClass().getResource("/images/logo.png"));
+        getClass().getResource("/images/logol.png"));
 
 Image img = icon.getImage();
 
@@ -132,7 +132,7 @@ lblLogo.setIcon(
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1540, 70));
 
-        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logol.png"))); // NOI18N
         lblLogo.setPreferredSize(new java.awt.Dimension(200, 200));
         getContentPane().add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 190, 190, 180));
 

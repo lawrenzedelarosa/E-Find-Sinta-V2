@@ -331,15 +331,34 @@ lblPersonal.setIcon(
     }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnElectronicsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnElectronicsActionPerformed
-        // TODO add your handling code here:
+        FoundForm foundForm =
+        new FoundForm(
+                currentUser,
+                "Electronics");
+
+foundForm.setVisible(true);
+dispose();
+// TODO add your handling code here:
     }//GEN-LAST:event_btnElectronicsActionPerformed
 
     private void btnDocumentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDocumentsActionPerformed
-        // TODO add your handling code here:
+        FoundForm foundForm =
+        new FoundForm(
+                currentUser,
+                "Documents");
+
+foundForm.setVisible(true);
+dispose();// TODO add your handling code here:
     }//GEN-LAST:event_btnDocumentsActionPerformed
 
     private void btnPersonalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPersonalActionPerformed
-        // TODO add your handling code here:
+        FoundForm foundForm =
+        new FoundForm(
+                currentUser,
+                "Personal Items");
+
+foundForm.setVisible(true);
+dispose();// TODO add your handling code here:
     }//GEN-LAST:event_btnPersonalActionPerformed
 private final int HOVER_OFFSET = 5;
     private void btnElectronicsMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnElectronicsMouseEntered

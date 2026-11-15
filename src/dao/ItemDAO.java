@@ -8,6 +8,61 @@ package dao;
  *
  * @author Lawrenze
  */
+import database.DBConnection;
+import models.Item;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
 public class ItemDAO {
-    
+    public boolean addItem(Item item) {
+
+    String sql =
+        "INSERT INTO items (" +
+        "category," +
+        "item_name," +
+        "description," +
+        "color," +
+        "brand_model," +
+        "surrendered_by," +
+        "surrendered_student_id," +
+        "storage_location," +
+        "receiver," +
+        "date_found," +
+        "time_found," +
+        "location_found," +
+        "status," +
+        "reported_by" +
+        ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+
+    try {
+
+        Connection con =
+            DBConnection.connect();
+
+        PreparedStatement pst =
+            con.prepareStatement(sql);
+
+        pst.setString(1, item.getCategory());
+        pst.setString(2, item.getItemName());
+        pst.setString(3, item.getDescription());
+        pst.setString(4, item.getColor());
+        pst.setString(5, item.getBrandModel());
+        pst.setString(6, item.getSurrenderedBy());
+        pst.setString(7, item.getSurrenderedStudentId());
+        pst.setString(8, item.getStorageLocation());
+        pst.setString(9, item.getReceiver());
+        pst.setString(10, item.getDateFound());
+        pst.setString(11, item.getTimeFound());
+        pst.setString(12, item.getLocationFound());
+        pst.setString(13, item.getStatus());
+        pst.setInt(14, item.getReportedBy());
+
+        return pst.executeUpdate() > 0;
+
+    } catch (Exception e) {
+
+        e.printStackTrace();
+        return false;
+    }
+}
 }
