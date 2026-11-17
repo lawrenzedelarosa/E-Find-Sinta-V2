@@ -13,8 +13,11 @@ import models.Item;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+
+import java.sql.ResultSet;
+import java.sql.Statement;
 public class ItemDAO {
-    public boolean addItem(Item item) {
+    public int addItem(Item item) {
 
     String sql =
     "INSERT INTO items (" +
@@ -43,7 +46,9 @@ public class ItemDAO {
             DBConnection.connect();
 
         PreparedStatement pst =
-            con.prepareStatement(sql);
+        con.prepareStatement(
+                sql,
+                Statement.RETURN_GENERATED_KEYS);
 
         pst.setString(1, item.getCategory());
         pst.setString(2, item.getItemName());
@@ -69,12 +74,26 @@ public class ItemDAO {
 
         pst.setInt(17, item.getReportedBy());
 
-        return pst.executeUpdate() > 0;
+        int rowsAffected =
+        pst.executeUpdate();
+
+if(rowsAffected > 0){
+
+    ResultSet rs =
+            pst.getGeneratedKeys();
+
+    if(rs.next()){
+
+        return rs.getInt(1);
+    }
+}
+
+return -1;
 
     } catch (Exception e) {
 
         e.printStackTrace();
-        return false;
+        return -1;
     }
 }
 }

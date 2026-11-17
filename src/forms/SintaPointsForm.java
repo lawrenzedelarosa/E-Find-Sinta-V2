@@ -8,8 +8,12 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Image;
 import javax.swing.ImageIcon;
+import javax.swing.JOptionPane;
+
 import models.User;
 import models.Item;
+import models.SintaPoint;
+import dao.SintaPointDAO;
 
 /**
  *
@@ -18,6 +22,7 @@ import models.Item;
 public class SintaPointsForm extends javax.swing.JFrame {
     private User currentUser;
     private Item item;
+    private String rewardCategory;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(SintaPointsForm.class.getName());
 
     /**
@@ -39,6 +44,9 @@ public class SintaPointsForm extends javax.swing.JFrame {
     initComponents();
 
     this.currentUser = user;
+    this.item = item;
+    this.rewardCategory = rewardCategory;
+    
     lblWelcome.setText(
         "Welcome, " +
         user.getFullName());
@@ -61,7 +69,7 @@ public class SintaPointsForm extends javax.swing.JFrame {
         
         lblItemPoints.setText(
         String.valueOf(
-                calculatePoints()));
+                calculatePoints(item.getCategory())));
 }
     
     /**
@@ -113,21 +121,68 @@ lblLogo.setIcon(
         new ImageIcon(scaledlogo));
         }
     
-    private int calculatePoints() {
+    private int calculatePoints(
+        String category) {
 
-    if(item.getCategory()
-            .equals("Electronics")) {
-
+    if(category.equals("Electronics"))
         return 30;
-    }
 
-    if(item.getCategory()
-            .equals("Documents")) {
-
+    if(category.equals("Documents"))
         return 20;
-    }
 
     return 15;
+}
+    private void saveSintaPoints() {
+
+    SintaPoint point =
+            new SintaPoint();
+
+    point.setStudentName(
+            item.getSurrenderedBy());
+
+    point.setStudentId(
+            item.getSurrenderedStudentId());
+
+    point.setItemId(
+            item.getItemId());
+
+    point.setPointsAwarded(
+            calculatePoints(item.getCategory()));
+
+    point.setRedemptionCategory(
+            rewardCategory);
+
+    point.setDateAwarded(
+            java.time.LocalDate
+                    .now()
+                    .toString());
+
+    SintaPointDAO dao =
+            new SintaPointDAO();
+
+    boolean success =
+            dao.addSintaPoint(point);
+
+    if(success){
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Sinta Points saved successfully.");
+
+        DashboardForm dashboard =
+                new DashboardForm(
+                        currentUser);
+
+        dashboard.setVisible(true);
+
+        dispose();
+
+    } else {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Failed to save Sinta Points.");
+    }
 }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -151,6 +206,7 @@ lblLogo.setIcon(
         lblItemFound = new javax.swing.JLabel();
         lblItemPoints = new javax.swing.JLabel();
         lblLogo = new javax.swing.JLabel();
+        btnsave = new Swing.RoundedButton();
         lblBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -234,7 +290,7 @@ lblLogo.setIcon(
                 .addContainerGap(15, Short.MAX_VALUE))
         );
 
-        jPanel3.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+        jPanel3.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 570, -1));
 
         lblRewardCategory.setBackground(new java.awt.Color(255, 255, 255));
         lblRewardCategory.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
@@ -307,6 +363,13 @@ lblLogo.setIcon(
 
         getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 90, 570, 530));
 
+        btnsave.setBackground(new java.awt.Color(102, 0, 25));
+        btnsave.setForeground(new java.awt.Color(195, 165, 38));
+        btnsave.setText("CONFIRM REWARD");
+        btnsave.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        btnsave.addActionListener(this::btnsaveActionPerformed);
+        getContentPane().add(btnsave, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 660, -1, -1));
+
         lblBackground.setBackground(new java.awt.Color(255, 255, 255));
         getContentPane().add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 1540, 820));
 
@@ -318,13 +381,20 @@ lblLogo.setIcon(
     }//GEN-LAST:event_btnBackMouseEntered
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        
         SintaPointsCategoryForm sinta =
-        new SintaPointsCategoryForm(currentUser);
+        new SintaPointsCategoryForm(currentUser, item);
 
         sinta.setVisible(true);
 
         dispose();  // TODO add your handling code here:
     }//GEN-LAST:event_btnBackActionPerformed
+
+    private void btnsaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnsaveActionPerformed
+        saveSintaPoints();
+        
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnsaveActionPerformed
 
     /**
      * @param args the command line arguments
@@ -353,6 +423,7 @@ lblLogo.setIcon(
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBack;
+    private Swing.RoundedButton btnsave;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;

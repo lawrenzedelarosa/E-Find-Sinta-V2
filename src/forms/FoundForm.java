@@ -591,7 +591,7 @@ if(result == JFileChooser.APPROVE_OPTION){
     }//GEN-LAST:event_btnChooseImageActionPerformed
 
     private void btnsaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnsaveActionPerformed
-        // ITEM NAME
+                // ITEM NAME
 if(txtItem.getText().trim().isEmpty()){
 
     JOptionPane.showMessageDialog(
@@ -818,11 +818,17 @@ if(category.equals("Personal Items")){
 ItemDAO dao =
         new ItemDAO();
 
-boolean success =
+int itemId =
         dao.addItem(item);
 
-if(success){
+item.setItemId(itemId);
 
+if(itemId != -1){
+
+    System.out.println(
+        "Generated Item ID: "
+        + itemId);
+    
     JOptionPane.showMessageDialog(
             this,
             "Item saved successfully.");

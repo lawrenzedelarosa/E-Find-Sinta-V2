@@ -41,6 +41,7 @@ public class SintaPointsCategoryForm extends javax.swing.JFrame {
     initComponents();
 
     this.currentUser = user;
+    this.item = item;
     lblWelcome.setText(
         "Welcome, " +
         user.getFullName());
@@ -527,36 +528,42 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_pnlFoodMouseExited
 
     private void pnlPrintMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlPrintMouseClicked
+        SintaPointsForm pointsForm =
         new SintaPointsForm(
-        currentUser,
-        item,
-        "Printing Credits");
-        
-        SintaPointsForm.setVisible(true);
+                currentUser,
+                item,
+                "Printing Credits");
 
-    dispose();
+pointsForm.setVisible(true);
+
+dispose();  
 // TODO add your handling code here:
     }//GEN-LAST:event_pnlPrintMouseClicked
 
     private void pnlSchoolMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlSchoolMouseClicked
         // TODO add your handling code here:
+        
+        SintaPointsForm pointsForm =
         new SintaPointsForm(
-        currentUser,
-        item,
-        "School Supplies");
-        SintaPointsForm.setVisible(true);
+                currentUser,
+                item,
+                "School Supplies");
 
-    dispose();
+pointsForm.setVisible(true);
+
+dispose();
     }//GEN-LAST:event_pnlSchoolMouseClicked
 
     private void pnlFoodMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlFoodMouseClicked
+        SintaPointsForm pointsForm =
         new SintaPointsForm(
-        currentUser,
-        item,
-        "Food/Drink Voucher");
-SintaPointsForm.setVisible(true);
+                currentUser,
+                item,
+                "Food/Drink Voucher");
 
-    dispose();
+        pointsForm.setVisible(true);
+
+dispose();
 // TODO add your handling code here:
     }//GEN-LAST:event_pnlFoodMouseClicked
 
