@@ -372,7 +372,15 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnElectronicsMouseExited
 
     private void btnElectronicsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnElectronicsActionPerformed
-        // TODO add your handling code here:
+        UnclaimedForm unclaimed =
+        new UnclaimedForm(
+                currentUser,
+                "Electronics");
+
+        unclaimed.setVisible(true);
+        dispose();
+
+// TODO add your handling code here:
     }//GEN-LAST:event_btnElectronicsActionPerformed
 
     private void btnDocumentsMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnDocumentsMouseEntered
@@ -410,7 +418,15 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnDocumentsMouseExited
 
     private void btnDocumentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDocumentsActionPerformed
-        // TODO add your handling code here:
+        UnclaimedForm unclaimed =
+        new UnclaimedForm(
+                currentUser,
+                "Documents");
+
+        unclaimed.setVisible(true);
+        dispose();
+
+// TODO add your handling code here:
     }//GEN-LAST:event_btnDocumentsActionPerformed
 
     private void btnPersonalMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnPersonalMouseEntered
@@ -448,7 +464,15 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnPersonalMouseExited
 
     private void btnPersonalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPersonalActionPerformed
-        // TODO add your handling code here:
+        UnclaimedForm unclaimed =
+        new UnclaimedForm(
+                currentUser,
+                "Personal Items");
+
+        unclaimed.setVisible(true);
+        dispose();
+
+// TODO add your handling code here:
     }//GEN-LAST:event_btnPersonalActionPerformed
 
     /**

@@ -15,6 +15,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 
 import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.sql.ResultSet;
 import java.sql.Statement;
 public class ItemDAO {
     public int addItem(Item item) {
@@ -95,5 +97,65 @@ return -1;
         e.printStackTrace();
         return -1;
     }
+}
+    
+    public ArrayList<Item> getItemsByCategory(
+        String category) {
+
+    ArrayList<Item> items =
+            new ArrayList<>();
+
+    String sql =
+            "SELECT * FROM items " +
+            "WHERE category = ?";
+
+    try {
+
+        Connection con =
+                DBConnection.connect();
+
+        PreparedStatement pst =
+                con.prepareStatement(sql);
+
+        pst.setString(1, category);
+
+        ResultSet rs =
+                pst.executeQuery();
+
+        while(rs.next()) {
+
+            Item item =
+                    new Item();
+
+            item.setItemId(
+                    rs.getInt("item_id"));
+
+            item.setCategory(
+                    rs.getString("category"));
+
+            item.setItemName(
+                    rs.getString("item_name"));
+
+            item.setDescription(
+                    rs.getString("description"));
+
+            item.setImagePath(
+                    rs.getString("image_path"));
+
+            item.setDateFound(
+                    rs.getString("date_found"));
+
+            item.setStatus(
+                    rs.getString("status"));
+
+            items.add(item);
+        }
+
+    } catch(Exception e) {
+
+        e.printStackTrace();
+    }
+
+    return items;
 }
 }
