@@ -365,7 +365,15 @@ lblPersonal.setIcon(
     }//GEN-LAST:event_btnElectronicsMouseExited
 
     private void btnElectronicsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnElectronicsActionPerformed
-        // TODO add your handling code here:
+        ClaimItemsForm claimItem =
+        new ClaimItemsForm(
+                currentUser,
+                "Electronics");
+
+claimItem.setVisible(true);
+dispose();
+
+// TODO add your handling code here:
     }//GEN-LAST:event_btnElectronicsActionPerformed
 
     private void btnDocumentsMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnDocumentsMouseEntered
@@ -403,7 +411,15 @@ lblPersonal.setIcon(
     }//GEN-LAST:event_btnDocumentsMouseExited
 
     private void btnDocumentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDocumentsActionPerformed
-        // TODO add your handling code here:
+        ClaimItemsForm claimItem =
+        new ClaimItemsForm(
+                currentUser,
+                "Documents");
+
+claimItem.setVisible(true);
+dispose();
+
+// TODO add your handling code here:
     }//GEN-LAST:event_btnDocumentsActionPerformed
 
     private void btnPersonalMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnPersonalMouseEntered
@@ -441,7 +457,15 @@ lblPersonal.setIcon(
     }//GEN-LAST:event_btnPersonalMouseExited
 
     private void btnPersonalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPersonalActionPerformed
-        // TODO add your handling code here:
+        ClaimItemsForm claimItem =
+        new ClaimItemsForm(
+                currentUser,
+                "Personal Items");
+
+claimItem.setVisible(true);
+dispose();
+
+// TODO add your handling code here:
     }//GEN-LAST:event_btnPersonalActionPerformed
 private final int HOVER_OFFSET = 5;
     /**

@@ -591,7 +591,7 @@ btnBack.setIcon(
 
         lblImageName.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblImageName.setText("No image selected");
-        getContentPane().add(lblImageName, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 550, 172, -1));
+        getContentPane().add(lblImageName, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 550, 450, -1));
 
         lblBackground.setBackground(new java.awt.Color(255, 255, 255));
         getContentPane().add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 1540, 820));

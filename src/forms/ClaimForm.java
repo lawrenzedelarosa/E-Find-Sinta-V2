@@ -11,6 +11,14 @@ import java.awt.Color;
 import java.awt.Cursor;
 import javax.swing.JFileChooser;
 import java.io.File;
+import javax.swing.JSpinner;
+import javax.swing.SpinnerDateModel;
+import models.Item;
+import models.Claim;
+import dao.ClaimDAO;
+import javax.swing.JOptionPane;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 /**
  *
@@ -18,8 +26,10 @@ import java.io.File;
  */
 public class ClaimForm extends javax.swing.JFrame {
     private User currentUser;
+    private Item item;
     private String category;
-    private String selectedImagePath;
+    private String studentIdImagePath;
+    private String proofImagePath;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ClaimForm.class.getName());
 
     /**
@@ -33,12 +43,31 @@ public class ClaimForm extends javax.swing.JFrame {
         setback();
     }
 
-    public ClaimForm(User user, String category) {
+    public ClaimForm(User user, Item item) {
         initComponents();
+        
+        this.currentUser = user;
+        this.item = item;
+        this.category = item.getCategory();
+        
         getContentPane().setBackground(new java.awt.Color(255, 255, 255));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
         setBackgroundImage();
         setback();
+        
+        SpinnerDateModel model = new SpinnerDateModel();
+
+spnTime.setModel(model);
+
+JSpinner.DateEditor editor =
+        new JSpinner.DateEditor(
+                spnTime,
+                "hh:mm a");
+
+spnTime.setEditor(editor);
+
+lblItemName.setText(
+            item.getItemName());
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -86,9 +115,6 @@ btnBack.setIcon(
         jPanel4 = new javax.swing.JPanel();
         shadowLabel1 = new Swing.ShadowLabel();
         lblItem = new javax.swing.JLabel();
-        txtItem = new javax.swing.JTextField();
-        lblUnique = new javax.swing.JLabel();
-        txtUniqueIdentifier = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
         txtLocation = new javax.swing.JTextField();
         jLabel8 = new javax.swing.JLabel();
@@ -96,9 +122,13 @@ btnBack.setIcon(
         jdcDate = new com.toedter.calendar.JDateChooser();
         spnTime = new javax.swing.JSpinner();
         jLabel12 = new javax.swing.JLabel();
-        txtStudentId = new javax.swing.JTextField();
         jLabel9 = new javax.swing.JLabel();
         txtDescription = new javax.swing.JTextField();
+        lblItemName = new javax.swing.JLabel();
+        jLabel14 = new javax.swing.JLabel();
+        txtClaimantName = new javax.swing.JTextField();
+        btnImageID = new javax.swing.JButton();
+        lblImageId = new javax.swing.JLabel();
         jPanel6 = new javax.swing.JPanel();
         jPanel7 = new javax.swing.JPanel();
         shadowLabel3 = new Swing.ShadowLabel();
@@ -195,27 +225,19 @@ btnBack.setIcon(
         lblItem.setForeground(new java.awt.Color(102, 0, 25));
         lblItem.setText("Item name");
 
-        txtItem.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-
-        lblUnique.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblUnique.setForeground(new java.awt.Color(102, 0, 25));
-        lblUnique.setText("Unique identifier");
-
-        txtUniqueIdentifier.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-
         jLabel7.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(102, 0, 25));
-        jLabel7.setText("Date");
+        jLabel7.setText("Date lost");
 
         txtLocation.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         jLabel8.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(102, 0, 25));
-        jLabel8.setText("Location");
+        jLabel8.setText("Where they believe they lost it");
 
         jLabel15.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         jLabel15.setForeground(new java.awt.Color(102, 0, 25));
-        jLabel15.setText("Time");
+        jLabel15.setText("Time lost");
 
         jdcDate.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
 
@@ -223,62 +245,85 @@ btnBack.setIcon(
 
         jLabel12.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         jLabel12.setForeground(new java.awt.Color(102, 0, 25));
-        jLabel12.setText("Student ID");
-
-        txtStudentId.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel12.setText("Student ID/Government ID");
 
         jLabel9.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(102, 0, 25));
-        jLabel9.setText("Description");
+        jLabel9.setText("Description of the Item");
 
         txtDescription.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+
+        lblItemName.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
+        lblItemName.setText("Item Name");
+        lblItemName.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+
+        jLabel14.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        jLabel14.setForeground(new java.awt.Color(102, 0, 25));
+        jLabel14.setText("Claimant Name");
+
+        txtClaimantName.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+
+        btnImageID.setText("Choose Image");
+        btnImageID.addActionListener(this::btnImageIDActionPerformed);
+
+        lblImageId.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblImageId.setText("No image selected");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel4, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addGap(32, 32, 32)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(txtDescription, javax.swing.GroupLayout.DEFAULT_SIZE, 505, Short.MAX_VALUE)
-                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(txtStudentId, javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(txtUniqueIdentifier, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 505, Short.MAX_VALUE)
-                        .addComponent(jLabel9, javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(jLabel12, javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(jLabel15, javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(jLabel8, javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(jLabel7, javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(lblUnique, javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(lblItem, javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(txtItem, javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(txtLocation, javax.swing.GroupLayout.Alignment.LEADING)
-                        .addComponent(jdcDate, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 505, Short.MAX_VALUE)
-                        .addComponent(spnTime, javax.swing.GroupLayout.Alignment.LEADING)))
-                .addContainerGap(33, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(btnImageID)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(lblImageId, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(jLabel14)
+                        .addComponent(txtDescription)
+                        .addComponent(jLabel9)
+                        .addComponent(jLabel12)
+                        .addComponent(jLabel15)
+                        .addComponent(jLabel8)
+                        .addComponent(jLabel7)
+                        .addComponent(lblItem)
+                        .addComponent(txtLocation)
+                        .addComponent(jdcDate, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(spnTime)
+                        .addComponent(lblItemName, javax.swing.GroupLayout.DEFAULT_SIZE, 505, Short.MAX_VALUE)
+                        .addComponent(txtClaimantName)))
+                .addGap(27, 27, 27))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(33, 33, 33)
-                .addComponent(jLabel12)
+                .addGap(32, 32, 32)
+                .addComponent(jLabel14)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtStudentId, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtClaimantName, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel12)
+                .addGap(7, 7, 7)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnImageID)
+                    .addComponent(lblImageId))
+                .addGap(18, 18, 18)
                 .addComponent(lblItem)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtItem, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblItemName, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addComponent(jLabel9)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtDescription, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(lblUnique)
+                .addComponent(jLabel8)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtUniqueIdentifier, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(txtLocation, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
                 .addComponent(jLabel7)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jdcDate, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -286,11 +331,7 @@ btnBack.setIcon(
                 .addComponent(jLabel15)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(spnTime, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel8)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtLocation, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 109, Short.MAX_VALUE))
+                .addContainerGap())
         );
 
         getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 100, 570, 760));
@@ -323,7 +364,7 @@ btnBack.setIcon(
 
         jLabel13.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         jLabel13.setForeground(new java.awt.Color(102, 0, 25));
-        jLabel13.setText("Attach Image");
+        jLabel13.setText("Proof of Ownership");
 
         btnChooseImage.setText("Choose Image");
         btnChooseImage.addActionListener(this::btnChooseImageActionPerformed);
@@ -404,7 +445,7 @@ btnBack.setIcon(
             File selectedFile =
             chooser.getSelectedFile();
 
-            selectedImagePath =
+            proofImagePath =
             selectedFile.getAbsolutePath();
 
             lblImageName.setText(
@@ -413,10 +454,158 @@ btnBack.setIcon(
     }//GEN-LAST:event_btnChooseImageActionPerformed
 
     private void btnsaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnsaveActionPerformed
-       
+        if(txtClaimantName.getText().trim().isEmpty()){
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Please enter Claimant Name.");
+
+        txtClaimantName.requestFocus();
+        return;
+    }
+
+    if(studentIdImagePath == null){
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Please upload Student ID/Government ID.");
+
+        return;
+    }
+
+    if(txtDescription.getText().trim().isEmpty()){
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Please enter Item Description.");
+
+        txtDescription.requestFocus();
+        return;
+    }
+
+    if(txtLocation.getText().trim().isEmpty()){
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Please enter where the item was lost.");
+
+        txtLocation.requestFocus();
+        return;
+    }
+
+    if(jdcDate.getDate() == null){
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Please select Date Lost.");
+
+        return;
+    }
+
+    if(proofImagePath == null){
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Please upload Proof of Ownership.");
+
+        return;
+    }
+
+    Claim claim = new Claim();
+
+    claim.setItemId(
+            item.getItemId());
+
+    claim.setClaimantName(
+            txtClaimantName.getText().trim());
+
+    claim.setStudentIdImage(
+            studentIdImagePath);
+
+    claim.setProofImage(
+            proofImagePath);
+
+    claim.setItemDescription(
+            txtDescription.getText().trim());
+
+    claim.setLocationLost(
+            txtLocation.getText().trim());
+
+    SimpleDateFormat sdf =
+            new SimpleDateFormat(
+                    "yyyy-MM-dd");
+
+    claim.setDateLost(
+            sdf.format(
+                    jdcDate.getDate()));
+
+    Date time =
+            (Date) spnTime.getValue();
+
+    SimpleDateFormat tf =
+            new SimpleDateFormat(
+                    "HH:mm:ss");
+
+    claim.setTimeLost(
+            tf.format(time));
+
+    claim.setClaimStatus(
+            "Approved");
+
+    ClaimDAO dao =
+            new ClaimDAO();
+
+    boolean success =
+            dao.addClaim(claim);
+
+    if(success){
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Claim submitted successfully.");
+
+        ClaimReceiptForm receipt =
+        new ClaimReceiptForm(
+                currentUser,
+                item,
+                claim);
+
+receipt.setVisible(true);
+
+dispose();
+
+    } else {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Failed to submit claim.");
+    }
+
         
         // TODO add your handling code here:
     }//GEN-LAST:event_btnsaveActionPerformed
+
+    private void btnImageIDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnImageIDActionPerformed
+        JFileChooser chooser =
+        new JFileChooser();
+
+        int result =
+        chooser.showOpenDialog(this);
+
+        if(result == JFileChooser.APPROVE_OPTION){
+
+            File selectedFile =
+            chooser.getSelectedFile();
+
+            studentIdImagePath =
+            selectedFile.getAbsolutePath();
+
+            lblImageId.setText(
+                selectedFile.getName());
+
+
+        }// TODO add your handling code here:
+    }//GEN-LAST:event_btnImageIDActionPerformed
 
     /**
      * @param args the command line arguments
@@ -446,9 +635,11 @@ btnBack.setIcon(
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBack;
     private javax.swing.JButton btnChooseImage;
+    private javax.swing.JButton btnImageID;
     private Swing.RoundedButton btnsave;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
@@ -461,17 +652,16 @@ btnBack.setIcon(
     private com.toedter.calendar.JDateChooser jdcDate;
     private javax.swing.JLabel lblBackground;
     private javax.swing.JLabel lblCategory;
+    private javax.swing.JLabel lblImageId;
     private javax.swing.JLabel lblImageName;
     private javax.swing.JLabel lblItem;
-    private javax.swing.JLabel lblUnique;
+    private javax.swing.JLabel lblItemName;
     private javax.swing.JLabel lblWelcome;
     private Swing.ShadowLabel shadowLabel1;
     private Swing.ShadowLabel shadowLabel3;
     private javax.swing.JSpinner spnTime;
+    private javax.swing.JTextField txtClaimantName;
     private javax.swing.JTextField txtDescription;
-    private javax.swing.JTextField txtItem;
     private javax.swing.JTextField txtLocation;
-    private javax.swing.JTextField txtStudentId;
-    private javax.swing.JTextField txtUniqueIdentifier;
     // End of variables declaration//GEN-END:variables
 }
