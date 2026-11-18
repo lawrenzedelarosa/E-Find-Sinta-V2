@@ -151,8 +151,14 @@ public class UnclaimedForm extends javax.swing.JFrame {
                 public void mouseClicked(
                         MouseEvent e) {
 
-                    System.out.println(
-                            item.getItemId());
+                    ItemDetailsForm details =
+        new ItemDetailsForm(
+                currentUser,
+                item);
+
+details.setVisible(true);
+
+dispose();
                 }
             });
 

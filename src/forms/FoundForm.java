@@ -439,6 +439,7 @@ btnBack.setIcon(
         jLabel9.setText("Description");
 
         txtDescription.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        txtDescription.addActionListener(this::txtDescriptionActionPerformed);
 
         jLabel10.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(102, 0, 25));
@@ -853,6 +854,10 @@ else{
 
 // TODO add your handling code here:
     }//GEN-LAST:event_btnsaveActionPerformed
+
+    private void txtDescriptionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDescriptionActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtDescriptionActionPerformed
 
     /**
      * @param args the command line arguments

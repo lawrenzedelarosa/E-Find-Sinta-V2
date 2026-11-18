@@ -124,32 +124,66 @@ return -1;
 
         while(rs.next()) {
 
-            Item item =
-                    new Item();
+    Item item =
+            new Item();
 
-            item.setItemId(
-                    rs.getInt("item_id"));
+    item.setItemId(
+            rs.getInt("item_id"));
 
-            item.setCategory(
-                    rs.getString("category"));
+    item.setCategory(
+            rs.getString("category"));
 
-            item.setItemName(
-                    rs.getString("item_name"));
+    item.setItemName(
+            rs.getString("item_name"));
 
-            item.setDescription(
-                    rs.getString("description"));
+    item.setDescription(
+            rs.getString("description"));
 
-            item.setImagePath(
-                    rs.getString("image_path"));
+    item.setColor(
+            rs.getString("color"));
 
-            item.setDateFound(
-                    rs.getString("date_found"));
+    item.setBrandModel(
+            rs.getString("brand_model"));
 
-            item.setStatus(
-                    rs.getString("status"));
+    item.setAmount(
+            rs.getDouble("amount"));
 
-            items.add(item);
-        }
+    item.setUniqueIdentifier(
+            rs.getString("unique_identifier"));
+
+    item.setSurrenderedBy(
+            rs.getString("surrendered_by"));
+
+    item.setSurrenderedStudentId(
+            rs.getString(
+                    "surrendered_student_id"));
+
+    item.setStorageLocation(
+            rs.getString("storage_location"));
+
+    item.setReceiver(
+            rs.getString("receiver"));
+
+    item.setImagePath(
+            rs.getString("image_path"));
+
+    item.setDateFound(
+            rs.getString("date_found"));
+
+    item.setTimeFound(
+            rs.getString("time_found"));
+
+    item.setLocationFound(
+            rs.getString("location_found"));
+
+    item.setStatus(
+            rs.getString("status"));
+
+    item.setReportedBy(
+            rs.getInt("reported_by"));
+
+    items.add(item);
+}
 
     } catch(Exception e) {
 
@@ -157,5 +191,89 @@ return -1;
     }
 
     return items;
+}
+    
+    public boolean updateItem(Item item) {
+
+    String sql =
+        "UPDATE items SET " +
+        "item_name = ?, " +
+        "description = ?, " +
+        "category = ?, " +
+        "color = ?, " +
+        "brand_model = ?, " +
+        "amount = ?, " +
+        "unique_identifier = ?, " +
+        "surrendered_by = ?, " +
+        "surrendered_student_id = ?, " +
+        "storage_location = ?, " +
+        "image_path = ?, " +
+        "date_found = ?, " +
+        "time_found = ?, " +
+        "location_found = ? " +
+        "WHERE item_id = ?";
+
+    try {
+
+        Connection con =
+                DBConnection.connect();
+
+        PreparedStatement pst =
+                con.prepareStatement(sql);
+
+        pst.setString(1, item.getItemName());
+        pst.setString(2, item.getDescription());
+        pst.setString(3, item.getCategory());
+        pst.setString(4, item.getColor());
+        pst.setString(5, item.getBrandModel());
+
+        pst.setDouble(6, item.getAmount());
+
+        pst.setString(7, item.getUniqueIdentifier());
+        pst.setString(8, item.getSurrenderedBy());
+        pst.setString(9, item.getSurrenderedStudentId());
+        pst.setString(10, item.getStorageLocation());
+
+        pst.setString(11, item.getImagePath());
+
+        pst.setString(12, item.getDateFound());
+        pst.setString(13, item.getTimeFound());
+        pst.setString(14, item.getLocationFound());
+
+        pst.setInt(15, item.getItemId());
+
+        return pst.executeUpdate() > 0;
+
+    } catch(Exception e) {
+
+        e.printStackTrace();
+        return false;
+    }
+}
+    
+    public boolean deleteItem(
+        int itemId) {
+
+    String sql =
+            "DELETE FROM items " +
+            "WHERE item_id = ?";
+
+    try {
+
+        Connection con =
+                DBConnection.connect();
+
+        PreparedStatement pst =
+                con.prepareStatement(sql);
+
+        pst.setInt(1, itemId);
+
+        return pst.executeUpdate() > 0;
+
+    } catch(Exception e) {
+
+        e.printStackTrace();
+        return false;
+    }
 }
 }
