@@ -65,6 +65,13 @@ spnTime.setEditor(editor);
         setBackgroundImage();
         setback();
         applyCategoryRules();
+        
+        btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnChooseImage.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnsave.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        jdcDate.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        spnTime.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        
         SpinnerDateModel model = new SpinnerDateModel();
 
 spnTime.setModel(model);
@@ -366,27 +373,27 @@ btnBack.setIcon(
                 .addComponent(lblBrand)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtBrand, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(12, 12, 12)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblAmount)
-                .addGap(9, 9, 9)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtAmount, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblUnique)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtUniqueIdentifier, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel7)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jdcDate, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jdcDate, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel15)
-                .addGap(8, 8, 8)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(spnTime, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel8)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtLocation, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 15, Short.MAX_VALUE))
+                .addGap(0, 32, Short.MAX_VALUE))
         );
 
         getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 100, 570, 760));
@@ -456,6 +463,14 @@ btnBack.setIcon(
         btnsave.setForeground(new java.awt.Color(195, 165, 38));
         btnsave.setText("SAVE ITEM");
         btnsave.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        btnsave.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btnsaveMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btnsaveMouseExited(evt);
+            }
+        });
         btnsave.addActionListener(this::btnsaveActionPerformed);
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
@@ -841,6 +856,24 @@ else{
     private void txtDescriptionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDescriptionActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtDescriptionActionPerformed
+private final int HOVER_OFFSET = 5;
+    private void btnsaveMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnsaveMouseEntered
+        btnsave.setBackground(new Color(130, 0, 30));
+        btnsave.setLocation(
+        btnsave.getX(),
+        btnsave.getY() - HOVER_OFFSET
+);
+// TODO add your handling code here:
+    }//GEN-LAST:event_btnsaveMouseEntered
+
+    private void btnsaveMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnsaveMouseExited
+        btnsave.setBackground(new Color(102, 0, 25));
+        btnsave.setLocation(
+        btnsave.getX(),
+        btnsave.getY() + HOVER_OFFSET
+);
+// TODO add your handling code here:
+    }//GEN-LAST:event_btnsaveMouseExited
 
     /**
      * @param args the command line arguments

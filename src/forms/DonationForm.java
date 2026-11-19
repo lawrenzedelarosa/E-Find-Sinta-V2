@@ -28,6 +28,7 @@ import dao.ItemDAO;
 public class DonationForm extends javax.swing.JFrame {
     private User currentUser;
     private Item item;
+    private Donation donation;  
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DonationForm.class.getName());
 
     /**
@@ -42,10 +43,11 @@ public class DonationForm extends javax.swing.JFrame {
         setback();
     }
 
-    public DonationForm(User user, Item item) {
+    public DonationForm(User user, Item item, Donation donation) {
         initComponents();
         this.currentUser = user;
         this.item = item;
+        this.donation = donation;
         
         getContentPane().setBackground(new java.awt.Color(255, 255, 255));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
@@ -54,12 +56,17 @@ public class DonationForm extends javax.swing.JFrame {
         setback();
         loadDonationDetails();
         
+        btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnDonate.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        
         if(item.getStatus().equals("Donated")) {
 
         txtRemarks.setEditable(false);
 
         btnDonate.setVisible(false);
-}
+}else{
+            btnNotDonated.setVisible(false);
+        }
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -199,6 +206,7 @@ lblDonationDate.setText(
         jLabel1 = new javax.swing.JLabel();
         btnBack = new javax.swing.JButton();
         btnDonate = new Swing.RoundedButton();
+        btnNotDonated = new Swing.RoundedButton();
         lblBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -346,8 +354,31 @@ lblDonationDate.setText(
         btnDonate.setForeground(new java.awt.Color(195, 165, 38));
         btnDonate.setText("DONATE ITEM");
         btnDonate.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        btnDonate.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btnDonateMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btnDonateMouseExited(evt);
+            }
+        });
         btnDonate.addActionListener(this::btnDonateActionPerformed);
         getContentPane().add(btnDonate, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 740, -1, -1));
+
+        btnNotDonated.setBackground(new java.awt.Color(102, 0, 25));
+        btnNotDonated.setForeground(new java.awt.Color(195, 165, 38));
+        btnNotDonated.setText("NOT DONATED");
+        btnNotDonated.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        btnNotDonated.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btnNotDonatedMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btnNotDonatedMouseExited(evt);
+            }
+        });
+        btnNotDonated.addActionListener(this::btnNotDonatedActionPerformed);
+        getContentPane().add(btnNotDonated, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 740, -1, -1));
 
         lblBackground.setBackground(new java.awt.Color(255, 255, 255));
         getContentPane().add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 1540, 820));
@@ -356,6 +387,19 @@ lblDonationDate.setText(
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnDonateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDonateActionPerformed
+        
+        if(txtRemarks.getText().trim().isEmpty()){
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Please enter Remarks.");
+
+    txtRemarks.requestFocus();
+
+    return;
+}
+        
+        
         Donation donation =
         new Donation();
 
@@ -419,6 +463,88 @@ dispose();
 
         dispose();  // TODO add your handling code here:
     }//GEN-LAST:event_btnBackActionPerformed
+private final int HOVER_OFFSET = 5;
+    private void btnDonateMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnDonateMouseEntered
+        btnDonate.setBackground(new Color(130, 0, 30));
+        btnDonate.setLocation(
+        btnDonate.getX(),
+        btnDonate.getY() - HOVER_OFFSET
+);// TODO add your handling code here:
+    }//GEN-LAST:event_btnDonateMouseEntered
+
+    private void btnDonateMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnDonateMouseExited
+        btnDonate.setBackground(new Color(102, 0, 25));
+        btnDonate.setLocation(
+        btnDonate.getX(),
+        btnDonate.getY() + HOVER_OFFSET
+);// TODO add your handling code here:
+    }//GEN-LAST:event_btnDonateMouseExited
+
+    private void btnNotDonatedMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnNotDonatedMouseEntered
+        btnNotDonated.setBackground(new Color(130, 0, 30));
+        btnNotDonated.setLocation(
+        btnNotDonated.getX(),
+        btnNotDonated.getY() - HOVER_OFFSET
+);// TODO add your handling code here:
+    }//GEN-LAST:event_btnNotDonatedMouseEntered
+
+    private void btnNotDonatedMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnNotDonatedMouseExited
+        btnNotDonated.setBackground(new Color(102, 0, 25));
+        btnNotDonated.setLocation(
+        btnNotDonated.getX(),
+        btnNotDonated.getY() + HOVER_OFFSET
+);// TODO add your handling code here:
+    }//GEN-LAST:event_btnNotDonatedMouseExited
+
+    private void btnNotDonatedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNotDonatedActionPerformed
+        int confirm =
+            JOptionPane.showConfirmDialog(
+                    this,
+                    "Are you sure this item has not been donated?",
+                    "Confirm Not Donated",
+                    JOptionPane.YES_NO_OPTION);
+
+    if(confirm == JOptionPane.YES_OPTION) {
+
+        DonationDAO donationDAO =
+                new DonationDAO();
+
+        boolean success =
+                donationDAO.deleteDonate(
+                        donation.getDonationId());
+
+        if(success) {
+
+            ItemDAO itemDAO =
+                    new ItemDAO();
+
+            itemDAO.updateItemStatus(
+                    item.getItemId(),
+                    "Found");
+            
+            item.setStatus("Found");
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Donation record removed successfully.");
+
+            DonationItemForm claimed =
+                    new DonationItemForm(
+                            currentUser);
+
+            claimed.setVisible(true);
+
+            dispose();
+
+        } else {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Failed to remove donation.");
+        }
+    }
+// TODO add your handling code here:
+    }//GEN-LAST:event_btnNotDonatedActionPerformed
 
     /**
      * @param args the command line arguments
@@ -448,6 +574,7 @@ dispose();
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBack;
     private Swing.RoundedButton btnDonate;
+    private Swing.RoundedButton btnNotDonated;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel3;

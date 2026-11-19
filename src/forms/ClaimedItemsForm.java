@@ -76,6 +76,7 @@ public class ClaimedItemsForm extends javax.swing.JFrame {
         setback();
         loadItems();
         
+        btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
         jScrollPane1.setOpaque(false);
         jScrollPane1.getViewport().setOpaque(false);
         jScrollPane1.setViewportBorder(null);

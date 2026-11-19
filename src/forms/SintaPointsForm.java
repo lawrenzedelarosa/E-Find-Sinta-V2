@@ -55,6 +55,7 @@ public class SintaPointsForm extends javax.swing.JFrame {
         setback();
         setlogo();
         btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnsave.setCursor(new Cursor(Cursor.HAND_CURSOR));
         
         lblStudentName.setText(
         item.getSurrenderedBy());
@@ -353,6 +354,14 @@ lblLogo.setIcon(
         btnsave.setForeground(new java.awt.Color(195, 165, 38));
         btnsave.setText("CONFIRM REWARD");
         btnsave.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        btnsave.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btnsaveMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btnsaveMouseExited(evt);
+            }
+        });
         btnsave.addActionListener(this::btnsaveActionPerformed);
         getContentPane().add(btnsave, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 660, -1, -1));
 
@@ -381,6 +390,22 @@ lblLogo.setIcon(
         
         // TODO add your handling code here:
     }//GEN-LAST:event_btnsaveActionPerformed
+private final int HOVER_OFFSET = 5;
+    private void btnsaveMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnsaveMouseEntered
+        btnsave.setBackground(new Color(130, 0, 30));
+        btnsave.setLocation(
+        btnsave.getX(),
+        btnsave.getY() - HOVER_OFFSET
+);// TODO add your handling code here:
+    }//GEN-LAST:event_btnsaveMouseEntered
+
+    private void btnsaveMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnsaveMouseExited
+        btnsave.setBackground(new Color(102, 0, 25));
+        btnsave.setLocation(
+        btnsave.getX(),
+        btnsave.getY() + HOVER_OFFSET
+);// TODO add your handling code here:
+    }//GEN-LAST:event_btnsaveMouseExited
 
     /**
      * @param args the command line arguments

@@ -202,7 +202,6 @@ return -1;
     String sql =
     "SELECT * FROM items " +
     "WHERE status <> 'Claimed' " +
-    "AND status <> 'Donated' " +
     "AND DATEDIFF(CURDATE(), date_found) >= 105";
 
     try {
@@ -378,21 +377,42 @@ return -1;
     public boolean deleteItem(
         int itemId) {
 
-    String sql =
-            "DELETE FROM items " +
-            "WHERE item_id = ?";
-
     try {
 
         Connection con =
                 DBConnection.connect();
 
-        PreparedStatement pst =
-                con.prepareStatement(sql);
+        PreparedStatement pst1 =
+                con.prepareStatement(
+                        "DELETE FROM sinta_points WHERE item_id = ?");
 
-        pst.setInt(1, itemId);
+        pst1.setInt(1, itemId);
 
-        return pst.executeUpdate() > 0;
+        pst1.executeUpdate();
+
+        PreparedStatement pst2 =
+                con.prepareStatement(
+                        "DELETE FROM claims WHERE item_id = ?");
+
+        pst2.setInt(1, itemId);
+
+        pst2.executeUpdate();
+
+        PreparedStatement pst3 =
+                con.prepareStatement(
+                        "DELETE FROM donations WHERE item_id = ?");
+
+        pst3.setInt(1, itemId);
+
+        pst3.executeUpdate();
+
+        PreparedStatement pst4 =
+                con.prepareStatement(
+                        "DELETE FROM items WHERE item_id = ?");
+
+        pst4.setInt(1, itemId);
+
+        return pst4.executeUpdate() > 0;
 
     } catch(Exception e) {
 
@@ -497,6 +517,35 @@ return -1;
     return 0;
 }
     
-    
+    public int getTotalDonatedItems() {
+
+    String sql =
+            "SELECT COUNT(*) " +
+            "FROM items " +
+            "WHERE status = 'Donated'";
+
+    try {
+
+        Connection con =
+                DBConnection.connect();
+
+        PreparedStatement pst =
+                con.prepareStatement(sql);
+
+        ResultSet rs =
+                pst.executeQuery();
+
+        if(rs.next()) {
+
+            return rs.getInt(1);
+        }
+
+    } catch(Exception e) {
+
+        e.printStackTrace();
+    }
+
+    return 0;
+}
 }
 

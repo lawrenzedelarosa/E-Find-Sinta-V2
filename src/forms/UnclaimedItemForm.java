@@ -29,17 +29,18 @@ import javax.swing.ImageIcon;
 import java.awt.FlowLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.io.File;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-public class UnclaimedForm extends javax.swing.JFrame {
+public class UnclaimedItemForm extends javax.swing.JFrame {
     private User currentUser;
     private String category;
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(UnclaimedForm.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(UnclaimedItemForm.class.getName());
 
     /**
      * Creates new form UnclaimedForm
      */
-    public UnclaimedForm() {
+    public UnclaimedItemForm() {
         initComponents();
         getContentPane().setBackground(new java.awt.Color(255, 255, 255));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
@@ -54,7 +55,7 @@ public class UnclaimedForm extends javax.swing.JFrame {
 
     }
     
-    public UnclaimedForm(User user, String category) {
+    public UnclaimedItemForm(User user, String category) {
         initComponents();
         
         this.currentUser = user;
@@ -75,6 +76,7 @@ public class UnclaimedForm extends javax.swing.JFrame {
         setback();
         loadItems();
         
+        btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
         jScrollPane1.setOpaque(false);
         jScrollPane1.getViewport().setOpaque(false);
         jScrollPane1.setViewportBorder(null);
@@ -103,29 +105,48 @@ public class UnclaimedForm extends javax.swing.JFrame {
     JLabel lblImage =
         new JLabel();
 
-    lblImage.setPreferredSize(
-        new Dimension(220, 180));
-    
-    if(item.getImagePath() != null
-        && !item.getImagePath().isEmpty()) {
+    ImageIcon icon;
 
-    ImageIcon icon =
+try {
+
+    if(item.getImagePath() != null
+            && !item.getImagePath().isEmpty()
+            && new File(
+                    item.getImagePath())
+                    .exists()) {
+
+        icon =
             new ImageIcon(
                     item.getImagePath());
 
-    Image img =
-            icon.getImage();
+    } else {
 
-    Image scaledImg =
-            img.getScaledInstance(
-                    220,
-                    180,
-                    Image.SCALE_SMOOTH);
-
-    lblImage.setIcon(
+        icon =
             new ImageIcon(
-                    scaledImg));
-}   
+                getClass().getResource(
+                    "/images/imagefallback.png"));
+    }
+
+} catch(Exception e) {
+
+    icon =
+        new ImageIcon(
+            getClass().getResource(
+                "/images/imagefallback.png"));
+}
+
+    Image img =
+        icon.getImage();
+
+Image scaledImg =
+        img.getScaledInstance(
+                220,
+                180,
+                Image.SCALE_SMOOTH);
+
+lblImage.setIcon(
+        new ImageIcon(
+                scaledImg));
     
     JLabel lblName =
         new JLabel(
@@ -435,7 +456,7 @@ btnBack.setIcon(
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new UnclaimedForm().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new UnclaimedItemForm().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

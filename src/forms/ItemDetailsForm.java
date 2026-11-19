@@ -16,6 +16,8 @@ import javax.swing.JFileChooser;
 import java.io.File;
 import models.Item;
 import dao.ItemDAO;
+import java.awt.Color;
+import java.awt.Cursor;
 
 /**
  *
@@ -62,7 +64,13 @@ spnTime.setEditor(editor);
         setBackgroundImage();
         setback();
         
-         
+        btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnChooseImage.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnSave.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnDelete.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        jdcDate.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        spnTime.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        cmbCategory.setCursor(new Cursor(Cursor.HAND_CURSOR));
         
         
         
@@ -366,6 +374,14 @@ btnBack.setIcon(
         btnDelete.setForeground(new java.awt.Color(195, 165, 38));
         btnDelete.setText("DELETE ITEM");
         btnDelete.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        btnDelete.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btnDeleteMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btnDeleteMouseExited(evt);
+            }
+        });
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
         getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 710, -1, -1));
 
@@ -373,6 +389,14 @@ btnBack.setIcon(
         btnSave.setForeground(new java.awt.Color(195, 165, 38));
         btnSave.setText("SAVE EDIT");
         btnSave.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        btnSave.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btnSaveMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btnSaveMouseExited(evt);
+            }
+        });
         btnSave.addActionListener(this::btnSaveActionPerformed);
         getContentPane().add(btnSave, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 640, -1, -1));
 
@@ -604,8 +628,8 @@ btnBack.setIcon(
     }//GEN-LAST:event_btnBackMouseEntered
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
-        UnclaimedForm category =
-        new UnclaimedForm(currentUser, this.category);
+        UnclaimedItemForm category =
+        new UnclaimedItemForm(currentUser, this.category);
 
         category.setVisible(true);
 
@@ -635,8 +659,8 @@ btnBack.setIcon(
                 this,
                 "Item deleted successfully.");
 
-        UnclaimedForm form =
-                new UnclaimedForm(
+        UnclaimedItemForm form =
+                new UnclaimedItemForm(
                         currentUser,
                         category);
 
@@ -869,8 +893,8 @@ boolean success =
 
 if(success){
 
-    UnclaimedForm form =
-        new UnclaimedForm(
+    UnclaimedItemForm form =
+        new UnclaimedItemForm(
                 currentUser,
                 updatedItem.getCategory());
 
@@ -940,6 +964,38 @@ dispose();
 
 // TODO add your handling code here:
     }//GEN-LAST:event_cmbCategoryActionPerformed
+private final int HOVER_OFFSET = 5;
+    private void btnSaveMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnSaveMouseEntered
+        btnSave.setBackground(new Color(130, 0, 30));
+        btnSave.setLocation(
+        btnSave.getX(),
+        btnSave.getY() - HOVER_OFFSET
+);// TODO add your handling code here:
+    }//GEN-LAST:event_btnSaveMouseEntered
+
+    private void btnSaveMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnSaveMouseExited
+        btnSave.setBackground(new Color(102, 0, 25));
+        btnSave.setLocation(
+        btnSave.getX(),
+        btnSave.getY() + HOVER_OFFSET
+);// TODO add your handling code here:
+    }//GEN-LAST:event_btnSaveMouseExited
+
+    private void btnDeleteMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnDeleteMouseEntered
+        btnDelete.setBackground(new Color(130, 0, 30));
+        btnDelete.setLocation(
+        btnDelete.getX(),
+        btnDelete.getY() - HOVER_OFFSET
+);// TODO add your handling code here:
+    }//GEN-LAST:event_btnDeleteMouseEntered
+
+    private void btnDeleteMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnDeleteMouseExited
+        btnDelete.setBackground(new Color(102, 0, 25));
+        btnDelete.setLocation(
+        btnDelete.getX(),
+        btnDelete.getY() + HOVER_OFFSET
+);// TODO add your handling code here:
+    }//GEN-LAST:event_btnDeleteMouseExited
 
     /**
      * @param args the command line arguments

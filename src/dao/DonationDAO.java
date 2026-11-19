@@ -105,6 +105,34 @@ public class DonationDAO {
 
     return null;
 }
+    
+    public boolean deleteDonate(
+        int donationId) {
+
+    String sql =
+            "DELETE FROM donations " +
+            "WHERE donation_id = ?";
+
+    try {
+
+        Connection con =
+                DBConnection.connect();
+
+        PreparedStatement pst =
+                con.prepareStatement(sql);
+
+        pst.setInt(1, donationId);
+
+        return pst.executeUpdate() > 0;
+
+    } catch(Exception e) {
+
+        e.printStackTrace();
+        return false;
+    }
+}
+    
+    
 }
     
     

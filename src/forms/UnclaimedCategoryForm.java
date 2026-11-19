@@ -399,8 +399,8 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnElectronicsMouseExited
 
     private void btnElectronicsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnElectronicsActionPerformed
-        UnclaimedForm unclaimed =
-        new UnclaimedForm(
+        UnclaimedItemForm unclaimed =
+        new UnclaimedItemForm(
                 currentUser,
                 "Electronics");
 
@@ -445,8 +445,8 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnDocumentsMouseExited
 
     private void btnDocumentsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDocumentsActionPerformed
-        UnclaimedForm unclaimed =
-        new UnclaimedForm(
+        UnclaimedItemForm unclaimed =
+        new UnclaimedItemForm(
                 currentUser,
                 "Documents");
 
@@ -538,8 +538,8 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnPersonalMouseExited
 
     private void btnPersonalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPersonalActionPerformed
-            UnclaimedForm unclaimed =
-        new UnclaimedForm(
+            UnclaimedItemForm unclaimed =
+        new UnclaimedItemForm(
                 currentUser,
                 "Personal Items");
 

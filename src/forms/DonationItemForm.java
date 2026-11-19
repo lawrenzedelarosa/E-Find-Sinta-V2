@@ -11,7 +11,9 @@ package forms;
 
 import models.User;
 import dao.ItemDAO;
+import dao.DonationDAO;
 import models.Item;
+import models.Donation;
 import Swing.RoundedPanel;
 
 import javax.swing.JPanel;
@@ -30,6 +32,7 @@ import javax.swing.ImageIcon;
 import java.awt.FlowLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.io.File;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 public class DonationItemForm extends javax.swing.JFrame {
@@ -63,6 +66,7 @@ public class DonationItemForm extends javax.swing.JFrame {
         setBackgroundImage();
         setback();
         
+        btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
         pnlItems.setBorder(
     javax.swing.BorderFactory.createEmptyBorder(
         20, 40, 20, 40));
@@ -75,6 +79,13 @@ public class DonationItemForm extends javax.swing.JFrame {
         jScrollPane1.getViewport().setOpaque(false);
         jScrollPane1.setViewportBorder(null);
         jScrollPane1.setBorder(null);
+        
+        ItemDAO itemDAO =
+            new ItemDAO();
+        
+        lblTotalDonated.setText(
+            String.valueOf(
+                    itemDAO.getTotalDonatedItems()));
         
         loadItems();   
     }
@@ -97,26 +108,48 @@ public class DonationItemForm extends javax.swing.JFrame {
     lblImage.setPreferredSize(
         new Dimension(220, 180));
     
-    if(item.getImagePath() != null
-        && !item.getImagePath().isEmpty()) {
+    ImageIcon icon;
 
-    ImageIcon icon =
+try {
+
+    if(item.getImagePath() != null
+            && !item.getImagePath().isEmpty()
+            && new File(
+                    item.getImagePath())
+                    .exists()) {
+
+        icon =
             new ImageIcon(
                     item.getImagePath());
 
-    Image img =
-            icon.getImage();
+    } else {
 
-    Image scaledImg =
-            img.getScaledInstance(
-                    220,
-                    180,
-                    Image.SCALE_SMOOTH);
-
-    lblImage.setIcon(
+        icon =
             new ImageIcon(
-                    scaledImg));
-}   
+                getClass().getResource(
+                    "/images/imagefallback.png"));
+    }
+
+} catch(Exception e) {
+
+    icon =
+        new ImageIcon(
+            getClass().getResource(
+                "/images/imagefallback.png"));
+}
+
+    Image img =
+        icon.getImage();
+
+Image scaledImg =
+        img.getScaledInstance(
+                220,
+                180,
+                Image.SCALE_SMOOTH);
+
+lblImage.setIcon(
+        new ImageIcon(
+                scaledImg));
     
     JLabel lblName =
         new JLabel(
@@ -229,9 +262,17 @@ lblDays.setFont(
                 public void mouseClicked(
                         MouseEvent e) {
 
+                    DonationDAO dao =
+        new DonationDAO();
+                    
+        Donation itemDonate =
+        dao.getDonationByItemId(
+                item.getItemId());
+                    
                     DonationForm donations =
         new DonationForm(
-                currentUser, item);
+                currentUser, item, 
+                itemDonate);
 
         donations.setVisible(true);
 
@@ -305,6 +346,8 @@ btnBack.setIcon(
         jPanel1 = new javax.swing.JPanel();
         lblCategory = new javax.swing.JLabel();
         btnBack = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+        lblTotalDonated = new javax.swing.JLabel();
         lessRoundedButton1 = new Swing.LessRoundedButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         pnlItems = new javax.swing.JPanel();
@@ -330,6 +373,13 @@ btnBack.setIcon(
         });
         btnBack.addActionListener(this::btnBackActionPerformed);
 
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setText("TOTAL DONATED:");
+
+        lblTotalDonated.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        lblTotalDonated.setForeground(new java.awt.Color(255, 255, 255));
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -339,16 +389,26 @@ btnBack.setIcon(
                 .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblCategory)
-                .addContainerGap(1324, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 874, Short.MAX_VALUE)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 306, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblTotalDonated, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(38, 38, 38))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(lblCategory, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(lblCategory, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lblTotalDonated, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(20, 20, 20))
         );
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1540, 70));
@@ -420,10 +480,12 @@ btnBack.setIcon(
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBack;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblBackground;
     private javax.swing.JLabel lblCategory;
+    private javax.swing.JLabel lblTotalDonated;
     private Swing.LessRoundedButton lessRoundedButton1;
     private javax.swing.JPanel pnlItems;
     // End of variables declaration//GEN-END:variables

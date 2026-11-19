@@ -64,6 +64,7 @@ public class ClaimCategoryForm extends javax.swing.JFrame {
         btnElectronics.setCursor(new Cursor(Cursor.HAND_CURSOR));
         btnDocuments.setCursor(new Cursor(Cursor.HAND_CURSOR));
         btnPersonal.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnClaimed.setCursor(new Cursor(Cursor.HAND_CURSOR));
         
         lblElec.setCursor(new Cursor(Cursor.HAND_CURSOR));
         lblDocu.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -174,7 +175,7 @@ lblPersonal.setIcon(
         lblElec = new Swing.LessShadowLabel();
         btnElectronics = new Swing.LessRoundedButton();
         lblUnclaimed = new Swing.ShadowLabel();
-        btnUnclaimed = new Swing.LessRoundedButton();
+        btnClaimed = new Swing.LessRoundedButton();
         lblBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -301,19 +302,19 @@ lblPersonal.setIcon(
         lblUnclaimed.setFont(new java.awt.Font("Segoe UI", 1, 48)); // NOI18N
         getContentPane().add(lblUnclaimed, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 690, -1, -1));
 
-        btnUnclaimed.setBackground(new java.awt.Color(102, 0, 25));
-        btnUnclaimed.setForeground(new java.awt.Color(195, 165, 38));
-        btnUnclaimed.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        btnUnclaimed.addMouseListener(new java.awt.event.MouseAdapter() {
+        btnClaimed.setBackground(new java.awt.Color(102, 0, 25));
+        btnClaimed.setForeground(new java.awt.Color(195, 165, 38));
+        btnClaimed.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        btnClaimed.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                btnUnclaimedMouseEntered(evt);
+                btnClaimedMouseEntered(evt);
             }
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                btnUnclaimedMouseExited(evt);
+                btnClaimedMouseExited(evt);
             }
         });
-        btnUnclaimed.addActionListener(this::btnUnclaimedActionPerformed);
-        getContentPane().add(btnUnclaimed, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 650, 660, 150));
+        btnClaimed.addActionListener(this::btnClaimedActionPerformed);
+        getContentPane().add(btnClaimed, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 650, 660, 150));
 
         lblBackground.setBackground(new java.awt.Color(255, 255, 255));
         getContentPane().add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 1540, 820));
@@ -472,11 +473,11 @@ dispose();
 // TODO add your handling code here:
     }//GEN-LAST:event_btnPersonalActionPerformed
 
-    private void btnUnclaimedMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnUnclaimedMouseEntered
-        btnUnclaimed.setBackground(new Color(130, 0, 30));
-        btnUnclaimed.setLocation(
-            btnUnclaimed.getX(),
-            btnUnclaimed.getY() - HOVER_OFFSET
+    private void btnClaimedMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnClaimedMouseEntered
+        btnClaimed.setBackground(new Color(130, 0, 30));
+        btnClaimed.setLocation(
+            btnClaimed.getX(),
+            btnClaimed.getY() - HOVER_OFFSET
         );
         lblUnclaimed.setLocation(
             lblUnclaimed.getX(),
@@ -485,13 +486,13 @@ dispose();
         
         
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnUnclaimedMouseEntered
+    }//GEN-LAST:event_btnClaimedMouseEntered
 
-    private void btnUnclaimedMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnUnclaimedMouseExited
-        btnUnclaimed.setBackground(new Color(102, 0, 25));
-        btnUnclaimed.setLocation(
-            btnUnclaimed.getX(),
-            btnUnclaimed.getY() + HOVER_OFFSET
+    private void btnClaimedMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnClaimedMouseExited
+        btnClaimed.setBackground(new Color(102, 0, 25));
+        btnClaimed.setLocation(
+            btnClaimed.getX(),
+            btnClaimed.getY() + HOVER_OFFSET
         );
         lblUnclaimed.setLocation(
             lblUnclaimed.getX(),
@@ -499,9 +500,9 @@ dispose();
         );
         
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnUnclaimedMouseExited
+    }//GEN-LAST:event_btnClaimedMouseExited
 
-    private void btnUnclaimedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUnclaimedActionPerformed
+    private void btnClaimedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClaimedActionPerformed
         ClaimedItemsForm claimed =
         new ClaimedItemsForm(
             currentUser
@@ -511,7 +512,7 @@ dispose();
         dispose();
 
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnUnclaimedActionPerformed
+    }//GEN-LAST:event_btnClaimedActionPerformed
 private final int HOVER_OFFSET = 5;
     /**
      * @param args the command line arguments
@@ -540,10 +541,10 @@ private final int HOVER_OFFSET = 5;
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBack;
+    private Swing.LessRoundedButton btnClaimed;
     private Swing.LessRoundedButton btnDocuments;
     private Swing.LessRoundedButton btnElectronics;
     private Swing.LessRoundedButton btnPersonal;
-    private Swing.LessRoundedButton btnUnclaimed;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;

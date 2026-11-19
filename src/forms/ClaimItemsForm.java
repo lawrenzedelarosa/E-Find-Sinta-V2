@@ -13,6 +13,7 @@ import models.User;
 import dao.ItemDAO;
 import models.Item;
 
+import java.io.File;
 import javax.swing.JPanel;
 import javax.swing.JLabel;
 import javax.swing.BorderFactory;
@@ -73,6 +74,7 @@ public class ClaimItemsForm extends javax.swing.JFrame {
         setback();
         loadItems();
         
+        btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
         jScrollPane1.setOpaque(false);
         jScrollPane1.getViewport().setOpaque(false);
         jScrollPane1.setViewportBorder(null);
@@ -100,26 +102,48 @@ public class ClaimItemsForm extends javax.swing.JFrame {
     lblImage.setPreferredSize(
         new Dimension(220, 180));
     
-    if(item.getImagePath() != null
-        && !item.getImagePath().isEmpty()) {
+    ImageIcon icon;
 
-    ImageIcon icon =
+try {
+
+    if(item.getImagePath() != null
+            && !item.getImagePath().isEmpty()
+            && new File(
+                    item.getImagePath())
+                    .exists()) {
+
+        icon =
             new ImageIcon(
                     item.getImagePath());
 
-    Image img =
-            icon.getImage();
+    } else {
 
-    Image scaledImg =
-            img.getScaledInstance(
-                    220,
-                    180,
-                    Image.SCALE_SMOOTH);
-
-    lblImage.setIcon(
+        icon =
             new ImageIcon(
-                    scaledImg));
-}   
+                getClass().getResource(
+                    "/images/imagefallback.png"));
+    }
+
+} catch(Exception e) {
+
+    icon =
+        new ImageIcon(
+            getClass().getResource(
+                "/images/imagefallback.png"));
+}
+
+    Image img =
+        icon.getImage();
+
+Image scaledImg =
+        img.getScaledInstance(
+                220,
+                180,
+                Image.SCALE_SMOOTH);
+
+lblImage.setIcon(
+        new ImageIcon(
+                scaledImg));
     
     JLabel lblName =
         new JLabel(

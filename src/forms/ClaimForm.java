@@ -56,6 +56,13 @@ public class ClaimForm extends javax.swing.JFrame {
         setBackgroundImage();
         setback();
         
+        btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnChooseImage.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnImageID.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnsave.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        jdcDate.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        spnTime.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        
         SpinnerDateModel model = new SpinnerDateModel();
 
 spnTime.setModel(model);
@@ -362,6 +369,14 @@ btnBack.setIcon(
         btnsave.setForeground(new java.awt.Color(195, 165, 38));
         btnsave.setText("SAVE ITEM");
         btnsave.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        btnsave.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btnsaveMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btnsaveMouseExited(evt);
+            }
+        });
         btnsave.addActionListener(this::btnsaveActionPerformed);
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
@@ -599,6 +614,24 @@ dispose();
 
         }// TODO add your handling code here:
     }//GEN-LAST:event_btnImageIDActionPerformed
+private final int HOVER_OFFSET = 5;
+    private void btnsaveMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnsaveMouseEntered
+        btnsave.setBackground(new Color(130, 0, 30));
+        btnsave.setLocation(
+        btnsave.getX(),
+        btnsave.getY() - HOVER_OFFSET
+);
+// TODO add your handling code here:
+    }//GEN-LAST:event_btnsaveMouseEntered
+
+    private void btnsaveMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnsaveMouseExited
+        btnsave.setBackground(new Color(102, 0, 25));
+        btnsave.setLocation(
+        btnsave.getX(),
+        btnsave.getY() + HOVER_OFFSET
+);
+// TODO add your handling code here:
+    }//GEN-LAST:event_btnsaveMouseExited
 
     /**
      * @param args the command line arguments
