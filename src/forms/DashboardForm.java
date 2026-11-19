@@ -9,6 +9,8 @@ import java.awt.Cursor;
 import java.awt.Image;
 import javax.swing.ImageIcon;
 import models.User;
+import dao.ItemDAO;
+import dao.ClaimDAO;
 /**
  *
  * @author Lawrenze
@@ -60,6 +62,7 @@ lblLogo.setIcon(
     getContentPane().setBackground(new java.awt.Color(255, 255, 255));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
         setBackgroundImage();
+        loadStatistics();
      
 
 
@@ -104,7 +107,27 @@ lblBackground.setIcon(
         new ImageIcon(scaledImg));
         }
     
-   
+   private void loadStatistics() {
+
+    ItemDAO itemDAO =
+            new ItemDAO();
+
+    ClaimDAO claimDAO =
+            new ClaimDAO();
+
+    lblTotalClaimed.setText(
+            String.valueOf(
+                    itemDAO.getTotalClaimedItems()));
+
+    lblActiveFound.setText(
+            String.valueOf(
+                    itemDAO.getActiveFoundReports()));
+
+    lblClaimedToday.setText(
+            String.valueOf(
+                    claimDAO.getClaimsToday()));
+}
+
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -124,9 +147,9 @@ lblBackground.setIcon(
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
+        lblClaimedToday = new javax.swing.JLabel();
+        lblTotalClaimed = new javax.swing.JLabel();
+        lblActiveFound = new javax.swing.JLabel();
         lessRoundedButton1 = new Swing.LessRoundedButton();
         lblBackground = new javax.swing.JLabel();
 
@@ -161,6 +184,7 @@ lblBackground.setIcon(
 
         lblWelcome.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblWelcome.setForeground(new java.awt.Color(255, 255, 255));
+        lblWelcome.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblWelcome.setText("Welcome,");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -172,9 +196,9 @@ lblBackground.setIcon(
                 .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 637, Short.MAX_VALUE)
-                .addComponent(lblWelcome, javax.swing.GroupLayout.PREFERRED_SIZE, 265, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(175, 175, 175)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 703, Short.MAX_VALUE)
+                .addComponent(lblWelcome, javax.swing.GroupLayout.PREFERRED_SIZE, 368, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnLogout, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(15, 15, 15))
         );
@@ -269,20 +293,20 @@ lblBackground.setIcon(
         jLabel4.setForeground(new java.awt.Color(255, 255, 255));
         jLabel4.setText("CLAIMED TODAY");
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI Black", 1, 72)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(195, 165, 38));
-        jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel5.setText("0");
+        lblClaimedToday.setFont(new java.awt.Font("Segoe UI Black", 1, 72)); // NOI18N
+        lblClaimedToday.setForeground(new java.awt.Color(195, 165, 38));
+        lblClaimedToday.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblClaimedToday.setText("0");
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI Black", 1, 72)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(195, 165, 38));
-        jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel6.setText("0");
+        lblTotalClaimed.setFont(new java.awt.Font("Segoe UI Black", 1, 72)); // NOI18N
+        lblTotalClaimed.setForeground(new java.awt.Color(195, 165, 38));
+        lblTotalClaimed.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTotalClaimed.setText("0");
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI Black", 1, 72)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(195, 165, 38));
-        jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel7.setText("0");
+        lblActiveFound.setFont(new java.awt.Font("Segoe UI Black", 1, 72)); // NOI18N
+        lblActiveFound.setForeground(new java.awt.Color(195, 165, 38));
+        lblActiveFound.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblActiveFound.setText("0");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -291,19 +315,19 @@ lblBackground.setIcon(
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(14, 14, 14)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblTotalClaimed, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel2))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(26, 26, 26)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblActiveFound, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel3))
                 .addGap(28, 28, 28)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 48, Short.MAX_VALUE)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblClaimedToday, javax.swing.GroupLayout.PREFERRED_SIZE, 155, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel4))
                 .addGap(51, 51, 51))
         );
@@ -318,18 +342,18 @@ lblBackground.setIcon(
                         .addGap(9, 9, 9)
                         .addComponent(jLabel2)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jLabel6))
+                        .addComponent(lblTotalClaimed))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(10, 10, 10)
                         .addComponent(jLabel3)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jLabel7)))
+                        .addComponent(lblActiveFound)))
                 .addContainerGap())
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(26, 26, 26)
                 .addComponent(jLabel4)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel5)
+                .addComponent(lblClaimedToday)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -477,15 +501,15 @@ private final int HOVER_OFFSET = 5;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
+    private javax.swing.JLabel lblActiveFound;
     private javax.swing.JLabel lblBackground;
+    private javax.swing.JLabel lblClaimedToday;
     private javax.swing.JLabel lblLogo;
+    private javax.swing.JLabel lblTotalClaimed;
     private javax.swing.JLabel lblWelcome;
     private Swing.LessRoundedButton lessRoundedButton1;
     private Swing.ShadowLabel shadowLabel1;

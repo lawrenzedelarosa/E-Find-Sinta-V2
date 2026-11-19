@@ -4,6 +4,7 @@
  */
 package forms;
 
+import Swing.RoundedPanel;
 import models.User;
 import dao.ItemDAO;
 import models.Item;
@@ -59,11 +60,13 @@ public class UnclaimedForm extends javax.swing.JFrame {
         this.currentUser = user;
         this.category = category;
         
+        pnlItems.setBorder(
+    javax.swing.BorderFactory.createEmptyBorder(
+        20, 40, 20, 40));
+
         pnlItems.setLayout(
-        new FlowLayout(
-                FlowLayout.LEFT,
-                30,
-                30));
+    new java.awt.GridLayout(
+        0, 5, 30, 30));
         
     
         getContentPane().setBackground(new java.awt.Color(255, 255, 255));
@@ -78,9 +81,7 @@ public class UnclaimedForm extends javax.swing.JFrame {
         jScrollPane1.setBorder(null);
         
         lblCategory.setText(category);
-        lblWelcome.setText(
-        "Welcome, " +
-        user.getFullName());
+        
         
         
         
@@ -90,33 +91,101 @@ public class UnclaimedForm extends javax.swing.JFrame {
     private JPanel createItemCard(
         Item item) {
 
-    JPanel card = new JPanel();
+    RoundedPanel card =
+        new RoundedPanel();
 
     card.setPreferredSize(
-            new Dimension(250, 250));
+            new Dimension(250, 340));
 
     card.setBackground(Color.WHITE);
 
-    card.setBorder(
-            BorderFactory.createLineBorder(
-                    Color.LIGHT_GRAY));
+        
+    JLabel lblImage =
+        new JLabel();
 
+    lblImage.setPreferredSize(
+        new Dimension(220, 180));
+    
+    if(item.getImagePath() != null
+        && !item.getImagePath().isEmpty()) {
+
+    ImageIcon icon =
+            new ImageIcon(
+                    item.getImagePath());
+
+    Image img =
+            icon.getImage();
+
+    Image scaledImg =
+            img.getScaledInstance(
+                    220,
+                    180,
+                    Image.SCALE_SMOOTH);
+
+    lblImage.setIcon(
+            new ImageIcon(
+                    scaledImg));
+}   
+    
     JLabel lblName =
-            new JLabel(
-                    item.getItemName());
+        new JLabel(
+                item.getItemName());
+
+    lblName.setFont(
+        new Font(
+                "Segoe UI",
+                Font.BOLD,
+                20));
+
+    JLabel lblStatus =
+        new JLabel(
+                "Status: " +
+                item.getStatus());
+    
+    lblStatus.setFont(
+        new Font(
+                "Segoe UI",
+                Font.BOLD,
+                12));
+
+lblStatus.setForeground(
+        new Color(
+                102,
+                0,
+                25));
 
     LocalDate date =
-            LocalDate.parse(
-                    item.getDateFound());
+        LocalDate.parse(
+                item.getDateFound());
 
     DateTimeFormatter formatter =
-            DateTimeFormatter.ofPattern(
-                    "MMM dd, yyyy");
+        DateTimeFormatter.ofPattern(
+                "MMM dd, yyyy");
 
     JLabel lblDate =
-            new JLabel(
-                    "Found: "
-                    + date.format(formatter));
+        new JLabel(
+                "Found: "
+                + date.format(formatter));
+    
+    long days =
+        java.time.temporal.ChronoUnit.DAYS
+                .between(
+                        date,
+                        LocalDate.now());
+
+JLabel lblDays =
+        new JLabel(
+                days +
+                " Days Ago");
+
+lblDays.setForeground(
+        Color.GRAY);
+
+lblDays.setFont(
+        new Font(
+                "Segoe UI",
+                Font.ITALIC,
+                14));
 
     lblName.setFont(
             new Font(
@@ -135,11 +204,29 @@ public class UnclaimedForm extends javax.swing.JFrame {
                     card,
                     BoxLayout.Y_AXIS));
 
-    card.add(Box.createVerticalStrut(20));
-    card.add(lblName);
     card.add(Box.createVerticalStrut(10));
+    card.add(lblImage);
+    card.add(Box.createVerticalStrut(10));
+    card.add(lblName);
+    card.add(lblStatus);
     card.add(lblDate);
+    card.add(lblDays);
 
+    lblName.setAlignmentX(
+        JLabel.CENTER_ALIGNMENT);
+    
+    lblStatus.setAlignmentX(
+        JLabel.CENTER_ALIGNMENT);
+
+    lblDate.setAlignmentX(
+        JLabel.CENTER_ALIGNMENT);
+
+    lblDays.setAlignmentX(
+        JLabel.CENTER_ALIGNMENT);
+
+    lblImage.setAlignmentX(
+        JLabel.CENTER_ALIGNMENT);
+    
     card.setCursor(
             new Cursor(
                     Cursor.HAND_CURSOR));
@@ -226,7 +313,6 @@ btnBack.setIcon(
         jPanel1 = new javax.swing.JPanel();
         lblCategory = new javax.swing.JLabel();
         btnBack = new javax.swing.JButton();
-        lblWelcome = new javax.swing.JLabel();
         lessRoundedButton1 = new Swing.LessRoundedButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         pnlItems = new javax.swing.JPanel();
@@ -252,10 +338,6 @@ btnBack.setIcon(
         });
         btnBack.addActionListener(this::btnBackActionPerformed);
 
-        lblWelcome.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblWelcome.setForeground(new java.awt.Color(255, 255, 255));
-        lblWelcome.setText("Welcome,");
-
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -265,12 +347,7 @@ btnBack.setIcon(
                 .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblCategory)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(jPanel1Layout.createSequentialGroup()
-                    .addGap(637, 637, 637)
-                    .addComponent(lblWelcome, javax.swing.GroupLayout.PREFERRED_SIZE, 265, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addContainerGap(1324, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -280,11 +357,6 @@ btnBack.setIcon(
                     .addComponent(lblCategory, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
                     .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(jPanel1Layout.createSequentialGroup()
-                    .addGap(22, 22, 22)
-                    .addComponent(lblWelcome)
-                    .addContainerGap(23, Short.MAX_VALUE)))
         );
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1540, 70));
@@ -372,7 +444,6 @@ btnBack.setIcon(
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblBackground;
     private javax.swing.JLabel lblCategory;
-    private javax.swing.JLabel lblWelcome;
     private Swing.LessRoundedButton lessRoundedButton1;
     private javax.swing.JPanel pnlItems;
     // End of variables declaration//GEN-END:variables

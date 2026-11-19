@@ -47,9 +47,7 @@ public class SintaPointsForm extends javax.swing.JFrame {
     this.item = item;
     this.rewardCategory = rewardCategory;
     
-    lblWelcome.setText(
-        "Welcome, " +
-        user.getFullName());
+    
     
     getContentPane().setBackground(new java.awt.Color(255, 255, 255));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
@@ -189,7 +187,6 @@ lblLogo.setIcon(
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        lblWelcome = new javax.swing.JLabel();
         lblCategory = new javax.swing.JLabel();
         btnBack = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
@@ -213,10 +210,6 @@ lblLogo.setIcon(
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setBackground(new java.awt.Color(69, 1, 1));
-
-        lblWelcome.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblWelcome.setForeground(new java.awt.Color(255, 255, 255));
-        lblWelcome.setText("Welcome,");
 
         lblCategory.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         lblCategory.setForeground(new java.awt.Color(255, 255, 255));
@@ -242,22 +235,15 @@ lblLogo.setIcon(
                 .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblCategory)
-                .addGap(431, 431, 431)
-                .addComponent(lblWelcome, javax.swing.GroupLayout.PREFERRED_SIZE, 265, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(638, Short.MAX_VALUE))
+                .addContainerGap(1334, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(22, 22, 22)
-                        .addComponent(lblWelcome))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(lblCategory, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(lblCategory, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -440,7 +426,6 @@ lblLogo.setIcon(
     private javax.swing.JLabel lblStudentName;
     private javax.swing.JLabel lblUnique;
     private javax.swing.JLabel lblUnique1;
-    private javax.swing.JLabel lblWelcome;
     private Swing.ShadowLabel shadowLabel1;
     // End of variables declaration//GEN-END:variables
 }

@@ -115,7 +115,6 @@ lblDateTime.setText(
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        lblWelcome = new javax.swing.JLabel();
         btnsave3 = new Swing.RoundedButton();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
@@ -140,25 +139,15 @@ lblDateTime.setText(
 
         jPanel1.setBackground(new java.awt.Color(69, 1, 1));
 
-        lblWelcome.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblWelcome.setForeground(new java.awt.Color(255, 255, 255));
-        lblWelcome.setText("Welcome,");
-
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(637, 637, 637)
-                .addComponent(lblWelcome, javax.swing.GroupLayout.PREFERRED_SIZE, 265, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(638, Short.MAX_VALUE))
+            .addGap(0, 1540, Short.MAX_VALUE)
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(22, 22, 22)
-                .addComponent(lblWelcome)
-                .addContainerGap(23, Short.MAX_VALUE))
+            .addGap(0, 70, Short.MAX_VALUE)
         );
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1540, 70));
@@ -207,7 +196,7 @@ lblDateTime.setText(
 
         lblColor.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         lblColor.setForeground(new java.awt.Color(102, 0, 25));
-        lblColor.setText("Item Number (Cabinet, Shelf, Box)");
+        lblColor.setText("Storage Location (Cabinet, Shelf, Box)");
         jPanel3.add(lblColor, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 260, -1, -1));
 
         lblBrand.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
@@ -342,7 +331,6 @@ lblDateTime.setText(
     private javax.swing.JLabel lblReleasedby;
     private javax.swing.JLabel lblUnique;
     private javax.swing.JLabel lblUnique1;
-    private javax.swing.JLabel lblWelcome;
     private Swing.ShadowLabel shadowLabel1;
     // End of variables declaration//GEN-END:variables
 }

@@ -19,6 +19,7 @@ import dao.ClaimDAO;
 import javax.swing.JOptionPane;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import dao.ItemDAO;
 
 /**
  *
@@ -110,7 +111,6 @@ btnBack.setIcon(
         jPanel1 = new javax.swing.JPanel();
         lblCategory = new javax.swing.JLabel();
         btnBack = new javax.swing.JButton();
-        lblWelcome = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         shadowLabel1 = new Swing.ShadowLabel();
@@ -158,10 +158,6 @@ btnBack.setIcon(
         });
         btnBack.addActionListener(this::btnBackActionPerformed);
 
-        lblWelcome.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblWelcome.setForeground(new java.awt.Color(255, 255, 255));
-        lblWelcome.setText("Welcome,");
-
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -171,12 +167,7 @@ btnBack.setIcon(
                 .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblCategory)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(jPanel1Layout.createSequentialGroup()
-                    .addGap(637, 637, 637)
-                    .addComponent(lblWelcome, javax.swing.GroupLayout.PREFERRED_SIZE, 265, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addContainerGap(638, Short.MAX_VALUE)))
+                .addContainerGap(1324, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -186,11 +177,6 @@ btnBack.setIcon(
                     .addComponent(lblCategory, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
                     .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(jPanel1Layout.createSequentialGroup()
-                    .addGap(22, 22, 22)
-                    .addComponent(lblWelcome)
-                    .addContainerGap(23, Short.MAX_VALUE)))
         );
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1540, 70));
@@ -563,7 +549,14 @@ btnBack.setIcon(
         JOptionPane.showMessageDialog(
                 this,
                 "Claim submitted successfully.");
+        
+        ItemDAO itemDAO =
+                new ItemDAO();
 
+            itemDAO.updateItemStatus(
+                item.getItemId(),
+                "Claimed");
+        
         ClaimReceiptForm receipt =
         new ClaimReceiptForm(
                 currentUser,
@@ -656,7 +649,6 @@ dispose();
     private javax.swing.JLabel lblImageName;
     private javax.swing.JLabel lblItem;
     private javax.swing.JLabel lblItemName;
-    private javax.swing.JLabel lblWelcome;
     private Swing.ShadowLabel shadowLabel1;
     private Swing.ShadowLabel shadowLabel3;
     private javax.swing.JSpinner spnTime;

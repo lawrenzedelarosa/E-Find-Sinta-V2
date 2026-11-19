@@ -42,9 +42,7 @@ public class SintaPointsCategoryForm extends javax.swing.JFrame {
 
     this.currentUser = user;
     this.item = item;
-    lblWelcome.setText(
-        "Welcome, " +
-        user.getFullName());
+    
     
     getContentPane().setBackground(new java.awt.Color(255, 255, 255));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
@@ -112,7 +110,6 @@ lblSchool.setIcon(
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        lblWelcome = new javax.swing.JLabel();
         shadowLabel2 = new Swing.ShadowLabel();
         jPanel2 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
@@ -141,25 +138,15 @@ lblSchool.setIcon(
 
         jPanel1.setBackground(new java.awt.Color(69, 1, 1));
 
-        lblWelcome.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        lblWelcome.setForeground(new java.awt.Color(255, 255, 255));
-        lblWelcome.setText("Welcome,");
-
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(637, 637, 637)
-                .addComponent(lblWelcome, javax.swing.GroupLayout.PREFERRED_SIZE, 265, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGap(0, 1540, Short.MAX_VALUE)
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(22, 22, 22)
-                .addComponent(lblWelcome)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGap(0, 70, Short.MAX_VALUE)
         );
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1540, 70));
@@ -612,7 +599,6 @@ dispose();
     private javax.swing.JLabel lblSchool;
     private javax.swing.JLabel lblSchool1;
     private javax.swing.JLabel lblSchool2;
-    private javax.swing.JLabel lblWelcome;
     private javax.swing.JPanel pnlFood;
     private javax.swing.JPanel pnlPrint;
     private javax.swing.JPanel pnlSchool;

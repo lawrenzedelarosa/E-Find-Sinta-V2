@@ -107,7 +107,8 @@ return -1;
 
     String sql =
             "SELECT * FROM items " +
-            "WHERE category = ?";
+            "WHERE category = ?" +
+            "AND status = 'Found'";
 
     try {
 
@@ -184,6 +185,129 @@ return -1;
 
     items.add(item);
 }
+
+    } catch(Exception e) {
+
+        e.printStackTrace();
+    }
+
+    return items;
+}
+    
+    public ArrayList<Item> getDonationItems() {
+
+    ArrayList<Item> items =
+            new ArrayList<>();
+
+    String sql =
+    "SELECT * FROM items " +
+    "WHERE status <> 'Claimed' " +
+    "AND status <> 'Donated' " +
+    "AND DATEDIFF(CURDATE(), date_found) >= 105";
+
+    try {
+
+        Connection con =
+                DBConnection.connect();
+
+        PreparedStatement pst =
+                con.prepareStatement(sql);
+
+        ResultSet rs =
+                pst.executeQuery();
+
+        while(rs.next()) {
+
+            Item item =
+                    new Item();
+
+            item.setItemId(
+                    rs.getInt("item_id"));
+
+            item.setCategory(
+                    rs.getString("category"));
+            
+            item.setStorageLocation(
+                    rs.getString("storage_location"));
+
+            item.setItemName(
+                    rs.getString("item_name"));
+
+            item.setDescription(
+                    rs.getString("description"));
+
+            item.setImagePath(
+                    rs.getString("image_path"));
+
+            item.setDateFound(
+                    rs.getString("date_found"));
+
+            item.setStatus(
+                    rs.getString("status"));
+
+            items.add(item);
+        }
+
+    } catch(Exception e) {
+
+        e.printStackTrace();
+    }
+
+    return items;
+}
+    
+    public ArrayList<Item> getClaimedItems() {
+
+    ArrayList<Item> items =
+            new ArrayList<>();
+
+    String sql =
+    "SELECT * FROM items " +
+    "WHERE status = 'Claimed' ";
+    
+
+    try {
+
+        Connection con =
+                DBConnection.connect();
+
+        PreparedStatement pst =
+                con.prepareStatement(sql);
+
+        ResultSet rs =
+                pst.executeQuery();
+
+        while(rs.next()) {
+
+            Item item =
+                    new Item();
+
+            item.setItemId(
+                    rs.getInt("item_id"));
+
+            item.setCategory(
+                    rs.getString("category"));
+            
+            item.setStorageLocation(
+                    rs.getString("storage_location"));
+
+            item.setItemName(
+                    rs.getString("item_name"));
+
+            item.setDescription(
+                    rs.getString("description"));
+
+            item.setImagePath(
+                    rs.getString("image_path"));
+
+            item.setDateFound(
+                    rs.getString("date_found"));
+
+            item.setStatus(
+                    rs.getString("status"));
+
+            items.add(item);
+        }
 
     } catch(Exception e) {
 
@@ -276,4 +400,103 @@ return -1;
         return false;
     }
 }
+    
+    public boolean updateItemStatus(
+        int itemId,
+        String status) {
+
+    String sql =
+            "UPDATE items " +
+            "SET status = ? " +
+            "WHERE item_id = ?";
+
+    try {
+
+        Connection con =
+                DBConnection.connect();
+
+        PreparedStatement pst =
+                con.prepareStatement(sql);
+
+        pst.setString(
+                1,
+                status);
+
+        pst.setInt(
+                2,
+                itemId);
+
+        return pst.executeUpdate() > 0;
+
+    } catch(Exception e) {
+
+        e.printStackTrace();
+        return false;
+    }
 }
+    
+    public int getTotalClaimedItems() {
+
+    String sql =
+            "SELECT COUNT(*) " +
+            "FROM items " +
+            "WHERE status = 'Claimed'";
+
+    try {
+
+        Connection con =
+                DBConnection.connect();
+
+        PreparedStatement pst =
+                con.prepareStatement(sql);
+
+        ResultSet rs =
+                pst.executeQuery();
+
+        if(rs.next()) {
+
+            return rs.getInt(1);
+        }
+
+    } catch(Exception e) {
+
+        e.printStackTrace();
+    }
+
+    return 0;
+}
+    
+    public int getActiveFoundReports() {
+
+    String sql =
+            "SELECT COUNT(*) " +
+            "FROM items " +
+            "WHERE status = 'Found'";
+
+    try {
+
+        Connection con =
+                DBConnection.connect();
+
+        PreparedStatement pst =
+                con.prepareStatement(sql);
+
+        ResultSet rs =
+                pst.executeQuery();
+
+        if(rs.next()) {
+
+            return rs.getInt(1);
+        }
+
+    } catch(Exception e) {
+
+        e.printStackTrace();
+    }
+
+    return 0;
+}
+    
+    
+}
+
