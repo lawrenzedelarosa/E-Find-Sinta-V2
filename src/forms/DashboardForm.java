@@ -64,7 +64,10 @@ lblLogo.setIcon(
         setBackgroundImage();
         loadStatistics();
      
+ImageIcon icons = new ImageIcon(
+        getClass().getResource("/images/lgg.png"));
 
+        setIconImage(icons.getImage());
 
         
         btnFound.setCursor(new Cursor(Cursor.HAND_CURSOR));

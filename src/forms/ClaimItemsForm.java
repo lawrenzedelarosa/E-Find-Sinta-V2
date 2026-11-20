@@ -32,6 +32,8 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+
+import Swing.WrapLayout;
 public class ClaimItemsForm extends javax.swing.JFrame {
     private User currentUser;
     private String category;
@@ -61,12 +63,18 @@ public class ClaimItemsForm extends javax.swing.JFrame {
         
         pnlItems.setBorder(
     javax.swing.BorderFactory.createEmptyBorder(
-        20, 40, 20, 40));
+        20, 52, 20, 40));
 
         pnlItems.setLayout(
-    new java.awt.GridLayout(
-        0, 5, 30, 30));
+    new WrapLayout(
+        FlowLayout.LEFT,
+        30,
+        30));
         
+        ImageIcon icons = new ImageIcon(
+        getClass().getResource("/images/lgg.png"));
+
+        setIconImage(icons.getImage());
     
         getContentPane().setBackground(new java.awt.Color(255, 255, 255));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
@@ -269,6 +277,42 @@ dispose();
 
     return card;
 }
+    
+    private void searchItems() {
+
+    String keyword =
+            txtSearch.getText().trim();
+
+    if(keyword.isEmpty()) {
+
+        
+
+        loadItems();
+
+        return;
+    }
+
+    
+
+    ItemDAO dao =
+            new ItemDAO();
+
+    ArrayList<Item> items =
+            dao.searchClaimItems(
+        category,
+        txtSearch.getText().trim());
+
+    pnlItems.removeAll();
+
+    for(Item item : items) {
+
+        pnlItems.add(
+                createItemCard(item));
+    }
+
+    pnlItems.revalidate();
+    pnlItems.repaint();
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -335,6 +379,7 @@ btnBack.setIcon(
         lessRoundedButton1 = new Swing.LessRoundedButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         pnlItems = new javax.swing.JPanel();
+        txtSearch = new javax.swing.JTextField();
         lblBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -397,6 +442,26 @@ btnBack.setIcon(
 
         getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 180, 1540, 710));
 
+        txtSearch.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
+        txtSearch.setText("Search item name...");
+        txtSearch.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        txtSearch.setOpaque(true);
+        txtSearch.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                txtSearchMouseClicked(evt);
+            }
+        });
+        txtSearch.addActionListener(this::txtSearchActionPerformed);
+        txtSearch.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtSearchKeyReleased(evt);
+            }
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtSearchKeyTyped(evt);
+            }
+        });
+        getContentPane().add(txtSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 130, 310, -1));
+
         lblBackground.setBackground(new java.awt.Color(255, 255, 255));
         getContentPane().add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 1540, 820));
 
@@ -419,6 +484,24 @@ btnBack.setIcon(
     private void lessRoundedButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_lessRoundedButton1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_lessRoundedButton1ActionPerformed
+
+    private void txtSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtSearchActionPerformed
+
+    private void txtSearchKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtSearchKeyReleased
+        searchItems();
+// TODO add your handling code here:
+    }//GEN-LAST:event_txtSearchKeyReleased
+
+    private void txtSearchMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtSearchMouseClicked
+        txtSearch.setText("");
+// TODO add your handling code here:
+    }//GEN-LAST:event_txtSearchMouseClicked
+
+    private void txtSearchKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtSearchKeyTyped
+       txtSearch.setText(""); // TODO add your handling code here:
+    }//GEN-LAST:event_txtSearchKeyTyped
 
     /**
      * @param args the command line arguments
@@ -453,5 +536,6 @@ btnBack.setIcon(
     private javax.swing.JLabel lblCategory;
     private Swing.LessRoundedButton lessRoundedButton1;
     private javax.swing.JPanel pnlItems;
+    private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables
 }

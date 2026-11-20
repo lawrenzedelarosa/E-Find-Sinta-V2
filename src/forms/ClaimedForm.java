@@ -63,6 +63,10 @@ spnTime.setEditor(editor);
         this.item = item;
         this.claim = claim;
         
+        ImageIcon icons = new ImageIcon(
+        getClass().getResource("/images/lgg.png"));
+
+        setIconImage(icons.getImage());
         
         getContentPane().setBackground(new java.awt.Color(255, 255, 255));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
@@ -228,12 +232,13 @@ btnBack.setIcon(
         txtClaimantName = new javax.swing.JTextField();
         lblAmount = new javax.swing.JLabel();
         lblBrand = new javax.swing.JLabel();
-        txtDescription = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
         jLabel15 = new javax.swing.JLabel();
         jdcDate = new com.toedter.calendar.JDateChooser();
         txtWhereLost = new javax.swing.JTextField();
         spnTime = new javax.swing.JSpinner();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txtDescription = new javax.swing.JTextArea();
         lblIDImage = new javax.swing.JLabel();
         jLabel13 = new javax.swing.JLabel();
         btnChooseID = new javax.swing.JButton();
@@ -316,8 +321,6 @@ btnBack.setIcon(
         lblBrand.setForeground(new java.awt.Color(102, 0, 25));
         lblBrand.setText("Description of the item");
 
-        txtDescription.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-
         jLabel7.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(102, 0, 25));
         jLabel7.setText("Date lost");
@@ -337,25 +340,31 @@ btnBack.setIcon(
 
         spnTime.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
 
+        txtDescription.setColumns(20);
+        txtDescription.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        txtDescription.setRows(5);
+        txtDescription.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jScrollPane1.setViewportView(txtDescription);
+
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(lblItem)
-                    .addComponent(lblColor)
-                    .addComponent(lblBrand)
-                    .addComponent(lblAmount)
-                    .addComponent(jLabel7)
-                    .addComponent(jLabel15)
-                    .addComponent(spnTime)
-                    .addComponent(jdcDate, javax.swing.GroupLayout.DEFAULT_SIZE, 400, Short.MAX_VALUE)
-                    .addComponent(txtWhereLost)
-                    .addComponent(txtDescription)
-                    .addComponent(txtClaimantName)
-                    .addComponent(txtItem))
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addComponent(jScrollPane1)
+                    .addComponent(lblItem, javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblColor, javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblBrand, javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblAmount, javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel7, javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel15, javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(spnTime, javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jdcDate, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 400, Short.MAX_VALUE)
+                    .addComponent(txtWhereLost, javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtClaimantName, javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtItem, javax.swing.GroupLayout.Alignment.LEADING))
                 .addContainerGap(14, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
@@ -364,28 +373,28 @@ btnBack.setIcon(
                 .addContainerGap()
                 .addComponent(lblItem)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtItem, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtItem, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblColor)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtClaimantName, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtClaimantName, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblBrand)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtDescription, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblAmount)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(txtWhereLost, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtWhereLost, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel7)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jdcDate, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jdcDate, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel15)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(spnTime, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 175, Short.MAX_VALUE))
+                .addComponent(spnTime, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(96, Short.MAX_VALUE))
         );
 
         getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(1100, 90, 420, 650));
@@ -769,6 +778,7 @@ private final int HOVER_OFFSET = 5;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JScrollPane jScrollPane1;
     private com.toedter.calendar.JDateChooser jdcDate;
     private javax.swing.JLabel lblAmount;
     private javax.swing.JLabel lblBackground;
@@ -782,7 +792,7 @@ private final int HOVER_OFFSET = 5;
     private javax.swing.JLabel lblProofImage;
     private javax.swing.JSpinner spnTime;
     private javax.swing.JTextField txtClaimantName;
-    private javax.swing.JTextField txtDescription;
+    private javax.swing.JTextArea txtDescription;
     private javax.swing.JTextField txtItem;
     private javax.swing.JTextField txtWhereLost;
     // End of variables declaration//GEN-END:variables

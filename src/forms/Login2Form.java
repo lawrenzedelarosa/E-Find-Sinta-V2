@@ -32,6 +32,10 @@ public class Login2Form extends javax.swing.JFrame {
         setLogo();
         setback();
         
+        ImageIcon icons = new ImageIcon(
+        getClass().getResource("/images/lgg.png"));
+
+        setIconImage(icons.getImage());
         btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
         
         

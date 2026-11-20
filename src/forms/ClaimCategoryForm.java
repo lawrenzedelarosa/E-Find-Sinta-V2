@@ -50,7 +50,10 @@ public class ClaimCategoryForm extends javax.swing.JFrame {
 
     this.currentUser = user;
     
-    
+    ImageIcon icons = new ImageIcon(
+        getClass().getResource("/images/lgg.png"));
+
+        setIconImage(icons.getImage());
     
     getContentPane().setBackground(new java.awt.Color(255, 255, 255));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);

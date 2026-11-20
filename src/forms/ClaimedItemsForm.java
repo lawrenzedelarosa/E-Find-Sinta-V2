@@ -68,7 +68,10 @@ public class ClaimedItemsForm extends javax.swing.JFrame {
         pnlItems.setLayout(
     new java.awt.GridLayout(
         0, 5, 30, 30));
-        
+        ImageIcon icons = new ImageIcon(
+        getClass().getResource("/images/lgg.png"));
+
+        setIconImage(icons.getImage());
     
         getContentPane().setBackground(new java.awt.Color(255, 255, 255));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);

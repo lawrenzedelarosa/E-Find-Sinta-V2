@@ -547,5 +547,72 @@ return -1;
 
     return 0;
 }
+    
+    public ArrayList<Item> searchClaimItems(
+        String category,
+        String keyword){
+
+    ArrayList<Item> items =
+            new ArrayList<>();
+
+            String sql =
+            "SELECT * FROM items " +
+            "WHERE category = ? " +
+            "AND status = 'Found' " +
+            "AND item_name LIKE ?";
+
+    try {
+        
+        Connection con =
+                DBConnection.connect();
+
+        PreparedStatement pst =
+                con.prepareStatement(sql);
+
+        pst.setString(1, category);
+
+        pst.setString(
+        2,
+        "%" + keyword + "%");
+
+        ResultSet rs =
+                pst.executeQuery();
+
+        while(rs.next()) {
+
+            Item item =
+                    new Item();
+
+            item.setItemId(
+                    rs.getInt("item_id"));
+
+            item.setCategory(
+                    rs.getString("category"));
+
+            item.setItemName(
+                    rs.getString("item_name"));
+
+            item.setDescription(
+                    rs.getString("description"));
+
+            item.setImagePath(
+                    rs.getString("image_path"));
+
+            item.setDateFound(
+                    rs.getString("date_found"));
+
+            item.setStatus(
+                    rs.getString("status"));
+
+            items.add(item);
+        }
+
+    } catch(Exception e) {
+
+        e.printStackTrace();
+    }
+
+    return items;
+}
 }
 

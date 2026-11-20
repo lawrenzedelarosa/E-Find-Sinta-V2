@@ -59,6 +59,10 @@ public class DonationItemForm extends javax.swing.JFrame {
         initComponents();
         
         this.currentUser = user;
+        ImageIcon icons = new ImageIcon(
+        getClass().getResource("/images/lgg.png"));
+
+        setIconImage(icons.getImage());
         
         
         getContentPane().setBackground(new java.awt.Color(255, 255, 255));
@@ -282,6 +286,8 @@ lblDays.setFont(
 
     return card;
 }
+    
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
