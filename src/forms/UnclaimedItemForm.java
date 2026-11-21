@@ -84,6 +84,8 @@ public class UnclaimedItemForm extends javax.swing.JFrame {
         setback();
         loadItems();
         
+        jScrollPane1.getVerticalScrollBar()
+        .setUnitIncrement(20);
         btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
         jScrollPane1.setOpaque(false);
         jScrollPane1.getViewport().setOpaque(false);
@@ -381,8 +383,8 @@ btnBack.setIcon(
         lessRoundedButton1 = new Swing.LessRoundedButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         pnlItems = new javax.swing.JPanel();
-        lblBackground = new javax.swing.JLabel();
         txtSearch = new javax.swing.JTextField();
+        lblBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -456,9 +458,6 @@ btnBack.setIcon(
 
         getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 180, 1540, 710));
 
-        lblBackground.setBackground(new java.awt.Color(255, 255, 255));
-        getContentPane().add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 1540, 820));
-
         txtSearch.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
         txtSearch.setText("Search item name...");
         txtSearch.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -473,11 +472,11 @@ btnBack.setIcon(
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtSearchKeyReleased(evt);
             }
-            public void keyTyped(java.awt.event.KeyEvent evt) {
-                txtSearchKeyTyped(evt);
-            }
         });
         getContentPane().add(txtSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 130, 310, -1));
+
+        lblBackground.setBackground(new java.awt.Color(255, 255, 255));
+        getContentPane().add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 1540, 820));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -512,10 +511,6 @@ btnBack.setIcon(
         searchItems();
         // TODO add your handling code here:
     }//GEN-LAST:event_txtSearchKeyReleased
-
-    private void txtSearchKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtSearchKeyTyped
-        txtSearch.setText(""); // TODO add your handling code here:
-    }//GEN-LAST:event_txtSearchKeyTyped
 
     /**
      * @param args the command line arguments

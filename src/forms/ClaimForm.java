@@ -20,6 +20,8 @@ import javax.swing.JOptionPane;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import dao.ItemDAO;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 
 /**
  *
@@ -452,14 +454,36 @@ btnBack.setIcon(
 
         if(result == JFileChooser.APPROVE_OPTION){
 
-            File selectedFile =
+            try {
+
+    File selectedFile =
             chooser.getSelectedFile();
 
-            proofImagePath =
-            selectedFile.getAbsolutePath();
+    File destination =
+            new File(
+                    "dataimage/" +
+                    selectedFile.getName());
 
-            lblImageName.setText(
-                selectedFile.getName());
+    Files.copy(
+            selectedFile.toPath(),
+            destination.toPath(),
+            StandardCopyOption.REPLACE_EXISTING);
+
+    proofImagePath =
+            "dataimage/" +
+            selectedFile.getName();
+
+    lblImageName.setText(
+            selectedFile.getName());
+
+} catch(Exception e) {
+
+    e.printStackTrace();
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Failed to save image.");
+}
         }// TODO add your handling code here:
     }//GEN-LAST:event_btnChooseImageActionPerformed
 
@@ -560,7 +584,18 @@ btnBack.setIcon(
             tf.format(time));
 
     claim.setClaimStatus(
-            "Approved");
+        "Approved");
+
+    claim.setApprovedBy(
+        currentUser.getUserId());
+
+    SimpleDateFormat approvalFormat =
+        new SimpleDateFormat(
+                "yyyy-MM-dd HH:mm:ss");
+
+    claim.setApprovedDate(
+        approvalFormat.format(
+                new Date()));
 
     ClaimDAO dao =
             new ClaimDAO();
@@ -611,16 +646,36 @@ dispose();
 
         if(result == JFileChooser.APPROVE_OPTION){
 
-            File selectedFile =
+            try {
+
+    File selectedFile =
             chooser.getSelectedFile();
 
-            studentIdImagePath =
-            selectedFile.getAbsolutePath();
+    File destination =
+            new File(
+                    "dataimage/" +
+                    selectedFile.getName());
 
-            lblImageId.setText(
-                selectedFile.getName());
+    Files.copy(
+            selectedFile.toPath(),
+            destination.toPath(),
+            StandardCopyOption.REPLACE_EXISTING);
 
+    studentIdImagePath =
+            "dataimage/" +
+            selectedFile.getName();
 
+    lblImageId.setText(
+            selectedFile.getName());
+
+} catch(Exception e) {
+
+    e.printStackTrace();
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Failed to save image.");
+}
         }// TODO add your handling code here:
     }//GEN-LAST:event_btnImageIDActionPerformed
 private final int HOVER_OFFSET = 5;

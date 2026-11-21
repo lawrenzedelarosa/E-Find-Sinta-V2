@@ -21,17 +21,19 @@ public class ClaimDAO {
             Claim claim) {
 
         String sql =
-            "INSERT INTO claims (" +
-            "item_id," +
-            "claimant_name," +
-            "student_id_image," +
-            "proof_image," +
-            "item_description," +
-            "date_lost," +
-            "time_lost," +
-            "location_lost," +
-            "claim_status" +
-            ") VALUES (?,?,?,?,?,?,?,?,?)";
+    "INSERT INTO claims (" +
+    "item_id," +
+    "claimant_name," +
+    "student_id_image," +
+    "proof_image," +
+    "item_description," +
+    "date_lost," +
+    "time_lost," +
+    "location_lost," +
+    "claim_status," +
+    "approved_by," +
+    "approved_date" +
+    ") VALUES (?,?,?,?,?,?,?,?,?,?,?)";
 
         try {
 
@@ -76,6 +78,14 @@ public class ClaimDAO {
             pst.setString(
                     9,
                     claim.getClaimStatus());
+            
+            pst.setInt(
+                    10,
+                    claim.getApprovedBy());
+
+            pst.setString(
+                    11,
+                    claim.getApprovedDate());
 
             return pst.executeUpdate() > 0;
 
@@ -251,6 +261,12 @@ public class ClaimDAO {
 
             claim.setClaimStatus(
                     rs.getString("claim_status"));
+            
+            claim.setApprovedBy(
+                    rs.getInt("approved_by"));
+
+            claim.setApprovedDate(
+                    rs.getString("approved_date"));
 
             return claim;
         }

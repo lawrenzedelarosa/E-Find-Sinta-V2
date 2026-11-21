@@ -21,6 +21,8 @@ import dao.ClaimDAO;
 import dao.ItemDAO;
 import java.awt.Color;
 import java.awt.Cursor;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 
 /**
  *
@@ -494,15 +496,36 @@ btnBack.setIcon(
         chooser.showOpenDialog(this);
 
         if(result == JFileChooser.APPROVE_OPTION){
+        try {
 
-            File selectedFile =
+    File selectedFile =
             chooser.getSelectedFile();
 
-            studentIdImagePath =
-            selectedFile.getAbsolutePath();
+    File destination =
+            new File(
+                    "dataimage/" +
+                    selectedFile.getName());
 
-            lblChooseID.setText(
-                selectedFile.getName());
+    Files.copy(
+            selectedFile.toPath(),
+            destination.toPath(),
+            StandardCopyOption.REPLACE_EXISTING);
+
+    studentIdImagePath =
+            "dataimage/" +
+            selectedFile.getName();
+
+    lblChooseID.setText(
+            selectedFile.getName());
+
+} catch(Exception e) {
+
+    e.printStackTrace();
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Failed to save image.");
+}
         }// TODO add your handling code here:
     }//GEN-LAST:event_btnChooseIDActionPerformed
 
@@ -515,15 +538,36 @@ btnBack.setIcon(
 
         if(result == JFileChooser.APPROVE_OPTION){
 
-            File selectedFile =
+            try {
+
+    File selectedFile =
             chooser.getSelectedFile();
 
-            proofImagePath =
-            selectedFile.getAbsolutePath();
+    File destination =
+            new File(
+                    "dataimage/" +
+                    selectedFile.getName());
 
-            lblProof.setText(
-                selectedFile.getName());
-            
+    Files.copy(
+            selectedFile.toPath(),
+            destination.toPath(),
+            StandardCopyOption.REPLACE_EXISTING);
+
+    proofImagePath =
+            "dataimage/" +
+            selectedFile.getName();
+
+    lblProof.setText(
+            selectedFile.getName());
+
+} catch(Exception e) {
+
+    e.printStackTrace();
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Failed to save image.");
+}
         }
 // TODO add your handling code here:
     }//GEN-LAST:event_btnProofActionPerformed

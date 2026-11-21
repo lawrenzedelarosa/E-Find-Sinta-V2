@@ -20,6 +20,10 @@ import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import javax.swing.JOptionPane;
+
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
+
 import dao.ItemDAO;
 import models.Item;
 public class FoundForm extends javax.swing.JFrame {
@@ -593,14 +597,40 @@ int result =
 
 if(result == JFileChooser.APPROVE_OPTION){
 
+    
+
+    try {
+
     File selectedFile =
             chooser.getSelectedFile();
 
+    File destination =
+            new File(
+                    "dataimage/" +
+                    selectedFile.getName());
+
+    Files.copy(
+            selectedFile.toPath(),
+            destination.toPath(),
+            StandardCopyOption.REPLACE_EXISTING);
+
     selectedImagePath =
-            selectedFile.getAbsolutePath();
+            "dataimage/" +
+            selectedFile.getName();
 
     lblImageName.setText(
             selectedFile.getName());
+
+} catch(Exception e) {
+
+    e.printStackTrace();
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Failed to save image.");
+}
+
+    
 }// TODO add your handling code here:
     }//GEN-LAST:event_btnChooseImageActionPerformed
 

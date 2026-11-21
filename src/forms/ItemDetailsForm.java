@@ -18,6 +18,8 @@ import models.Item;
 import dao.ItemDAO;
 import java.awt.Color;
 import java.awt.Cursor;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 
 /**
  *
@@ -954,15 +956,39 @@ dispose();
 
         if(result == JFileChooser.APPROVE_OPTION){
 
-            File selectedFile =
+            try {
+
+    File selectedFile =
             chooser.getSelectedFile();
 
-            selectedImagePath =
-            selectedFile.getAbsolutePath();
+    File destination =
+            new File(
+                    "dataimage/" +
+                    selectedFile.getName());
 
-            lblImageName.setText(
-                selectedFile.getName());
-        }// TODO add your handling code here:
+    Files.copy(
+            selectedFile.toPath(),
+            destination.toPath(),
+            StandardCopyOption.REPLACE_EXISTING);
+
+    selectedImagePath =
+            "dataimage/" +
+            selectedFile.getName();
+
+    lblImageName.setText(
+            selectedFile.getName());
+
+} catch(Exception e) {
+
+    e.printStackTrace();
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Failed to save image.");
+}
+
+    
+}// TODO add your handling code here:
     }//GEN-LAST:event_btnChooseImageActionPerformed
 
     private void cmbCategoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbCategoryActionPerformed

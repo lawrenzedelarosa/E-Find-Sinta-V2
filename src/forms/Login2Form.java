@@ -161,10 +161,10 @@ btnBack.setIcon(
 
         txtIDNumber.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         txtIDNumber.addActionListener(this::txtIDNumberActionPerformed);
-        getContentPane().add(txtIDNumber, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 430, 350, 40));
+        getContentPane().add(txtIDNumber, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 430, 350, 45));
 
         txtPassword.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        getContentPane().add(txtPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 490, 350, 40));
+        getContentPane().add(txtPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 490, 350, 45));
 
         btnLogin.setBackground(new java.awt.Color(102, 0, 25));
         btnLogin.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
@@ -173,7 +173,7 @@ btnBack.setIcon(
         btnLogin.setBorderPainted(false);
         btnLogin.addActionListener(this::btnLoginActionPerformed);
         getContentPane().add(btnLogin, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 570, -1, -1));
-        getContentPane().add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 30, 1610, 940));
+        getContentPane().add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 1610, 940));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents

@@ -27,6 +27,9 @@ public class Claim {
     private String locationLost;
 
     private String claimStatus;
+    
+    private int approvedBy;
+    private String approvedDate;
 
     public Claim() {
     }
@@ -110,4 +113,20 @@ public class Claim {
     public void setClaimStatus(String claimStatus) {
         this.claimStatus = claimStatus;
     }
+    
+    public int getApprovedBy() {
+    return approvedBy;
+}
+
+    public void setApprovedBy(int approvedBy) {
+    this.approvedBy = approvedBy;
+}
+
+    public String getApprovedDate() {
+    return approvedDate;
+}
+
+    public void setApprovedDate(String approvedDate) {
+    this.approvedDate = approvedDate;
+}
 }
