@@ -13,8 +13,8 @@ public class DBConnection {
         try {
             Connection con = DriverManager.getConnection(
                 "jdbc:mysql://localhost:3306/efindsinta_V2",
-                "root",
-                "December292005."
+                "efindsinta_user",
+                "EFindSinta2026!"
             );
 
             System.out.println("Connected Successfully!");
