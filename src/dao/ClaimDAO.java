@@ -14,6 +14,8 @@ import models.Claim;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.nio.file.Files;
+import java.io.File;
 
 public class ClaimDAO {
 
@@ -24,15 +26,15 @@ public class ClaimDAO {
     "INSERT INTO claims (" +
     "item_id," +
     "claimant_name," +
-    "student_id_image," +
-    "proof_image," +
     "item_description," +
     "date_lost," +
     "time_lost," +
     "location_lost," +
     "claim_status," +
     "approved_by," +
-    "approved_date" +
+    "approved_date," +
+    "student_id_data," +
+    "proof_data" +
     ") VALUES (?,?,?,?,?,?,?,?,?,?,?)";
 
         try {
@@ -53,39 +55,39 @@ public class ClaimDAO {
 
             pst.setString(
                     3,
-                    claim.getStudentIdImage());
-
-            pst.setString(
-                    4,
-                    claim.getProofImage());
-
-            pst.setString(
-                    5,
                     claim.getItemDescription());
 
             pst.setString(
-                    6,
+                    4,
                     claim.getDateLost());
 
             pst.setString(
-                    7,
+                    5,
                     claim.getTimeLost());
 
             pst.setString(
-                    8,
+                    6,
                     claim.getLocationLost());
 
             pst.setString(
-                    9,
+                    7,
                     claim.getClaimStatus());
             
             pst.setInt(
-                    10,
+                    8,
                     claim.getApprovedBy());
 
             pst.setString(
-                    11,
+                    9,
                     claim.getApprovedDate());
+            
+            pst.setBytes(
+                    10,
+                    claim.getStudentIdData());
+
+            pst.setBytes(
+                    11,
+                    claim.getProofData());
 
             return pst.executeUpdate() > 0;
 
@@ -132,12 +134,12 @@ public class ClaimDAO {
     String sql =
         "UPDATE claims SET " +
         "claimant_name = ?, " +
-        "student_id_image = ?, " +
-        "proof_image = ?, " +
         "item_description = ?, " +
         "date_lost = ?, " +
         "time_lost = ?, " +
-        "location_lost = ? " +
+        "location_lost = ? ," +
+        "student_id_data = ? ," +
+        "proof_data = ?" +
         "WHERE claim_id = ?";
 
     try {
@@ -152,22 +154,22 @@ public class ClaimDAO {
                 claim.getClaimantName());
 
         pst.setString(2,
-                claim.getStudentIdImage());
-
-        pst.setString(3,
-                claim.getProofImage());
-
-        pst.setString(4,
                 claim.getItemDescription());
 
-        pst.setString(5,
+        pst.setString(3,
                 claim.getDateLost());
 
-        pst.setString(6,
+        pst.setString(4,
                 claim.getTimeLost());
 
-        pst.setString(7,
-                claim.getLocationLost());
+        pst.setString(5,
+        claim.getLocationLost());
+
+        pst.setBytes(6,
+                claim.getStudentIdData());
+
+        pst.setBytes(7,
+                claim.getProofData());
 
         pst.setInt(8,
                 claim.getClaimId());
@@ -241,12 +243,6 @@ public class ClaimDAO {
             claim.setClaimantName(
                     rs.getString("claimant_name"));
 
-            claim.setStudentIdImage(
-                    rs.getString("student_id_image"));
-
-            claim.setProofImage(
-                    rs.getString("proof_image"));
-
             claim.setItemDescription(
                     rs.getString("item_description"));
 
@@ -267,6 +263,14 @@ public class ClaimDAO {
 
             claim.setApprovedDate(
                     rs.getString("approved_date"));
+            
+            claim.setStudentIdData(
+                    rs.getBytes(
+                            "student_id_data"));
+
+            claim.setProofData(
+                    rs.getBytes(
+                            "proof_data"));
 
             return claim;
         }
@@ -278,5 +282,7 @@ public class ClaimDAO {
 
     return null;
 }
+    
+    
 
 }

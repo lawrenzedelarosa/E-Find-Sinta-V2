@@ -32,8 +32,8 @@ public class ClaimedForm extends javax.swing.JFrame {
     private User currentUser;
     private Item item;
     private Claim claim;
-    private String studentIdImagePath;
-    private String proofImagePath;
+    private byte[] studentIdData;
+    private byte[] proofData;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ClaimedForm.class.getName());
 
     /**
@@ -174,14 +174,12 @@ btnBack.setIcon(
 
     e.printStackTrace();
 }
-    lblChooseID.setText(
-            claim.getStudentIdImage());
-    if(claim.getStudentIdImage() != null
-        && !claim.getStudentIdImage().isEmpty()) {
+    
+    if(claim.getStudentIdData() != null) {
 
     ImageIcon icon =
-            new ImageIcon(
-                    claim.getStudentIdImage());
+        new ImageIcon(
+                claim.getStudentIdData());
 
     Image img =
             icon.getImage();
@@ -195,16 +193,18 @@ btnBack.setIcon(
     lblIDImage.setIcon(
             new ImageIcon(
                     scaledImg));
+    
+    lblChooseID.setText(
+            "Image loaded from database");
 }
     
-    lblProof.setText(
-            claim.getProofImage());
-    if(claim.getProofImage() != null
-        && !claim.getProofImage().isEmpty()) {
+    
+    
+    if(claim.getProofData() != null) {
 
     ImageIcon icon =
-            new ImageIcon(
-                    claim.getProofImage());
+        new ImageIcon(
+                claim.getProofData());
 
     Image img =
             icon.getImage();
@@ -218,6 +218,9 @@ btnBack.setIcon(
     lblProofImage.setIcon(
             new ImageIcon(
                     scaledImg));
+    
+    lblProof.setText(
+            "Image loaded from database");
 }
     }
     @SuppressWarnings("unchecked")
@@ -496,37 +499,45 @@ btnBack.setIcon(
         chooser.showOpenDialog(this);
 
         if(result == JFileChooser.APPROVE_OPTION){
-        try {
 
-    File selectedFile =
-            chooser.getSelectedFile();
+    try {
 
-    File destination =
-            new File(
-                    "dataimage/" +
-                    selectedFile.getName());
+        File selectedFile =
+                chooser.getSelectedFile();
 
-    Files.copy(
-            selectedFile.toPath(),
-            destination.toPath(),
-            StandardCopyOption.REPLACE_EXISTING);
+        studentIdData =
+                Files.readAllBytes(
+                        selectedFile.toPath());
+        
+        ImageIcon icon =
+                new ImageIcon(
+                        selectedFile.getAbsolutePath());
 
-    studentIdImagePath =
-            "dataimage/" +
-            selectedFile.getName();
+        Image img =
+                icon.getImage();
 
-    lblChooseID.setText(
-            selectedFile.getName());
+        Image scaledImg =
+                img.getScaledInstance(
+                        lblIDImage.getWidth(),
+                        lblIDImage.getHeight(),
+                        Image.SCALE_SMOOTH);
 
-} catch(Exception e) {
+        lblIDImage.setIcon(
+                new ImageIcon(
+                        scaledImg));
 
-    e.printStackTrace();
+        lblChooseID.setText(
+                selectedFile.getName());
 
-    JOptionPane.showMessageDialog(
-            this,
-            "Failed to save image.");
-}
-        }// TODO add your handling code here:
+    } catch(Exception e) {
+
+        e.printStackTrace();
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Failed to load image.");
+    }
+}// TODO add your handling code here:
     }//GEN-LAST:event_btnChooseIDActionPerformed
 
     private void btnProofActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProofActionPerformed
@@ -538,36 +549,44 @@ btnBack.setIcon(
 
         if(result == JFileChooser.APPROVE_OPTION){
 
-            try {
+    try {
 
-    File selectedFile =
-            chooser.getSelectedFile();
+        File selectedFile =
+                chooser.getSelectedFile();
 
-    File destination =
-            new File(
-                    "dataimage/" +
-                    selectedFile.getName());
+        proofData =
+                Files.readAllBytes(
+                        selectedFile.toPath());
+        
+        ImageIcon icon =
+                new ImageIcon(
+                        selectedFile.getAbsolutePath());
 
-    Files.copy(
-            selectedFile.toPath(),
-            destination.toPath(),
-            StandardCopyOption.REPLACE_EXISTING);
+        Image img =
+                icon.getImage();
 
-    proofImagePath =
-            "dataimage/" +
-            selectedFile.getName();
+        Image scaledImg =
+                img.getScaledInstance(
+                        lblProofImage.getWidth(),
+                        lblProofImage.getHeight(),
+                        Image.SCALE_SMOOTH);
 
-    lblProof.setText(
-            selectedFile.getName());
+        lblProofImage.setIcon(
+                new ImageIcon(
+                        scaledImg));
 
-} catch(Exception e) {
+        lblProof.setText(
+                selectedFile.getName());
 
-    e.printStackTrace();
+    } catch(Exception e) {
 
-    JOptionPane.showMessageDialog(
-            this,
-            "Failed to save image.");
-}
+        e.printStackTrace();
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Failed to load image.");
+    }
+
         }
 // TODO add your handling code here:
     }//GEN-LAST:event_btnProofActionPerformed
@@ -632,15 +651,16 @@ btnBack.setIcon(
                     .getText()
                     .trim());
 
-    updatedClaim.setStudentIdImage(
-            studentIdImagePath != null
-            ? studentIdImagePath
-            : claim.getStudentIdImage());
+    
+    updatedClaim.setStudentIdData(
+        studentIdData != null
+        ? studentIdData
+        : claim.getStudentIdData());
 
-    updatedClaim.setProofImage(
-            proofImagePath != null
-            ? proofImagePath
-            : claim.getProofImage());
+    updatedClaim.setProofData(
+        proofData != null
+        ? proofData
+        : claim.getProofData());
 
     updatedClaim.setItemDescription(
             txtDescription.getText()

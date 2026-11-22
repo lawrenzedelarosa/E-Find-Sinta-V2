@@ -29,7 +29,7 @@ import models.Item;
 public class FoundForm extends javax.swing.JFrame {
     private User currentUser;
     private String category;
-    private String selectedImagePath;
+    private byte[] imageData;
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FoundForm.class.getName());
 
@@ -331,6 +331,8 @@ btnBack.setIcon(
         jdcDate.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
 
         txtAmount.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        txtAmount.setText("0");
+        txtAmount.addActionListener(this::txtAmountActionPerformed);
         txtAmount.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtAmountKeyTyped(evt);
@@ -597,41 +599,29 @@ int result =
 
 if(result == JFileChooser.APPROVE_OPTION){
 
-    
-
     try {
 
-    File selectedFile =
-            chooser.getSelectedFile();
+        File selectedFile =
+                chooser.getSelectedFile();
 
-    File destination =
-            new File(
-                    "dataimage/" +
-                    selectedFile.getName());
+        imageData =
+                Files.readAllBytes(
+                        selectedFile.toPath());
 
-    Files.copy(
-            selectedFile.toPath(),
-            destination.toPath(),
-            StandardCopyOption.REPLACE_EXISTING);
+        lblImageName.setText(
+                selectedFile.getName());
 
-    selectedImagePath =
-            "dataimage/" +
-            selectedFile.getName();
+    } catch(Exception e) {
 
-    lblImageName.setText(
-            selectedFile.getName());
+        e.printStackTrace();
 
-} catch(Exception e) {
-
-    e.printStackTrace();
-
-    JOptionPane.showMessageDialog(
-            this,
-            "Failed to save image.");
+        JOptionPane.showMessageDialog(
+                this,
+                "Failed to load image.");
+    }
 }
 
-    
-}// TODO add your handling code here:
+// TODO add your handling code here:
     }//GEN-LAST:event_btnChooseImageActionPerformed
 
     private void btnsaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnsaveActionPerformed
@@ -760,7 +750,7 @@ if(txtStorageLocation.getText().trim().isEmpty()){
 }
 
 // IMAGE
-if(selectedImagePath == null){
+if(imageData == null){
 
     JOptionPane.showMessageDialog(
             this,
@@ -814,8 +804,8 @@ SimpleDateFormat timeFormat =
 item.setTimeFound(
         timeFormat.format(time));
 
-item.setImagePath(
-        selectedImagePath);
+item.setImageData(
+        imageData);
 
 if(category.equals("Electronics")){
 
@@ -905,6 +895,10 @@ private final int HOVER_OFFSET = 5;
 );
 // TODO add your handling code here:
     }//GEN-LAST:event_btnsaveMouseExited
+
+    private void txtAmountActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtAmountActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtAmountActionPerformed
 
     /**
      * @param args the command line arguments

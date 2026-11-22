@@ -108,26 +108,35 @@ public class ClaimedItemsForm extends javax.swing.JFrame {
     lblImage.setPreferredSize(
         new Dimension(220, 180));
     
-    if(item.getImagePath() != null
-        && !item.getImagePath().isEmpty()) {
+    ImageIcon icon;
 
-    ImageIcon icon =
+if(item.getImageData() != null) {
+
+    icon =
             new ImageIcon(
-                    item.getImagePath());
+                    item.getImageData());
 
-    Image img =
-            icon.getImage();
+} else {
 
-    Image scaledImg =
-            img.getScaledInstance(
-                    220,
-                    180,
-                    Image.SCALE_SMOOTH);
-
-    lblImage.setIcon(
+    icon =
             new ImageIcon(
-                    scaledImg));
-}   
+                    getClass().getResource(
+                            "/images/imagefallback.png"));
+}
+
+Image img =
+        icon.getImage();
+
+Image scaledImg =
+        img.getScaledInstance(
+                220,
+                180,
+                Image.SCALE_SMOOTH);
+
+lblImage.setIcon(
+        new ImageIcon(
+                scaledImg));
+
     
     JLabel lblName =
         new JLabel(

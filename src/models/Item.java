@@ -21,12 +21,13 @@ public class Item {
     private String surrenderedStudentId;
     private String storageLocation;
     private String receiver;
-    private String imagePath;
     private String dateFound;
     private String timeFound;
     private String locationFound;
     private String status;
     private int reportedBy;
+    
+    private byte[] imageData;
 
     public Item() {
     }
@@ -126,14 +127,7 @@ public class Item {
     public void setReceiver(String receiver) {
         this.receiver = receiver;
     }
-
-    public String getImagePath() {
-        return imagePath;
-    }
-
-    public void setImagePath(String imagePath) {
-        this.imagePath = imagePath;
-    }
+    
 
     public String getDateFound() {
         return dateFound;
@@ -173,5 +167,13 @@ public class Item {
 
     public void setReportedBy(int reportedBy) {
         this.reportedBy = reportedBy;
-    }   
+    }
+    
+    public byte[] getImageData() {
+    return imageData;
+    }
+    
+    public void setImageData(byte[] imageData) {
+    this.imageData = imageData;
+    }
 }

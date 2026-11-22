@@ -117,35 +117,21 @@ public class UnclaimedItemForm extends javax.swing.JFrame {
 
     ImageIcon icon;
 
-try {
-
-    if(item.getImagePath() != null
-            && !item.getImagePath().isEmpty()
-            && new File(
-                    item.getImagePath())
-                    .exists()) {
-
-        icon =
-            new ImageIcon(
-                    item.getImagePath());
-
-    } else {
-
-        icon =
-            new ImageIcon(
-                getClass().getResource(
-                    "/images/imagefallback.png"));
-    }
-
-} catch(Exception e) {
+if(item.getImageData() != null) {
 
     icon =
-        new ImageIcon(
-            getClass().getResource(
-                "/images/imagefallback.png"));
+            new ImageIcon(
+                    item.getImageData());
+
+} else {
+
+    icon =
+            new ImageIcon(
+                    getClass().getResource(
+                            "/images/imagefallback.png"));
 }
 
-    Image img =
+Image img =
         icon.getImage();
 
 Image scaledImg =

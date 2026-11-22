@@ -18,6 +18,9 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.sql.ResultSet;
 import java.sql.Statement;
+
+import java.io.File;
+import java.nio.file.Files;
 public class ItemDAO {
     
     public int addItem(Item item) {
@@ -35,13 +38,13 @@ public class ItemDAO {
     "surrendered_student_id," +
     "storage_location," +
     "receiver," +
-    "image_path," +
     "date_found," +
     "time_found," +
     "location_found," +
     "status," +
-    "reported_by" +
-    ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+    "reported_by," +
+    "image_data" +
+    ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
 
     try {
 
@@ -68,14 +71,14 @@ public class ItemDAO {
         pst.setString(10, item.getStorageLocation());
         pst.setString(11, item.getReceiver());
 
-        pst.setString(12, item.getImagePath());
+        pst.setString(12, item.getDateFound());
+        pst.setString(13, item.getTimeFound());
+        pst.setString(14, item.getLocationFound());
+        pst.setString(15, item.getStatus());
 
-        pst.setString(13, item.getDateFound());
-        pst.setString(14, item.getTimeFound());
-        pst.setString(15, item.getLocationFound());
-        pst.setString(16, item.getStatus());
-
-        pst.setInt(17, item.getReportedBy());
+        pst.setInt(16, item.getReportedBy());
+        
+        pst.setBytes(17, item.getImageData());
 
         int rowsAffected =
         pst.executeUpdate();
@@ -108,7 +111,7 @@ return -1;
 
     String sql =
             "SELECT * FROM items " +
-            "WHERE category = ?" +
+            "WHERE category = ? " +
             "AND status = 'Found'";
 
     try {
@@ -166,9 +169,6 @@ return -1;
     item.setReceiver(
             rs.getString("receiver"));
 
-    item.setImagePath(
-            rs.getString("image_path"));
-
     item.setDateFound(
             rs.getString("date_found"));
 
@@ -183,6 +183,10 @@ return -1;
 
     item.setReportedBy(
             rs.getInt("reported_by"));
+    
+    item.setImageData(
+        rs.getBytes(
+                "image_data"));
 
     items.add(item);
 }
@@ -236,14 +240,15 @@ return -1;
             item.setDescription(
                     rs.getString("description"));
 
-            item.setImagePath(
-                    rs.getString("image_path"));
-
             item.setDateFound(
                     rs.getString("date_found"));
 
             item.setStatus(
                     rs.getString("status"));
+            
+            item.setImageData(
+            rs.getBytes(
+                "image_data"));
 
             items.add(item);
         }
@@ -297,14 +302,15 @@ return -1;
             item.setDescription(
                     rs.getString("description"));
 
-            item.setImagePath(
-                    rs.getString("image_path"));
-
             item.setDateFound(
                     rs.getString("date_found"));
 
             item.setStatus(
                     rs.getString("status"));
+            
+            item.setImageData(
+            rs.getBytes(
+                "image_data"));
 
             items.add(item);
         }
@@ -331,10 +337,10 @@ return -1;
         "surrendered_by = ?, " +
         "surrendered_student_id = ?, " +
         "storage_location = ?, " +
-        "image_path = ?, " +
         "date_found = ?, " +
         "time_found = ?, " +
-        "location_found = ? " +
+        "location_found = ?, " +
+        "image_data = ? " +
         "WHERE item_id = ?";
 
     try {
@@ -358,11 +364,11 @@ return -1;
         pst.setString(9, item.getSurrenderedStudentId());
         pst.setString(10, item.getStorageLocation());
 
-        pst.setString(11, item.getImagePath());
+        pst.setString(11, item.getDateFound());
+        pst.setString(12, item.getTimeFound());
+        pst.setString(13, item.getLocationFound());
 
-        pst.setString(12, item.getDateFound());
-        pst.setString(13, item.getTimeFound());
-        pst.setString(14, item.getLocationFound());
+        pst.setBytes(14, item.getImageData());
 
         pst.setInt(15, item.getItemId());
 
@@ -596,14 +602,15 @@ return -1;
             item.setDescription(
                     rs.getString("description"));
 
-            item.setImagePath(
-                    rs.getString("image_path"));
-
             item.setDateFound(
                     rs.getString("date_found"));
 
             item.setStatus(
                     rs.getString("status"));
+            
+            item.setImageData(
+            rs.getBytes(
+                "image_data"));
 
             items.add(item);
         }
@@ -661,14 +668,15 @@ return -1;
             item.setDescription(
                     rs.getString("description"));
 
-            item.setImagePath(
-                    rs.getString("image_path"));
-
             item.setDateFound(
                     rs.getString("date_found"));
 
             item.setStatus(
                     rs.getString("status"));
+            
+            item.setImageData(
+            rs.getBytes(
+                "image_data"));
 
             items.add(item);
         }
@@ -690,7 +698,7 @@ return -1;
             String sql =
             "SELECT * FROM items " +
             "WHERE status = 'Found' " +
-            "AND DATEDIFF(CURDATE(), date_found) >= 105" +
+            "AND DATEDIFF(CURDATE(), date_found) >= 105 " +
             "AND item_name LIKE ?";
             
     
@@ -729,14 +737,15 @@ return -1;
             item.setDescription(
                     rs.getString("description"));
 
-            item.setImagePath(
-                    rs.getString("image_path"));
-
             item.setDateFound(
                     rs.getString("date_found"));
 
             item.setStatus(
                     rs.getString("status"));
+            
+            item.setImageData(
+            rs.getBytes(
+                "image_data"));
 
             items.add(item);
         }
@@ -748,5 +757,7 @@ return -1;
 
     return items;
 }
+        
+    
 }
 

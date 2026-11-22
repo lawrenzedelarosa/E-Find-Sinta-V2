@@ -118,33 +118,29 @@ public class ClaimItemsForm extends javax.swing.JFrame {
 
 try {
 
-    if(item.getImagePath() != null
-            && !item.getImagePath().isEmpty()
-            && new File(
-                    item.getImagePath())
-                    .exists()) {
+    if(item.getImageData() != null) {
 
         icon =
-            new ImageIcon(
-                    item.getImagePath());
+                new ImageIcon(
+                        item.getImageData());
 
     } else {
 
         icon =
-            new ImageIcon(
-                getClass().getResource(
-                    "/images/imagefallback.png"));
+                new ImageIcon(
+                    getClass().getResource(
+                        "/images/imagefallback.png"));
     }
 
 } catch(Exception e) {
 
     icon =
-        new ImageIcon(
-            getClass().getResource(
-                "/images/imagefallback.png"));
+            new ImageIcon(
+                getClass().getResource(
+                    "/images/imagefallback.png"));
 }
 
-    Image img =
+Image img =
         icon.getImage();
 
 Image scaledImg =

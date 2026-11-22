@@ -29,7 +29,7 @@ public class ItemDetailsForm extends javax.swing.JFrame {
     private User currentUser;
     private String category;
     private Item item;
-    private String selectedImagePath;
+    private byte[] imageData;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ItemDetailsForm.class.getName());
 
     /**
@@ -247,14 +247,13 @@ btnBack.setIcon(
             String.valueOf(
                     item.getAmount()));
 
-    lblImageName.setText(
-            item.getImagePath());
-    if(item.getImagePath() != null
-        && !item.getImagePath().isEmpty()) {
+    
+    
+    if(item.getImageData() != null) {
 
     ImageIcon icon =
             new ImageIcon(
-                    item.getImagePath());
+                    item.getImageData());
 
     Image img =
             icon.getImage();
@@ -268,6 +267,9 @@ btnBack.setIcon(
     lblImage.setIcon(
             new ImageIcon(
                     scaledImg));
+    
+    lblImageName.setText(
+            "Image loaded from database");
 }
     try {
 
@@ -334,7 +336,7 @@ btnBack.setIcon(
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblImage.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logop.png"))); // NOI18N
+        lblImage.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/imagefallback.png"))); // NOI18N
         getContentPane().add(lblImage, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 90, 560, 390));
 
         jPanel1.setBackground(new java.awt.Color(69, 1, 1));
@@ -877,10 +879,10 @@ if(!txtAmount.getText().trim().isEmpty()){
                     txtAmount.getText().trim()));
 }
 
-updatedItem.setImagePath(
-        selectedImagePath != null
-        ? selectedImagePath
-        : item.getImagePath());
+updatedItem.setImageData(
+        imageData != null
+        ? imageData 
+        : item.getImageData());
 
 SimpleDateFormat sdf =
         new SimpleDateFormat(
@@ -956,38 +958,43 @@ dispose();
 
         if(result == JFileChooser.APPROVE_OPTION){
 
-            try {
+    try {
 
-    File selectedFile =
-            chooser.getSelectedFile();
+        File selectedFile =
+                chooser.getSelectedFile();
 
-    File destination =
-            new File(
-                    "dataimage/" +
-                    selectedFile.getName());
+        imageData =
+                Files.readAllBytes(
+                        selectedFile.toPath());
 
-    Files.copy(
-            selectedFile.toPath(),
-            destination.toPath(),
-            StandardCopyOption.REPLACE_EXISTING);
+        ImageIcon icon =
+                new ImageIcon(
+                        selectedFile.getAbsolutePath());
 
-    selectedImagePath =
-            "dataimage/" +
-            selectedFile.getName();
+        Image img =
+                icon.getImage();
 
-    lblImageName.setText(
-            selectedFile.getName());
+        Image scaledImg =
+                img.getScaledInstance(
+                        lblImage.getWidth(),
+                        lblImage.getHeight(),
+                        Image.SCALE_SMOOTH);
 
-} catch(Exception e) {
+        lblImage.setIcon(
+                new ImageIcon(
+                        scaledImg));
 
-    e.printStackTrace();
+        lblImageName.setText(
+                selectedFile.getName());
 
-    JOptionPane.showMessageDialog(
-            this,
-            "Failed to save image.");
-}
+    } catch(Exception e) {
 
-    
+        e.printStackTrace();
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Failed to load image.");
+    }
 }// TODO add your handling code here:
     }//GEN-LAST:event_btnChooseImageActionPerformed
 

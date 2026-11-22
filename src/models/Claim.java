@@ -17,9 +17,6 @@ public class Claim {
 
     private String claimantName;
 
-    private String studentIdImage;
-    private String proofImage;
-
     private String itemDescription;
 
     private String dateLost;
@@ -30,6 +27,9 @@ public class Claim {
     
     private int approvedBy;
     private String approvedDate;
+    
+    private byte[] studentIdData;
+    private byte[] proofData;
 
     public Claim() {
     }
@@ -56,22 +56,6 @@ public class Claim {
 
     public void setClaimantName(String claimantName) {
         this.claimantName = claimantName;
-    }
-
-    public String getStudentIdImage() {
-        return studentIdImage;
-    }
-
-    public void setStudentIdImage(String studentIdImage) {
-        this.studentIdImage = studentIdImage;
-    }
-
-    public String getProofImage() {
-        return proofImage;
-    }
-
-    public void setProofImage(String proofImage) {
-        this.proofImage = proofImage;
     }
 
     public String getItemDescription() {
@@ -128,5 +112,21 @@ public class Claim {
 
     public void setApprovedDate(String approvedDate) {
     this.approvedDate = approvedDate;
+}
+    
+    public byte[] getStudentIdData() {
+    return studentIdData;
+}
+
+    public void setStudentIdData(byte[] studentIdData) {
+    this.studentIdData = studentIdData;
+}
+
+    public byte[] getProofData() {
+    return proofData;
+}
+
+    public void setProofData(byte[] proofData) {
+    this.proofData = proofData;
 }
 }

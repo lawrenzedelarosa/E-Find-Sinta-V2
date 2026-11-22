@@ -30,9 +30,9 @@ import java.nio.file.StandardCopyOption;
 public class ClaimForm extends javax.swing.JFrame {
     private User currentUser;
     private Item item;
-    private String category;
-    private String studentIdImagePath;
-    private String proofImagePath;
+    private String category; 
+    private byte[] studentIdData;
+    private byte[] proofData;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ClaimForm.class.getName());
 
     /**
@@ -454,36 +454,27 @@ btnBack.setIcon(
 
         if(result == JFileChooser.APPROVE_OPTION){
 
-            try {
+    try {
 
-    File selectedFile =
-            chooser.getSelectedFile();
+        File selectedFile =
+                chooser.getSelectedFile();
 
-    File destination =
-            new File(
-                    "dataimage/" +
-                    selectedFile.getName());
+        proofData =
+                Files.readAllBytes(
+                        selectedFile.toPath());
 
-    Files.copy(
-            selectedFile.toPath(),
-            destination.toPath(),
-            StandardCopyOption.REPLACE_EXISTING);
+        lblImageName.setText(
+                selectedFile.getName());
 
-    proofImagePath =
-            "dataimage/" +
-            selectedFile.getName();
+    } catch(Exception e) {
 
-    lblImageName.setText(
-            selectedFile.getName());
+        e.printStackTrace();
 
-} catch(Exception e) {
+        JOptionPane.showMessageDialog(
+                this,
+                "Failed to load image.");
+    }
 
-    e.printStackTrace();
-
-    JOptionPane.showMessageDialog(
-            this,
-            "Failed to save image.");
-}
         }// TODO add your handling code here:
     }//GEN-LAST:event_btnChooseImageActionPerformed
 
@@ -498,7 +489,7 @@ btnBack.setIcon(
         return;
     }
 
-    if(studentIdImagePath == null){
+    if(studentIdData == null){
 
         JOptionPane.showMessageDialog(
                 this,
@@ -536,7 +527,7 @@ btnBack.setIcon(
         return;
     }
 
-    if(proofImagePath == null){
+    if(proofData == null){
 
         JOptionPane.showMessageDialog(
                 this,
@@ -552,12 +543,12 @@ btnBack.setIcon(
 
     claim.setClaimantName(
             txtClaimantName.getText().trim());
+    
+    claim.setStudentIdData(
+        studentIdData);
 
-    claim.setStudentIdImage(
-            studentIdImagePath);
-
-    claim.setProofImage(
-            proofImagePath);
+    claim.setProofData(
+        proofData);
 
     claim.setItemDescription(
             txtDescription.getText().trim());
@@ -646,37 +637,29 @@ dispose();
 
         if(result == JFileChooser.APPROVE_OPTION){
 
-            try {
+    try {
 
-    File selectedFile =
-            chooser.getSelectedFile();
+        File selectedFile =
+                chooser.getSelectedFile();
 
-    File destination =
-            new File(
-                    "dataimage/" +
-                    selectedFile.getName());
+        studentIdData =
+                Files.readAllBytes(
+                        selectedFile.toPath());
 
-    Files.copy(
-            selectedFile.toPath(),
-            destination.toPath(),
-            StandardCopyOption.REPLACE_EXISTING);
+        lblImageId.setText(
+                selectedFile.getName());
 
-    studentIdImagePath =
-            "dataimage/" +
-            selectedFile.getName();
+    } catch(Exception e) {
 
-    lblImageId.setText(
-            selectedFile.getName());
+        e.printStackTrace();
 
-} catch(Exception e) {
-
-    e.printStackTrace();
-
-    JOptionPane.showMessageDialog(
-            this,
-            "Failed to save image.");
+        JOptionPane.showMessageDialog(
+                this,
+                "Failed to load image.");
+    }
 }
-        }// TODO add your handling code here:
+        
+// TODO add your handling code here:
     }//GEN-LAST:event_btnImageIDActionPerformed
 private final int HOVER_OFFSET = 5;
     private void btnsaveMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnsaveMouseEntered
