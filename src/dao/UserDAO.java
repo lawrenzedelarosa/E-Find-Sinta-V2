@@ -24,9 +24,9 @@ public class UserDAO {
         User user = null;
 
         String sql =
-                "SELECT * FROM users " +
-                "WHERE employee_id = ? " +
-                "AND password = ?";
+    "SELECT * FROM users " +
+    "WHERE UPPER(employee_id) = ? " +
+    "AND BINARY password = ?";
 
         try {
 

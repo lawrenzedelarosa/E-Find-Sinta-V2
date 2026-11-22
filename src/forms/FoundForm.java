@@ -674,18 +674,8 @@ if(category.equals("Electronics")
     return;
 }
 
-// AMOUNT
-if(category.equals("Personal Items")
-        && txtAmount.getText().trim().isEmpty()){
 
-    JOptionPane.showMessageDialog(
-            this,
-            "Please enter Amount.");
 
-    txtAmount.requestFocus();
-
-    return;
-}
 
 // UNIQUE IDENTIFIER
 if(txtUniqueIdentifier.getText().trim().isEmpty()){
