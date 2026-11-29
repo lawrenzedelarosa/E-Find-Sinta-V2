@@ -93,7 +93,7 @@ btnBack.setIcon(
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
+        lblCategory = new javax.swing.JLabel();
         btnBack = new javax.swing.JButton();
         shadowLabel2 = new Swing.ShadowLabel();
         lblElec = new Swing.ShadowLabel();
@@ -113,9 +113,9 @@ btnBack.setIcon(
 
         jPanel1.setBackground(new java.awt.Color(69, 1, 1));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setText("BACK");
+        lblCategory.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
+        lblCategory.setForeground(new java.awt.Color(255, 255, 255));
+        lblCategory.setText("Back");
 
         btnBack.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/back.png"))); // NOI18N
         btnBack.setBorderPainted(false);
@@ -133,19 +133,19 @@ btnBack.setIcon(
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel1)
-                .addContainerGap(1324, Short.MAX_VALUE))
+                .addGap(46, 46, 46)
+                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblCategory)
+                .addContainerGap(1376, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
-                    .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lblCategory, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -156,17 +156,17 @@ btnBack.setIcon(
         shadowLabel2.setFont(new java.awt.Font("Segoe UI", 1, 72)); // NOI18N
         getContentPane().add(shadowLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 180, 660, 90));
 
-        lblElec.setForeground(new java.awt.Color(195, 165, 38));
+        lblElec.setForeground(new java.awt.Color(245, 207, 5));
         lblElec.setText("UNCLAIMED");
         lblElec.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         getContentPane().add(lblElec, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 490, -1, -1));
 
-        lblElec1.setForeground(new java.awt.Color(195, 165, 38));
+        lblElec1.setForeground(new java.awt.Color(245, 207, 5));
         lblElec1.setText("FOUND");
         lblElec1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         getContentPane().add(lblElec1, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 490, -1, -1));
 
-        lblElec2.setForeground(new java.awt.Color(195, 165, 38));
+        lblElec2.setForeground(new java.awt.Color(245, 207, 5));
         lblElec2.setText("DAY 0");
         lblElec2.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         getContentPane().add(lblElec2, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 390, -1, -1));
@@ -185,12 +185,12 @@ btnBack.setIcon(
         btnElectronics.addActionListener(this::btnElectronicsActionPerformed);
         getContentPane().add(btnElectronics, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 380, 330, 200));
 
-        lblElec3.setForeground(new java.awt.Color(195, 165, 38));
+        lblElec3.setForeground(new java.awt.Color(245, 207, 5));
         lblElec3.setText("DAY 1 - LAST DAY");
         lblElec3.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         getContentPane().add(lblElec3, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 390, -1, -1));
 
-        lblElec4.setForeground(new java.awt.Color(195, 165, 38));
+        lblElec4.setForeground(new java.awt.Color(245, 207, 5));
         lblElec4.setText("OF SEM");
         lblElec4.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         getContentPane().add(lblElec4, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 430, -1, -1));
@@ -219,7 +219,7 @@ btnBack.setIcon(
         lblPersonal.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         getContentPane().add(lblPersonal, new org.netbeans.lib.awtextra.AbsoluteConstraints(1100, 390, -1, -1));
 
-        btnPersonal.setBackground(new java.awt.Color(195, 165, 38));
+        btnPersonal.setBackground(new java.awt.Color(245, 207, 5));
         btnPersonal.setForeground(new java.awt.Color(102, 0, 25));
         btnPersonal.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         btnPersonal.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -238,19 +238,6 @@ btnBack.setIcon(
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void btnBackMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnBackMouseEntered
-        btnBack.setBackground(new Color(235, 205, 50));        // TODO add your handling code here:
-    }//GEN-LAST:event_btnBackMouseEntered
-
-    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
-        UnclaimedCategoryForm category =
-        new UnclaimedCategoryForm(currentUser);
-
-        category.setVisible(true);
-
-        dispose();  // TODO add your handling code here:
-    }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnElectronicsMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnElectronicsMouseEntered
         
@@ -329,6 +316,19 @@ private final int HOVER_OFFSET = 5;
         // TODO add your handling code here:
     }//GEN-LAST:event_btnPersonalActionPerformed
 
+    private void btnBackMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnBackMouseEntered
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnBackMouseEntered
+
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        ClaimCategoryForm category =
+        new ClaimCategoryForm(currentUser);
+
+        category.setVisible(true);
+
+        dispose();  // TODO add your handling code here:
+    }//GEN-LAST:event_btnBackActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -359,9 +359,9 @@ private final int HOVER_OFFSET = 5;
     private Swing.LessRoundedButton btnDocuments;
     private Swing.LessRoundedButton btnElectronics;
     private Swing.LessRoundedButton btnPersonal;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblBackground;
+    private javax.swing.JLabel lblCategory;
     private Swing.ShadowLabel lblElec;
     private Swing.ShadowLabel lblElec1;
     private Swing.ShadowLabel lblElec2;

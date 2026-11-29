@@ -263,7 +263,7 @@ btnBack.setIcon(
 
         lblCategory.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         lblCategory.setForeground(new java.awt.Color(255, 255, 255));
-        lblCategory.setText("CLAIM DETAILS");
+        lblCategory.setText("Claim Details");
 
         btnBack.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/back.png"))); // NOI18N
         btnBack.setBorderPainted(false);
@@ -281,22 +281,23 @@ btnBack.setIcon(
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(49, 49, 49)
+                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addComponent(lblCategory)
-                .addContainerGap(1145, Short.MAX_VALUE))
+                .addContainerGap(1212, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblCategory, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(14, 14, 14))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(lblCategory, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap())))
         );
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1540, 70));
@@ -437,9 +438,9 @@ btnBack.setIcon(
         getContentPane().add(lblProof, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 546, 340, -1));
 
         btnSave.setBackground(new java.awt.Color(102, 0, 25));
-        btnSave.setForeground(new java.awt.Color(195, 165, 38));
-        btnSave.setText("SAVE EDIT");
-        btnSave.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        btnSave.setForeground(new java.awt.Color(215, 181, 33));
+        btnSave.setText("SAVE");
+        btnSave.setFont(new java.awt.Font("Segoe UI Black", 1, 30)); // NOI18N
         btnSave.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 btnSaveMouseEntered(evt);
@@ -452,9 +453,9 @@ btnBack.setIcon(
         getContentPane().add(btnSave, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 640, -1, -1));
 
         btnDelete.setBackground(new java.awt.Color(102, 0, 25));
-        btnDelete.setForeground(new java.awt.Color(195, 165, 38));
-        btnDelete.setText("DELETE CLAIM");
-        btnDelete.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        btnDelete.setForeground(new java.awt.Color(215, 181, 33));
+        btnDelete.setText("DELETE");
+        btnDelete.setFont(new java.awt.Font("Segoe UI Black", 1, 30)); // NOI18N
         btnDelete.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 btnDeleteMouseEntered(evt);
@@ -464,7 +465,7 @@ btnBack.setIcon(
             }
         });
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
-        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(355, 710, -1, -1));
+        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(375, 700, -1, -1));
 
         lblBackground.setBackground(new java.awt.Color(255, 255, 255));
         getContentPane().add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 1540, 820));

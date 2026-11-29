@@ -86,8 +86,8 @@ ImageIcon logoicon = new ImageIcon(
 Image logoimg = logoicon.getImage();
 
 Image scaledlogo = logoimg.getScaledInstance(
-        450,
-        450,
+        50,
+        50,
         Image.SCALE_SMOOTH);
 
 lblLogo.setIcon(
@@ -124,6 +124,7 @@ lblDateTime.setText(
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         shadowLabel1 = new Swing.ShadowLabel();
+        lblLogo = new javax.swing.JLabel();
         lblReleasedby = new javax.swing.JLabel();
         lblColor = new javax.swing.JLabel();
         lblBrand = new javax.swing.JLabel();
@@ -136,7 +137,6 @@ lblDateTime.setText(
         lblDateTime = new javax.swing.JLabel();
         lblItem2 = new javax.swing.JLabel();
         lblClaimantName = new javax.swing.JLabel();
-        lblLogo = new javax.swing.JLabel();
         lblBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -158,28 +158,32 @@ lblDateTime.setText(
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1540, 70));
 
         btnsave3.setBackground(new java.awt.Color(102, 0, 25));
-        btnsave3.setForeground(new java.awt.Color(195, 165, 38));
-        btnsave3.setText("CONFIRM RECEIPT");
-        btnsave3.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        btnsave3.setForeground(new java.awt.Color(245, 207, 5));
+        btnsave3.setText("CONFIRM");
+        btnsave3.setFont(new java.awt.Font("Segoe UI Black", 1, 30)); // NOI18N
         btnsave3.addActionListener(this::btnsave3ActionPerformed);
-        getContentPane().add(btnsave3, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 740, -1, -1));
+        getContentPane().add(btnsave3, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 740, -1, -1));
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel4.setBackground(new java.awt.Color(102, 0, 25));
 
-        shadowLabel1.setForeground(new java.awt.Color(195, 165, 38));
+        shadowLabel1.setForeground(new java.awt.Color(245, 207, 5));
         shadowLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         shadowLabel1.setText("CLAIM RECEIPT");
         shadowLabel1.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logop.png"))); // NOI18N
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
-                .addContainerGap(141, Short.MAX_VALUE)
+                .addGap(21, 21, 21)
+                .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 70, Short.MAX_VALUE)
                 .addComponent(shadowLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(141, 141, 141))
         );
@@ -188,7 +192,11 @@ lblDateTime.setText(
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(shadowLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(15, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                .addContainerGap(13, Short.MAX_VALUE)
+                .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
         jPanel3.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 570, -1));
@@ -268,9 +276,6 @@ lblDateTime.setText(
         lblClaimantName.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         lblClaimantName.setOpaque(true);
         jPanel3.add(lblClaimantName, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 130, 510, 30));
-
-        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logop.png"))); // NOI18N
-        jPanel3.add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 80, 530, 510));
 
         getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 90, 570, 630));
 

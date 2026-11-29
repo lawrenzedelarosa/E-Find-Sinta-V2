@@ -179,11 +179,11 @@ btnBack.setIcon(
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        lblCategory = new javax.swing.JLabel();
         btnBack = new javax.swing.JButton();
+        lblCategory = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
-        shadowLabel1 = new Swing.ShadowLabel();
+        lessShadowLabel1 = new Swing.LessShadowLabel();
         lblItem = new javax.swing.JLabel();
         txtItem = new javax.swing.JTextField();
         lblColor = new javax.swing.JLabel();
@@ -203,7 +203,7 @@ btnBack.setIcon(
         txtUniqueIdentifier = new javax.swing.JTextArea();
         jPanel6 = new javax.swing.JPanel();
         jPanel7 = new javax.swing.JPanel();
-        shadowLabel3 = new Swing.ShadowLabel();
+        lessShadowLabel2 = new Swing.LessShadowLabel();
         jLabel9 = new javax.swing.JLabel();
         jLabel10 = new javax.swing.JLabel();
         txtSurrenderedBy = new javax.swing.JTextField();
@@ -224,10 +224,6 @@ btnBack.setIcon(
 
         jPanel1.setBackground(new java.awt.Color(69, 1, 1));
 
-        lblCategory.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        lblCategory.setForeground(new java.awt.Color(255, 255, 255));
-        lblCategory.setText("BACK");
-
         btnBack.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/back.png"))); // NOI18N
         btnBack.setBorderPainted(false);
         btnBack.setContentAreaFilled(false);
@@ -239,24 +235,28 @@ btnBack.setIcon(
         });
         btnBack.addActionListener(this::btnBackActionPerformed);
 
+        lblCategory.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
+        lblCategory.setForeground(new java.awt.Color(255, 255, 255));
+        lblCategory.setText("Back");
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(46, 46, 46)
+                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblCategory)
-                .addContainerGap(1324, Short.MAX_VALUE))
+                .addContainerGap(1376, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(lblCategory, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
-                    .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lblCategory, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -264,27 +264,27 @@ btnBack.setIcon(
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
-        jPanel4.setBackground(new java.awt.Color(195, 165, 38));
+        jPanel4.setBackground(new java.awt.Color(245, 207, 5));
 
-        shadowLabel1.setForeground(new java.awt.Color(102, 0, 25));
-        shadowLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        shadowLabel1.setText("FOUND ITEM");
-        shadowLabel1.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        lessShadowLabel1.setForeground(new java.awt.Color(102, 0, 25));
+        lessShadowLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lessShadowLabel1.setText("FOUND ITEM");
+        lessShadowLabel1.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
-                .addContainerGap(170, Short.MAX_VALUE)
-                .addComponent(shadowLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(159, 159, 159))
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(171, 171, 171)
+                .addComponent(lessShadowLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(shadowLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15)
+                .addComponent(lessShadowLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(15, Short.MAX_VALUE))
         );
 
@@ -416,27 +416,27 @@ btnBack.setIcon(
 
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
 
-        jPanel7.setBackground(new java.awt.Color(195, 165, 38));
+        jPanel7.setBackground(new java.awt.Color(245, 207, 5));
 
-        shadowLabel3.setForeground(new java.awt.Color(102, 0, 25));
-        shadowLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        shadowLabel3.setText("FOUND ITEM");
-        shadowLabel3.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        lessShadowLabel2.setForeground(new java.awt.Color(102, 0, 25));
+        lessShadowLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lessShadowLabel2.setText("FOUND ITEM");
+        lessShadowLabel2.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
         jPanel7.setLayout(jPanel7Layout);
         jPanel7Layout.setHorizontalGroup(
             jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel7Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(shadowLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(159, 159, 159))
+            .addGroup(jPanel7Layout.createSequentialGroup()
+                .addGap(171, 171, 171)
+                .addComponent(lessShadowLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel7Layout.setVerticalGroup(
             jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel7Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(shadowLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(15, 15, 15)
+                .addComponent(lessShadowLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(15, Short.MAX_VALUE))
         );
 
@@ -473,9 +473,9 @@ btnBack.setIcon(
         lblImageName.setText("No image selected");
 
         btnsave.setBackground(new java.awt.Color(102, 0, 25));
-        btnsave.setForeground(new java.awt.Color(195, 165, 38));
-        btnsave.setText("SAVE ITEM");
-        btnsave.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        btnsave.setForeground(new java.awt.Color(245, 207, 5));
+        btnsave.setText("SAVE");
+        btnsave.setFont(new java.awt.Font("Segoe UI Black", 1, 30)); // NOI18N
         btnsave.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 btnsaveMouseEntered(evt);
@@ -498,27 +498,24 @@ btnBack.setIcon(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(jPanel6Layout.createSequentialGroup()
+                .addGap(32, 32, 32)
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel6Layout.createSequentialGroup()
-                        .addGap(32, 32, 32)
-                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(jLabel12)
-                                .addComponent(jLabel11)
-                                .addComponent(jLabel10)
-                                .addComponent(txtSurrenderedBy)
-                                .addComponent(txtStudentId)
-                                .addComponent(txtStorageLocation)
-                                .addComponent(jLabel13)
-                                .addGroup(jPanel6Layout.createSequentialGroup()
-                                    .addComponent(btnChooseImage)
-                                    .addGap(18, 18, 18)
-                                    .addComponent(lblImageName, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addComponent(jLabel9)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 479, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(jPanel6Layout.createSequentialGroup()
-                        .addGap(165, 165, 165)
-                        .addComponent(btnsave, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(jLabel12)
+                        .addComponent(jLabel11)
+                        .addComponent(jLabel10)
+                        .addComponent(txtSurrenderedBy)
+                        .addComponent(txtStudentId)
+                        .addComponent(txtStorageLocation)
+                        .addComponent(jLabel13)
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(btnsave, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel6Layout.createSequentialGroup()
+                                .addComponent(btnChooseImage)
+                                .addGap(18, 18, 18)
+                                .addComponent(lblImageName, javax.swing.GroupLayout.PREFERRED_SIZE, 172, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addComponent(jLabel9)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 479, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(59, Short.MAX_VALUE))
         );
         jPanel6Layout.setVerticalGroup(
@@ -547,9 +544,9 @@ btnBack.setIcon(
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnChooseImage)
                     .addComponent(lblImageName))
-                .addGap(58, 58, 58)
+                .addGap(60, 60, 60)
                 .addComponent(btnsave, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(99, Short.MAX_VALUE))
+                .addContainerGap(95, Short.MAX_VALUE))
         );
 
         getContentPane().add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(830, 100, 570, 760));
@@ -559,19 +556,6 @@ btnBack.setIcon(
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void btnBackMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnBackMouseEntered
-        btnBack.setBackground(new Color(235, 205, 50));        // TODO add your handling code here:
-    }//GEN-LAST:event_btnBackMouseEntered
-
-    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
-        CategoryForm category =
-        new CategoryForm(currentUser);
-
-        category.setVisible(true);
-
-        dispose();  // TODO add your handling code here:
-    }//GEN-LAST:event_btnBackActionPerformed
 
     private void txtAmountKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtAmountKeyTyped
         char c = evt.getKeyChar();
@@ -900,6 +884,19 @@ private final int HOVER_OFFSET = 5;
         // TODO add your handling code here:
     }//GEN-LAST:event_txtAmountActionPerformed
 
+    private void btnBackMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnBackMouseEntered
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnBackMouseEntered
+
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        ClaimCategoryForm category =
+        new ClaimCategoryForm(currentUser);
+
+        category.setVisible(true);
+
+        dispose();  // TODO add your handling code here:
+    }//GEN-LAST:event_btnBackActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -953,8 +950,8 @@ private final int HOVER_OFFSET = 5;
     private javax.swing.JLabel lblImageName;
     private javax.swing.JLabel lblItem;
     private javax.swing.JLabel lblUnique;
-    private Swing.ShadowLabel shadowLabel1;
-    private Swing.ShadowLabel shadowLabel3;
+    private Swing.LessShadowLabel lessShadowLabel1;
+    private Swing.LessShadowLabel lessShadowLabel2;
     private javax.swing.JSpinner spnTime;
     private javax.swing.JTextField txtAmount;
     private javax.swing.JTextField txtBrand;

@@ -14,14 +14,14 @@ import models.User;
  *
  * @author Lawrenze
  */
-public class CategoryForm extends javax.swing.JFrame {
+public class FoundCategoryForm extends javax.swing.JFrame {
     private User currentUser;
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CategoryForm.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FoundCategoryForm.class.getName());
 
     /**
      * Creates new form Itemform
      */
-    public CategoryForm() {
+    public FoundCategoryForm() {
         initComponents();
         getContentPane().setBackground(new java.awt.Color(255, 255, 255));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
@@ -45,7 +45,7 @@ public class CategoryForm extends javax.swing.JFrame {
         lblPersonal.setCursor(new Cursor(Cursor.HAND_CURSOR));
         
     }
-    public CategoryForm(User user) {
+    public FoundCategoryForm(User user) {
 
     initComponents();
 
@@ -121,8 +121,8 @@ ImageIcon elecicon = new ImageIcon(
 Image elecimg = elecicon.getImage();
 
 Image scaledelec = elecimg.getScaledInstance(
-        120,
-        120,
+        100,
+        100,
         Image.SCALE_SMOOTH);
 
 lblElectronics.setIcon(
@@ -136,8 +136,8 @@ ImageIcon docicon = new ImageIcon(
 Image docimg = docicon.getImage();
 
 Image scaleddoc = docimg.getScaledInstance(
-        120,
-        120,
+        100,
+        100,
         Image.SCALE_SMOOTH);
 
 lblDocuments.setIcon(
@@ -151,8 +151,8 @@ ImageIcon persoicon = new ImageIcon(
 Image persoimg = persoicon.getImage();
 
 Image scaledperso = persoimg.getScaledInstance(
-        120,
-        120,
+        100,
+        100,
         Image.SCALE_SMOOTH);
 
 lblPersonal.setIcon(
@@ -163,12 +163,10 @@ lblPersonal.setIcon(
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
         btnBack = new javax.swing.JButton();
-        lblElec = new Swing.ShadowLabel();
+        lblCategory = new javax.swing.JLabel();
         shadowLabel2 = new Swing.ShadowLabel();
         lblElectronics = new javax.swing.JLabel();
-        btnElectronics = new Swing.LessRoundedButton();
         lblDocu = new Swing.ShadowLabel();
         lblDocuments = new javax.swing.JLabel();
         btnDocuments = new Swing.LessRoundedButton();
@@ -176,16 +174,14 @@ lblPersonal.setIcon(
         lblPersonal = new javax.swing.JLabel();
         btnPersonal = new Swing.LessRoundedButton();
         jLabel2 = new javax.swing.JLabel();
+        lblElec = new javax.swing.JLabel();
+        btnElectronics = new Swing.LessRoundedButton();
         lblBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel1.setBackground(new java.awt.Color(69, 1, 1));
-
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setText("BACK");
 
         btnBack.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/back.png"))); // NOI18N
         btnBack.setBorderPainted(false);
@@ -198,33 +194,32 @@ lblPersonal.setIcon(
         });
         btnBack.addActionListener(this::btnBackActionPerformed);
 
+        lblCategory.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
+        lblCategory.setForeground(new java.awt.Color(255, 255, 255));
+        lblCategory.setText("Back");
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel1)
-                .addContainerGap(1324, Short.MAX_VALUE))
+                .addGap(46, 46, 46)
+                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblCategory)
+                .addContainerGap(1376, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
-                    .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lblCategory, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1540, 70));
-
-        lblElec.setForeground(new java.awt.Color(211, 181, 38));
-        lblElec.setText("ELECTRONICS");
-        lblElec.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        getContentPane().add(lblElec, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 390, -1, -1));
 
         shadowLabel2.setForeground(new java.awt.Color(102, 0, 25));
         shadowLabel2.setText("FOUND ITEMS");
@@ -232,29 +227,15 @@ lblPersonal.setIcon(
         getContentPane().add(shadowLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 180, 490, 90));
 
         lblElectronics.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/elec.png"))); // NOI18N
-        getContentPane().add(lblElectronics, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 450, 120, 110));
+        getContentPane().add(lblElectronics, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 450, 100, 100));
 
-        btnElectronics.setBackground(new java.awt.Color(102, 0, 25));
-        btnElectronics.setForeground(new java.awt.Color(102, 0, 25));
-        btnElectronics.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        btnElectronics.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseEntered(java.awt.event.MouseEvent evt) {
-                btnElectronicsMouseEntered(evt);
-            }
-            public void mouseExited(java.awt.event.MouseEvent evt) {
-                btnElectronicsMouseExited(evt);
-            }
-        });
-        btnElectronics.addActionListener(this::btnElectronicsActionPerformed);
-        getContentPane().add(btnElectronics, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 380, 330, 200));
-
-        lblDocu.setForeground(new java.awt.Color(211, 181, 38));
+        lblDocu.setForeground(new java.awt.Color(245, 207, 5));
         lblDocu.setText("DOCUMENTS");
         lblDocu.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         getContentPane().add(lblDocu, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 390, -1, -1));
 
         lblDocuments.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/elec.png"))); // NOI18N
-        getContentPane().add(lblDocuments, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 450, 120, 110));
+        getContentPane().add(lblDocuments, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 450, 100, 100));
 
         btnDocuments.setBackground(new java.awt.Color(102, 0, 25));
         btnDocuments.setForeground(new java.awt.Color(102, 0, 25));
@@ -270,13 +251,13 @@ lblPersonal.setIcon(
         btnDocuments.addActionListener(this::btnDocumentsActionPerformed);
         getContentPane().add(btnDocuments, new org.netbeans.lib.awtextra.AbsoluteConstraints(602, 380, 330, 200));
 
-        lblPerso.setForeground(new java.awt.Color(211, 181, 38));
+        lblPerso.setForeground(new java.awt.Color(245, 207, 5));
         lblPerso.setText("PERSONAL ITEMS");
         lblPerso.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         getContentPane().add(lblPerso, new org.netbeans.lib.awtextra.AbsoluteConstraints(1040, 390, 300, -1));
 
         lblPersonal.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/elec.png"))); // NOI18N
-        getContentPane().add(lblPersonal, new org.netbeans.lib.awtextra.AbsoluteConstraints(1130, 450, 120, 110));
+        getContentPane().add(lblPersonal, new org.netbeans.lib.awtextra.AbsoluteConstraints(1140, 450, 100, 100));
 
         btnPersonal.setBackground(new java.awt.Color(102, 0, 25));
         btnPersonal.setForeground(new java.awt.Color(102, 0, 25));
@@ -297,24 +278,30 @@ lblPersonal.setIcon(
         jLabel2.setText("SELECT CATEGORY");
         getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 270, -1, -1));
 
+        lblElec.setFont(new java.awt.Font("Segoe UI", 1, 40)); // NOI18N
+        lblElec.setForeground(new java.awt.Color(245, 207, 5));
+        lblElec.setText("Electronics");
+        getContentPane().add(lblElec, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 390, -1, -1));
+
+        btnElectronics.setBackground(new java.awt.Color(102, 0, 25));
+        btnElectronics.setForeground(new java.awt.Color(102, 0, 25));
+        btnElectronics.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        btnElectronics.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btnElectronicsMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btnElectronicsMouseExited(evt);
+            }
+        });
+        btnElectronics.addActionListener(this::btnElectronicsActionPerformed);
+        getContentPane().add(btnElectronics, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 380, 330, 200));
+
         lblBackground.setBackground(new java.awt.Color(255, 255, 255));
         getContentPane().add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 1540, 820));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void btnBackMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnBackMouseEntered
-        btnBack.setBackground(new Color(235, 205, 50));        // TODO add your handling code here:
-    }//GEN-LAST:event_btnBackMouseEntered
-
-    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
-       DashboardForm category =
-        new DashboardForm(currentUser);
-
-        category.setVisible(true);
-
-        dispose();  // TODO add your handling code here:
-    }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnElectronicsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnElectronicsActionPerformed
         FoundForm foundForm =
@@ -449,6 +436,19 @@ private final int HOVER_OFFSET = 5;
 // TODO add your handling code here:
     }//GEN-LAST:event_btnPersonalMouseExited
 
+    private void btnBackMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnBackMouseEntered
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnBackMouseEntered
+
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        ClaimCategoryForm category =
+        new ClaimCategoryForm(currentUser);
+
+        category.setVisible(true);
+
+        dispose();  // TODO add your handling code here:
+    }//GEN-LAST:event_btnBackActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -471,7 +471,7 @@ private final int HOVER_OFFSET = 5;
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new CategoryForm().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new FoundCategoryForm().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -479,13 +479,13 @@ private final int HOVER_OFFSET = 5;
     private Swing.LessRoundedButton btnDocuments;
     private Swing.LessRoundedButton btnElectronics;
     private Swing.LessRoundedButton btnPersonal;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblBackground;
+    private javax.swing.JLabel lblCategory;
     private Swing.ShadowLabel lblDocu;
     private javax.swing.JLabel lblDocuments;
-    private Swing.ShadowLabel lblElec;
+    private javax.swing.JLabel lblElec;
     private javax.swing.JLabel lblElectronics;
     private Swing.ShadowLabel lblPerso;
     private javax.swing.JLabel lblPersonal;

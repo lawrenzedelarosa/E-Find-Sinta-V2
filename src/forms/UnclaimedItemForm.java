@@ -377,9 +377,9 @@ btnBack.setIcon(
 
         jPanel1.setBackground(new java.awt.Color(69, 1, 1));
 
-        lblCategory.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        lblCategory.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
         lblCategory.setForeground(new java.awt.Color(255, 255, 255));
-        lblCategory.setText("BACK");
+        lblCategory.setText("Back");
 
         btnBack.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/back.png"))); // NOI18N
         btnBack.setBorderPainted(false);
@@ -397,25 +397,25 @@ btnBack.setIcon(
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(16, 16, 16)
-                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(46, 46, 46)
+                .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblCategory)
-                .addContainerGap(1324, Short.MAX_VALUE))
+                .addContainerGap(1376, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(lblCategory, javax.swing.GroupLayout.DEFAULT_SIZE, 58, Short.MAX_VALUE)
-                    .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lblCategory, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1540, 70));
 
-        lessRoundedButton1.setBackground(new java.awt.Color(195, 165, 38));
+        lessRoundedButton1.setBackground(new java.awt.Color(245, 207, 5));
         lessRoundedButton1.setForeground(new java.awt.Color(102, 0, 25));
         lessRoundedButton1.setText("UNCLAIMED ITEMS");
         lessRoundedButton1.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
@@ -467,19 +467,6 @@ btnBack.setIcon(
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnBackMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnBackMouseEntered
-        btnBack.setBackground(new Color(235, 205, 50));        // TODO add your handling code here:
-    }//GEN-LAST:event_btnBackMouseEntered
-
-    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
-        UnclaimedCategoryForm category =
-        new UnclaimedCategoryForm(currentUser);
-
-        category.setVisible(true);
-
-        dispose();  // TODO add your handling code here:
-    }//GEN-LAST:event_btnBackActionPerformed
-
     private void lessRoundedButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_lessRoundedButton1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_lessRoundedButton1ActionPerformed
@@ -497,6 +484,19 @@ btnBack.setIcon(
         searchItems();
         // TODO add your handling code here:
     }//GEN-LAST:event_txtSearchKeyReleased
+
+    private void btnBackMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnBackMouseEntered
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnBackMouseEntered
+
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        ClaimCategoryForm category =
+        new ClaimCategoryForm(currentUser);
+
+        category.setVisible(true);
+
+        dispose();  // TODO add your handling code here:
+    }//GEN-LAST:event_btnBackActionPerformed
 
     /**
      * @param args the command line arguments

@@ -4,7 +4,7 @@ import java.awt.*;
 import javax.swing.JButton;
 
 public class RoundedButton extends JButton {
-
+    private int radius = 40;
     public RoundedButton() {
         setOpaque(false);
         setContentAreaFilled(false);
@@ -29,8 +29,8 @@ public class RoundedButton extends JButton {
                 0,
                 getWidth(),
                 getHeight(),
-                getHeight(),
-                getHeight());
+                radius,
+                radius);
 
         g2.dispose();
 

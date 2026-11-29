@@ -25,8 +25,8 @@ public class LessShadowLabel extends JLabel{
         g2.setColor(new Color(0, 0, 0, 80));
         g2.drawString(
                 getText(),
-                3,
-                fm.getAscent() + 3);
+                2,
+                fm.getAscent() + 2);
 
         // Main text
         g2.setColor(getForeground());

@@ -32,6 +32,12 @@ public class LoginForm extends javax.swing.JFrame {
 
         setIconImage(icons.getImage());
         
+        btnOSA.setToolTipText(
+     "Office of Student Affairs");
+        
+        ToolTipManager.sharedInstance()
+        .setInitialDelay(200);
+        
         btnGuard.addMouseListener(new java.awt.event.MouseAdapter() {
     @Override
     public void mouseEntered(java.awt.event.MouseEvent evt) {
@@ -138,19 +144,34 @@ lblLogo.setIcon(
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1540, 70));
 
         lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logol.png"))); // NOI18N
-        lblLogo.setPreferredSize(new java.awt.Dimension(200, 200));
         getContentPane().add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 190, 190, 180));
 
         jPanel2.setOpaque(false);
 
         btnGuard.setBackground(new java.awt.Color(102, 0, 25));
-        btnGuard.setText("GUARD");
+        btnGuard.setText("Guard");
         btnGuard.setFont(new java.awt.Font("Segoe UI Black", 1, 28)); // NOI18N
+        btnGuard.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btnGuardMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btnGuardMouseExited(evt);
+            }
+        });
         btnGuard.addActionListener(this::btnGuardActionPerformed);
 
-        btnOSA.setBackground(new java.awt.Color(195, 165, 38));
-        btnOSA.setText("OSA");
+        btnOSA.setBackground(new java.awt.Color(245, 207, 5));
+        btnOSA.setText("O.S.A");
         btnOSA.setFont(new java.awt.Font("Segoe UI Black", 1, 28)); // NOI18N
+        btnOSA.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btnOSAMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btnOSAMouseExited(evt);
+            }
+        });
         btnOSA.addActionListener(this::btnOSAActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -192,6 +213,44 @@ dispose();        // TODO add your handling code here:
 new Login2Form().setVisible(true);
 dispose();            // TODO add your handling code here:
     }//GEN-LAST:event_btnOSAActionPerformed
+private final int HOVER_OFFSET = 5;
+    private void btnGuardMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnGuardMouseEntered
+        btnGuard.setBackground(new Color(130, 0, 30));
+        btnGuard.setLocation(
+            btnGuard.getX(),
+            btnGuard.getY() - HOVER_OFFSET
+        );
+        
+
+// TODO add your handling code here:
+    }//GEN-LAST:event_btnGuardMouseEntered
+
+    private void btnGuardMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnGuardMouseExited
+        btnGuard.setBackground(new Color(102, 0, 25));
+        btnGuard.setLocation(
+            btnGuard.getX(),
+            btnGuard.getY() + HOVER_OFFSET
+        );
+// TODO add your handling code here:
+    }//GEN-LAST:event_btnGuardMouseExited
+
+    private void btnOSAMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnOSAMouseEntered
+        btnOSA.setBackground(new Color(235, 205, 50));
+        btnOSA.setLocation(
+            btnOSA.getX(),
+            btnOSA.getY() - HOVER_OFFSET
+        );
+// TODO add your handling code here:
+    }//GEN-LAST:event_btnOSAMouseEntered
+
+    private void btnOSAMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnOSAMouseExited
+        btnOSA.setBackground(new Color(215,181,33));
+        btnOSA.setLocation(
+            btnOSA.getX(),
+            btnOSA.getY() + HOVER_OFFSET
+        );
+// TODO add your handling code here:
+    }//GEN-LAST:event_btnOSAMouseExited
 
     /**
      * @param args the command line arguments

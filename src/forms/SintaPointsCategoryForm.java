@@ -254,7 +254,7 @@ lblSchool.setIcon(
 
         getContentPane().add(pnlFood, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 490, 330, 140));
 
-        btnFood.setBackground(new java.awt.Color(211, 181, 38));
+        btnFood.setBackground(new java.awt.Color(245, 207, 5));
         btnFood.addActionListener(this::btnFoodActionPerformed);
         getContentPane().add(btnFood, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 490, 330, 140));
 
@@ -310,7 +310,7 @@ lblSchool.setIcon(
 
         getContentPane().add(pnlPrint, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 490, 330, 140));
 
-        btnPrint.setBackground(new java.awt.Color(211, 181, 38));
+        btnPrint.setBackground(new java.awt.Color(245, 207, 5));
         btnPrint.addActionListener(this::btnPrintActionPerformed);
         getContentPane().add(btnPrint, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 490, 330, 140));
 
@@ -366,7 +366,7 @@ lblSchool.setIcon(
 
         getContentPane().add(pnlSchool, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 490, 330, 140));
 
-        btnSchool.setBackground(new java.awt.Color(211, 181, 38));
+        btnSchool.setBackground(new java.awt.Color(245, 207, 5));
         btnSchool.addActionListener(this::btnSchoolActionPerformed);
         getContentPane().add(btnSchool, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 490, 330, 140));
 
@@ -390,7 +390,7 @@ lblSchool.setIcon(
     }//GEN-LAST:event_btnSchoolActionPerformed
 private final int HOVER_OFFSET = 5;
     private void pnlPrintMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlPrintMouseEntered
-        btnPrint.setBackground(new Color(195,165,38));
+        btnPrint.setBackground(new Color(251,220,61));
         btnPrint.setLocation(
         btnPrint.getX(),
         btnPrint.getY() - HOVER_OFFSET
@@ -412,7 +412,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_pnlPrintMouseEntered
 
     private void pnlPrintMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlPrintMouseExited
-        btnPrint.setBackground(new Color(211,181,38));
+        btnPrint.setBackground(new Color(245,207,5));
         btnPrint.setLocation(
         btnPrint.getX(),
         btnPrint.getY() + HOVER_OFFSET
@@ -434,7 +434,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_pnlPrintMouseExited
 
     private void pnlSchoolMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlSchoolMouseEntered
-        btnSchool.setBackground(new Color(195,165,38));
+        btnSchool.setBackground(new Color(251,220,61));
         btnSchool.setLocation(
         btnSchool.getX(),
         btnSchool.getY() - HOVER_OFFSET
@@ -455,7 +455,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_pnlSchoolMouseEntered
 
     private void pnlSchoolMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlSchoolMouseExited
-        btnSchool.setBackground(new Color(211,181,38));
+        btnSchool.setBackground(new Color(245,207,5));
         btnSchool.setLocation(
         btnSchool.getX(),
         btnSchool.getY() + HOVER_OFFSET
@@ -476,7 +476,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_pnlSchoolMouseExited
 
     private void pnlFoodMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlFoodMouseEntered
-        btnFood.setBackground(new Color(195,165,38));
+        btnFood.setBackground(new Color(251,220,61));
         btnFood.setLocation(
         btnFood.getX(),
         btnFood.getY() - HOVER_OFFSET
@@ -497,7 +497,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_pnlFoodMouseEntered
 
     private void pnlFoodMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlFoodMouseExited
-        btnFood.setBackground(new Color(211,181,38));
+        btnFood.setBackground(new Color(245,207,5));
         btnFood.setLocation(
         btnFood.getX(),
         btnFood.getY() + HOVER_OFFSET
