@@ -26,7 +26,7 @@ public class ShadowLabel extends JLabel {
         g2.setColor(new Color(0, 0, 0, 80));
         g2.drawString(
                 getText(),
-                5,
+                4,
                 fm.getAscent() + 4);
 
         // Main text

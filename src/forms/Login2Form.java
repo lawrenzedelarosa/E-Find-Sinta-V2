@@ -26,9 +26,10 @@ public class Login2Form extends javax.swing.JFrame {
      */
     public Login2Form() {
         initComponents();
-        getContentPane().setBackground(new java.awt.Color(255, 255, 255));
+        getContentPane();
+                setBackground(new java.awt.Color(217, 217, 217));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
-        setBackgroundImage();
+        
         setLogo();
         setback();
         
@@ -41,29 +42,16 @@ public class Login2Form extends javax.swing.JFrame {
         
     }
     
-    private void setBackgroundImage() {
-        ImageIcon icon = new ImageIcon(
-        getClass().getResource("/images/graybg.png"));
-
-Image img = icon.getImage();
-
-Image scaledImg = img.getScaledInstance(
-        lblBackground.getWidth(),
-        lblBackground.getHeight(),
-        Image.SCALE_SMOOTH);
-
-lblBackground.setIcon(
-        new ImageIcon(scaledImg));
-        }
+    
 
     private void setLogo() {
 ImageIcon logoicon = new ImageIcon(
-        getClass().getResource("/images/logo.png"));
+        getClass().getResource("/images/logoll.png"));
 
 Image logoimg = logoicon.getImage();
 
 Image scaledlogo = logoimg.getScaledInstance(
-        200,
+        300,
         200,
         Image.SCALE_SMOOTH);
 
@@ -104,12 +92,11 @@ btnBack.setIcon(
         txtIDNumber = new javax.swing.JTextField();
         txtPassword = new javax.swing.JPasswordField();
         btnLogin = new javax.swing.JButton();
-        lblBackground = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBackground(new java.awt.Color(69, 1, 1));
+        jPanel1.setBackground(new java.awt.Color(53, 53, 53));
 
         btnBack.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/back.png"))); // NOI18N
         btnBack.setBorderPainted(false);
@@ -141,21 +128,21 @@ btnBack.setIcon(
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1580, 70));
 
-        shadowLabel1.setForeground(new java.awt.Color(102, 0, 25));
+        shadowLabel1.setForeground(new java.awt.Color(53, 53, 53));
         shadowLabel1.setText("E-FIND SINTA");
         shadowLabel1.setFont(new java.awt.Font("Segoe UI", 1, 72)); // NOI18N
         getContentPane().add(shadowLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 270, 480, 90));
 
-        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logo.png"))); // NOI18N
-        getContentPane().add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 90, 220, 170));
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logoll.png"))); // NOI18N
+        getContentPane().add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 90, 240, 170));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(102, 0, 25));
+        jLabel1.setForeground(new java.awt.Color(40, 74, 99));
         jLabel1.setText("Password:");
         getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 490, 140, 40));
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(102, 0, 25));
+        jLabel2.setForeground(new java.awt.Color(40, 74, 99));
         jLabel2.setText("ID Number:");
         getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 430, 140, 40));
 
@@ -166,14 +153,13 @@ btnBack.setIcon(
         txtPassword.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         getContentPane().add(txtPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 490, 350, 45));
 
-        btnLogin.setBackground(new java.awt.Color(102, 0, 25));
+        btnLogin.setBackground(new java.awt.Color(40, 74, 99));
         btnLogin.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         btnLogin.setForeground(new java.awt.Color(255, 255, 255));
         btnLogin.setText("LOGIN");
         btnLogin.setBorderPainted(false);
         btnLogin.addActionListener(this::btnLoginActionPerformed);
         getContentPane().add(btnLogin, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 570, -1, -1));
-        getContentPane().add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 1610, 940));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -272,7 +258,6 @@ if(user != null) {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JLabel lblBackground;
     private javax.swing.JLabel lblLogo;
     private Swing.ShadowLabel shadowLabel1;
     private javax.swing.JTextField txtIDNumber;

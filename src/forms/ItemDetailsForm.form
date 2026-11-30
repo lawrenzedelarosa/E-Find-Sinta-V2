@@ -40,7 +40,7 @@
     <Container class="javax.swing.JPanel" name="jPanel1">
       <Properties>
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="1" green="1" red="45" type="rgb"/>
+          <Color blue="35" green="35" red="35" type="rgb"/>
         </Property>
       </Properties>
       <Constraints>
@@ -107,10 +107,7 @@
     <Component class="Swing.RoundedButton" name="btnDelete">
       <Properties>
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="19" green="0" red="66" type="rgb"/>
-        </Property>
-        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="5" green="cf" red="f5" type="rgb"/>
+          <Color blue="63" green="4a" red="28" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="DELETE"/>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
@@ -131,10 +128,7 @@
     <Component class="Swing.RoundedButton" name="btnSave">
       <Properties>
         <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="19" green="0" red="66" type="rgb"/>
-        </Property>
-        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="5" green="cf" red="f5" type="rgb"/>
+          <Color blue="63" green="4a" red="28" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="SAVE"/>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
@@ -239,7 +233,7 @@
               <Font name="Segoe UI Black" size="24" style="1"/>
             </Property>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="19" green="0" red="66" type="rgb"/>
+              <Color blue="63" green="4a" red="28" type="rgb"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Item name"/>
           </Properties>
@@ -257,7 +251,7 @@
               <Font name="Segoe UI Black" size="24" style="1"/>
             </Property>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="19" green="0" red="66" type="rgb"/>
+              <Color blue="63" green="4a" red="28" type="rgb"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Color"/>
           </Properties>
@@ -275,7 +269,7 @@
               <Font name="Segoe UI Black" size="24" style="1"/>
             </Property>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="19" green="0" red="66" type="rgb"/>
+              <Color blue="63" green="4a" red="28" type="rgb"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Amount(if monetary)"/>
           </Properties>
@@ -286,7 +280,7 @@
               <Font name="Segoe UI Black" size="24" style="1"/>
             </Property>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="19" green="0" red="66" type="rgb"/>
+              <Color blue="63" green="4a" red="28" type="rgb"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Brand/Model"/>
           </Properties>
@@ -304,7 +298,7 @@
               <Font name="Segoe UI Black" size="24" style="1"/>
             </Property>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="19" green="0" red="66" type="rgb"/>
+              <Color blue="63" green="4a" red="28" type="rgb"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Unique identifier"/>
           </Properties>
@@ -315,7 +309,7 @@
               <Font name="Segoe UI Black" size="24" style="1"/>
             </Property>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="19" green="0" red="66" type="rgb"/>
+              <Color blue="63" green="4a" red="28" type="rgb"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Date"/>
           </Properties>
@@ -333,7 +327,7 @@
               <Font name="Segoe UI Black" size="24" style="1"/>
             </Property>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="19" green="0" red="66" type="rgb"/>
+              <Color blue="63" green="4a" red="28" type="rgb"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Location"/>
           </Properties>
@@ -344,7 +338,7 @@
               <Font name="Segoe UI Black" size="24" style="1"/>
             </Property>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="19" green="0" red="66" type="rgb"/>
+              <Color blue="63" green="4a" red="28" type="rgb"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Time"/>
           </Properties>
@@ -407,7 +401,7 @@
       </Properties>
       <Constraints>
         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-          <AbsoluteConstraints x="1010" y="90" width="490" height="650"/>
+          <AbsoluteConstraints x="1000" y="100" width="490" height="650"/>
         </Constraint>
       </Constraints>
 
@@ -467,7 +461,7 @@
               <Font name="Segoe UI Black" size="24" style="1"/>
             </Property>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="19" green="0" red="66" type="rgb"/>
+              <Color blue="63" green="4a" red="28" type="rgb"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Description"/>
           </Properties>
@@ -478,7 +472,7 @@
               <Font name="Segoe UI Black" size="24" style="1"/>
             </Property>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="19" green="0" red="66" type="rgb"/>
+              <Color blue="63" green="4a" red="28" type="rgb"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Person who surrendered"/>
           </Properties>
@@ -496,7 +490,7 @@
               <Font name="Segoe UI Black" size="24" style="1"/>
             </Property>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="19" green="0" red="66" type="rgb"/>
+              <Color blue="63" green="4a" red="28" type="rgb"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Storage Location (Cabinet, Shelf, Box)"/>
           </Properties>
@@ -514,7 +508,7 @@
               <Font name="Segoe UI Black" size="24" style="1"/>
             </Property>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="19" green="0" red="66" type="rgb"/>
+              <Color blue="63" green="4a" red="28" type="rgb"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Student ID"/>
           </Properties>
@@ -532,7 +526,7 @@
               <Font name="Segoe UI Black" size="24" style="1"/>
             </Property>
             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-              <Color blue="19" green="0" red="66" type="rgb"/>
+              <Color blue="63" green="4a" red="28" type="rgb"/>
             </Property>
             <Property name="text" type="java.lang.String" value="Category"/>
           </Properties>
@@ -588,7 +582,7 @@
           <Font name="Segoe UI Black" size="24" style="1"/>
         </Property>
         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="19" green="0" red="66" type="rgb"/>
+          <Color blue="63" green="4a" red="28" type="rgb"/>
         </Property>
         <Property name="text" type="java.lang.String" value="Change Image"/>
       </Properties>
@@ -621,18 +615,6 @@
       <Constraints>
         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
           <AbsoluteConstraints x="130" y="545" width="450" height="-1"/>
-        </Constraint>
-      </Constraints>
-    </Component>
-    <Component class="javax.swing.JLabel" name="lblBackground">
-      <Properties>
-        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-          <Color blue="ff" green="ff" red="ff" type="rgb"/>
-        </Property>
-      </Properties>
-      <Constraints>
-        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-          <AbsoluteConstraints x="0" y="70" width="1540" height="820"/>
         </Constraint>
       </Constraints>
     </Component>
