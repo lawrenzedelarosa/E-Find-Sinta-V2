@@ -44,7 +44,7 @@ public class ClaimItemsForm extends javax.swing.JFrame {
      */
     public ClaimItemsForm() {
         initComponents();
-        getContentPane().setBackground(new java.awt.Color(217, 217, 217));
+        getContentPane().setBackground(new java.awt.Color(237, 237, 237));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
         
         setback();
@@ -78,7 +78,7 @@ public class ClaimItemsForm extends javax.swing.JFrame {
 
         setIconImage(icons.getImage());
     
-        getContentPane().setBackground(new java.awt.Color(217, 217, 217));
+        getContentPane().setBackground(new java.awt.Color(237, 237, 237));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
         
         setback();
@@ -362,16 +362,18 @@ btnBack.setIcon(
 
         jPanel1 = new javax.swing.JPanel();
         btnBack = new javax.swing.JButton();
-        lblCategory = new javax.swing.JLabel();
-        lessRoundedButton1 = new Swing.LessRoundedButton();
+        lblCategory2 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         pnlItems = new javax.swing.JPanel();
         txtSearch = new javax.swing.JTextField();
+        lblCategory1 = new javax.swing.JLabel();
+        lblCategory = new javax.swing.JLabel();
+        lessRoundedButton1 = new Swing.LessRoundedButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBackground(new java.awt.Color(53, 53, 53));
+        jPanel1.setBackground(new java.awt.Color(102, 0, 0));
 
         btnBack.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/back.png"))); // NOI18N
         btnBack.setBorderPainted(false);
@@ -384,9 +386,9 @@ btnBack.setIcon(
         });
         btnBack.addActionListener(this::btnBackActionPerformed);
 
-        lblCategory.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
-        lblCategory.setForeground(new java.awt.Color(255, 255, 255));
-        lblCategory.setText("Back");
+        lblCategory2.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
+        lblCategory2.setForeground(new java.awt.Color(255, 255, 255));
+        lblCategory2.setText("Back");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -396,26 +398,23 @@ btnBack.setIcon(
                 .addGap(46, 46, 46)
                 .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(lblCategory)
+                .addComponent(lblCategory2)
                 .addContainerGap(1376, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(lblCategory, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(14, 14, 14)
+                        .addComponent(lblCategory2)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1540, 70));
-
-        lessRoundedButton1.setBackground(new java.awt.Color(60, 109, 113));
-        lessRoundedButton1.setText("CLAIM ITEMS");
-        lessRoundedButton1.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
-        lessRoundedButton1.addActionListener(this::lessRoundedButton1ActionPerformed);
-        getContentPane().add(lessRoundedButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 100, 390, 70));
 
         jScrollPane1.setBackground(new java.awt.Color(255, 255, 255));
         jScrollPane1.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
@@ -443,6 +442,26 @@ btnBack.setIcon(
             }
         });
         getContentPane().add(txtSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 130, 310, -1));
+
+        lblCategory1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        lblCategory1.setForeground(new java.awt.Color(220, 186, 44));
+        lblCategory1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblCategory1.setText("CLAIM ITEMS");
+        lblCategory1.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        getContentPane().add(lblCategory1, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 90, 390, 40));
+
+        lblCategory.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblCategory.setForeground(new java.awt.Color(220, 186, 44));
+        lblCategory.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblCategory.setText("Back");
+        lblCategory.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        getContentPane().add(lblCategory, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 130, 390, 30));
+
+        lessRoundedButton1.setBackground(new java.awt.Color(102, 0, 0));
+        lessRoundedButton1.setForeground(new java.awt.Color(220, 186, 44));
+        lessRoundedButton1.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        lessRoundedButton1.addActionListener(this::lessRoundedButton1ActionPerformed);
+        getContentPane().add(lessRoundedButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 80, 390, 90));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -508,6 +527,8 @@ btnBack.setIcon(
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblCategory;
+    private javax.swing.JLabel lblCategory1;
+    private javax.swing.JLabel lblCategory2;
     private Swing.LessRoundedButton lessRoundedButton1;
     private javax.swing.JPanel pnlItems;
     private javax.swing.JTextField txtSearch;

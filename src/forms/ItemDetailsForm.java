@@ -37,7 +37,7 @@ public class ItemDetailsForm extends javax.swing.JFrame {
      */
     public ItemDetailsForm() {
         initComponents();
-        getContentPane().setBackground(new java.awt.Color(217, 217, 217));
+        getContentPane().setBackground(new java.awt.Color(237, 237, 237));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
         
         setback();
@@ -66,7 +66,7 @@ spnTime.setEditor(editor);
 
         setIconImage(icons.getImage());
         
-        getContentPane().setBackground(new java.awt.Color(217, 217, 217));
+        getContentPane().setBackground(new java.awt.Color(237, 237, 237));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
         
         setback();
@@ -325,11 +325,11 @@ btnBack.setIcon(
         lblImage.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/imagefallback.png"))); // NOI18N
         getContentPane().add(lblImage, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 90, 560, 390));
 
-        jPanel1.setBackground(new java.awt.Color(53, 53, 53));
+        jPanel1.setBackground(new java.awt.Color(102, 0, 0));
 
-        lblCategory.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        lblCategory.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
         lblCategory.setForeground(new java.awt.Color(255, 255, 255));
-        lblCategory.setText("Item Details");
+        lblCategory.setText("Back");
 
         btnBack.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/back.png"))); // NOI18N
         btnBack.setBorderPainted(false);
@@ -351,7 +351,7 @@ btnBack.setIcon(
                 .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblCategory)
-                .addContainerGap(1239, Short.MAX_VALUE))
+                .addContainerGap(1376, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -367,7 +367,8 @@ btnBack.setIcon(
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1540, 70));
 
-        btnDelete.setBackground(new java.awt.Color(40, 74, 99));
+        btnDelete.setBackground(new java.awt.Color(102, 0, 0));
+        btnDelete.setForeground(new java.awt.Color(220, 186, 44));
         btnDelete.setText("DELETE");
         btnDelete.setFont(new java.awt.Font("Segoe UI Black", 1, 30)); // NOI18N
         btnDelete.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -381,7 +382,8 @@ btnBack.setIcon(
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
         getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(225, 700, -1, -1));
 
-        btnSave.setBackground(new java.awt.Color(40, 74, 99));
+        btnSave.setBackground(new java.awt.Color(102, 0, 0));
+        btnSave.setForeground(new java.awt.Color(220, 186, 44));
         btnSave.setText("SAVE");
         btnSave.setFont(new java.awt.Font("Segoe UI Black", 1, 30)); // NOI18N
         btnSave.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -399,43 +401,43 @@ btnBack.setIcon(
         jPanel3.setOpaque(false);
 
         lblItem.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblItem.setForeground(new java.awt.Color(40, 74, 99));
+        lblItem.setForeground(new java.awt.Color(102, 0, 0));
         lblItem.setText("Item name");
 
         txtItem.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         lblColor.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblColor.setForeground(new java.awt.Color(40, 74, 99));
+        lblColor.setForeground(new java.awt.Color(102, 0, 0));
         lblColor.setText("Color");
 
         txtColor.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         lblAmount.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblAmount.setForeground(new java.awt.Color(40, 74, 99));
+        lblAmount.setForeground(new java.awt.Color(102, 0, 0));
         lblAmount.setText("Amount(if monetary)");
 
         lblBrand.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblBrand.setForeground(new java.awt.Color(40, 74, 99));
+        lblBrand.setForeground(new java.awt.Color(102, 0, 0));
         lblBrand.setText("Brand/Model");
 
         txtBrand.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         lblUnique.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblUnique.setForeground(new java.awt.Color(40, 74, 99));
+        lblUnique.setForeground(new java.awt.Color(102, 0, 0));
         lblUnique.setText("Unique identifier");
 
         jLabel7.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(40, 74, 99));
+        jLabel7.setForeground(new java.awt.Color(102, 0, 0));
         jLabel7.setText("Date");
 
         txtLocation.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         jLabel8.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(40, 74, 99));
+        jLabel8.setForeground(new java.awt.Color(102, 0, 0));
         jLabel8.setText("Location");
 
         jLabel15.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        jLabel15.setForeground(new java.awt.Color(40, 74, 99));
+        jLabel15.setForeground(new java.awt.Color(102, 0, 0));
         jLabel15.setText("Time");
 
         jdcDate.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
@@ -524,29 +526,29 @@ btnBack.setIcon(
         jPanel6.setOpaque(false);
 
         jLabel9.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        jLabel9.setForeground(new java.awt.Color(40, 74, 99));
+        jLabel9.setForeground(new java.awt.Color(102, 0, 0));
         jLabel9.setText("Description");
 
         jLabel10.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        jLabel10.setForeground(new java.awt.Color(40, 74, 99));
+        jLabel10.setForeground(new java.awt.Color(102, 0, 0));
         jLabel10.setText("Person who surrendered");
 
         txtSurrenderedBy.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         jLabel11.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        jLabel11.setForeground(new java.awt.Color(40, 74, 99));
+        jLabel11.setForeground(new java.awt.Color(102, 0, 0));
         jLabel11.setText("Storage Location (Cabinet, Shelf, Box)");
 
         txtStorageLocation.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         jLabel12.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        jLabel12.setForeground(new java.awt.Color(40, 74, 99));
+        jLabel12.setForeground(new java.awt.Color(102, 0, 0));
         jLabel12.setText("Student ID");
 
         txtStudentId.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         jLabel14.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        jLabel14.setForeground(new java.awt.Color(40, 74, 99));
+        jLabel14.setForeground(new java.awt.Color(102, 0, 0));
         jLabel14.setText("Category");
 
         cmbCategory.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
@@ -607,7 +609,7 @@ btnBack.setIcon(
         getContentPane().add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 100, 490, 650));
 
         jLabel13.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        jLabel13.setForeground(new java.awt.Color(40, 74, 99));
+        jLabel13.setForeground(new java.awt.Color(102, 0, 0));
         jLabel13.setText("Change Image");
         getContentPane().add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 500, -1, -1));
 
@@ -990,7 +992,7 @@ dispose();
     }//GEN-LAST:event_cmbCategoryActionPerformed
 private final int HOVER_OFFSET = 5;
     private void btnSaveMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnSaveMouseEntered
-        btnSave.setBackground(new Color(70,130,174));
+        btnSave.setBackground(new Color(158,0,0));
         btnSave.setLocation(
         btnSave.getX(),
         btnSave.getY() - HOVER_OFFSET
@@ -998,7 +1000,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnSaveMouseEntered
 
     private void btnSaveMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnSaveMouseExited
-        btnSave.setBackground(new Color(40,74,99));
+        btnSave.setBackground(new Color(102,0,0));
         btnSave.setLocation(
         btnSave.getX(),
         btnSave.getY() + HOVER_OFFSET
@@ -1006,7 +1008,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnSaveMouseExited
 
     private void btnDeleteMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnDeleteMouseEntered
-        btnDelete.setBackground(new Color(70,130,174));
+        btnDelete.setBackground(new Color(158,0,0));
         btnDelete.setLocation(
         btnDelete.getX(),
         btnDelete.getY() - HOVER_OFFSET
@@ -1014,7 +1016,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnDeleteMouseEntered
 
     private void btnDeleteMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnDeleteMouseExited
-        btnDelete.setBackground(new Color(40,74,99));
+        btnDelete.setBackground(new Color(102,0,0));
         btnDelete.setLocation(
         btnDelete.getX(),
         btnDelete.getY() + HOVER_OFFSET

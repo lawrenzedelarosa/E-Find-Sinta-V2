@@ -36,7 +36,7 @@ public class DonationForm extends javax.swing.JFrame {
      */
     public DonationForm() {
         initComponents();
-        getContentPane().setBackground(new java.awt.Color(217, 217, 217));
+        getContentPane().setBackground(new java.awt.Color(237, 237, 237));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
         
         setlogo();
@@ -54,7 +54,7 @@ public class DonationForm extends javax.swing.JFrame {
         setIconImage(icons.getImage());
         
         
-        getContentPane().setBackground(new java.awt.Color(217, 217, 217));
+        getContentPane().setBackground(new java.awt.Color(237, 237, 237));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
         
         setlogo();
@@ -181,8 +181,8 @@ lblDonationDate.setText(
 
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
-        shadowLabel1 = new Swing.ShadowLabel();
         lblLogo = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
         lblDaysUnclaimed = new javax.swing.JLabel();
         lblColor = new javax.swing.JLabel();
         lblBrand = new javax.swing.JLabel();
@@ -208,14 +208,13 @@ lblDonationDate.setText(
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel4.setBackground(new java.awt.Color(60, 109, 113));
-
-        shadowLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        shadowLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        shadowLabel1.setText("DONATION");
-        shadowLabel1.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        jPanel4.setBackground(new java.awt.Color(102, 0, 0));
 
         lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logop.png"))); // NOI18N
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(220, 186, 44));
+        jLabel1.setText("DONATION");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -224,19 +223,17 @@ lblDonationDate.setText(
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addGap(22, 22, 22)
                 .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(107, 107, 107)
-                .addComponent(shadowLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(178, Short.MAX_VALUE))
+                .addGap(108, 108, 108)
+                .addComponent(jLabel1)
+                .addContainerGap(177, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(shadowLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(15, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(13, Short.MAX_VALUE)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel1)
+                    .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
 
@@ -250,31 +247,31 @@ lblDonationDate.setText(
 
         lblColor.setBackground(new java.awt.Color(60, 109, 113));
         lblColor.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblColor.setForeground(new java.awt.Color(40, 74, 99));
+        lblColor.setForeground(new java.awt.Color(102, 0, 0));
         lblColor.setText("Date Found");
         jPanel3.add(lblColor, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 260, -1, -1));
 
         lblBrand.setBackground(new java.awt.Color(60, 109, 113));
         lblBrand.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblBrand.setForeground(new java.awt.Color(40, 74, 99));
+        lblBrand.setForeground(new java.awt.Color(102, 0, 0));
         lblBrand.setText("Donation Date");
         jPanel3.add(lblBrand, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 340, -1, -1));
 
         lblUnique.setBackground(new java.awt.Color(60, 109, 113));
         lblUnique.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblUnique.setForeground(new java.awt.Color(40, 74, 99));
+        lblUnique.setForeground(new java.awt.Color(102, 0, 0));
         lblUnique.setText("Days Unclaimed");
         jPanel3.add(lblUnique, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 420, -1, -1));
 
         lblUnique1.setBackground(new java.awt.Color(60, 109, 113));
         lblUnique1.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblUnique1.setForeground(new java.awt.Color(40, 74, 99));
+        lblUnique1.setForeground(new java.awt.Color(102, 0, 0));
         lblUnique1.setText("Remarks");
         jPanel3.add(lblUnique1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 500, -1, -1));
 
         lblItem1.setBackground(new java.awt.Color(60, 109, 113));
         lblItem1.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblItem1.setForeground(new java.awt.Color(40, 74, 99));
+        lblItem1.setForeground(new java.awt.Color(102, 0, 0));
         lblItem1.setText("Storage Location (Cabinet, Shelf, Box)");
         jPanel3.add(lblItem1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 180, -1, -1));
 
@@ -298,7 +295,7 @@ lblDonationDate.setText(
 
         lblItem2.setBackground(new java.awt.Color(60, 109, 113));
         lblItem2.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblItem2.setForeground(new java.awt.Color(40, 74, 99));
+        lblItem2.setForeground(new java.awt.Color(102, 0, 0));
         lblItem2.setText("Item Name");
         jPanel3.add(lblItem2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 100, -1, -1));
 
@@ -314,7 +311,7 @@ lblDonationDate.setText(
 
         getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 90, 570, 630));
 
-        jPanel1.setBackground(new java.awt.Color(53, 53, 53));
+        jPanel1.setBackground(new java.awt.Color(102, 0, 0));
 
         btnBack.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/back.png"))); // NOI18N
         btnBack.setBorderPainted(false);
@@ -354,8 +351,9 @@ lblDonationDate.setText(
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1540, 70));
 
-        btnDonate.setBackground(new java.awt.Color(40, 74, 99));
+        btnDonate.setBackground(new java.awt.Color(102, 0, 0));
         btnDonate.setBorder(null);
+        btnDonate.setForeground(new java.awt.Color(220, 186, 44));
         btnDonate.setText("DONATE");
         btnDonate.setFont(new java.awt.Font("Segoe UI Black", 1, 30)); // NOI18N
         btnDonate.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -367,10 +365,11 @@ lblDonationDate.setText(
             }
         });
         btnDonate.addActionListener(this::btnDonateActionPerformed);
-        getContentPane().add(btnDonate, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 740, -1, -1));
+        getContentPane().add(btnDonate, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 740, 150, -1));
 
-        btnNotDonated.setBackground(new java.awt.Color(40, 74, 99));
+        btnNotDonated.setBackground(new java.awt.Color(102, 0, 0));
         btnNotDonated.setBorder(null);
+        btnNotDonated.setForeground(new java.awt.Color(220, 186, 44));
         btnNotDonated.setText("NOT DONATED");
         btnNotDonated.setFont(new java.awt.Font("Segoe UI Black", 1, 30)); // NOI18N
         btnNotDonated.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -382,7 +381,7 @@ lblDonationDate.setText(
             }
         });
         btnNotDonated.addActionListener(this::btnNotDonatedActionPerformed);
-        getContentPane().add(btnNotDonated, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 740, -1, -1));
+        getContentPane().add(btnNotDonated, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 740, 260, -1));
 
         lblBackground.setBackground(new java.awt.Color(255, 255, 255));
         getContentPane().add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 1540, 820));
@@ -456,7 +455,7 @@ dispose();
     }//GEN-LAST:event_btnDonateActionPerformed
 private final int HOVER_OFFSET = 5;
     private void btnDonateMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnDonateMouseEntered
-        btnDonate.setBackground(new Color(70,130,174));
+        btnDonate.setBackground(new Color(158,0,0));
         btnDonate.setLocation(
         btnDonate.getX(),
         btnDonate.getY() - HOVER_OFFSET
@@ -464,7 +463,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnDonateMouseEntered
 
     private void btnDonateMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnDonateMouseExited
-        btnDonate.setBackground(new Color(40,74,99));
+        btnDonate.setBackground(new Color(102,0,0));
         btnDonate.setLocation(
         btnDonate.getX(),
         btnDonate.getY() + HOVER_OFFSET
@@ -472,7 +471,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnDonateMouseExited
 
     private void btnNotDonatedMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnNotDonatedMouseEntered
-        btnNotDonated.setBackground(new Color(70,130,174));
+        btnNotDonated.setBackground(new Color(158,0,0));
         btnNotDonated.setLocation(
         btnNotDonated.getX(),
         btnNotDonated.getY() - HOVER_OFFSET
@@ -480,7 +479,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnNotDonatedMouseEntered
 
     private void btnNotDonatedMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnNotDonatedMouseExited
-        btnNotDonated.setBackground(new Color(40,74,99));
+        btnNotDonated.setBackground(new Color(102,0,0));
         btnNotDonated.setLocation(
         btnNotDonated.getX(),
         btnNotDonated.getY() + HOVER_OFFSET
@@ -579,6 +578,7 @@ private final int HOVER_OFFSET = 5;
     private javax.swing.JButton btnBack;
     private Swing.RoundedButton btnDonate;
     private Swing.RoundedButton btnNotDonated;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
@@ -596,7 +596,6 @@ private final int HOVER_OFFSET = 5;
     private javax.swing.JLabel lblStorageLocation;
     private javax.swing.JLabel lblUnique;
     private javax.swing.JLabel lblUnique1;
-    private Swing.ShadowLabel shadowLabel1;
     private javax.swing.JTextField txtRemarks;
     // End of variables declaration//GEN-END:variables
 }

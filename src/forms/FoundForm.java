@@ -38,7 +38,7 @@ public class FoundForm extends javax.swing.JFrame {
      */
     public FoundForm() {
         initComponents();
-        getContentPane().setBackground(new java.awt.Color(217, 217, 217));
+        getContentPane().setBackground(new java.awt.Color(237, 237, 237));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
         
         setback();
@@ -68,7 +68,7 @@ spnTime.setEditor(editor);
         setIconImage(icons.getImage());
     
     
-    getContentPane().setBackground(new java.awt.Color(217, 217, 217));
+    getContentPane().setBackground(new java.awt.Color(237, 237, 237));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
         
         setback();
@@ -170,7 +170,7 @@ btnBack.setIcon(
         lblCategory = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
-        lessShadowLabel1 = new Swing.LessShadowLabel();
+        jLabel1 = new javax.swing.JLabel();
         lblItem = new javax.swing.JLabel();
         txtItem = new javax.swing.JTextField();
         lblColor = new javax.swing.JLabel();
@@ -190,7 +190,7 @@ btnBack.setIcon(
         txtUniqueIdentifier = new javax.swing.JTextArea();
         jPanel6 = new javax.swing.JPanel();
         jPanel7 = new javax.swing.JPanel();
-        lessShadowLabel2 = new Swing.LessShadowLabel();
+        jLabel2 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
         jLabel10 = new javax.swing.JLabel();
         txtSurrenderedBy = new javax.swing.JTextField();
@@ -208,7 +208,7 @@ btnBack.setIcon(
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBackground(new java.awt.Color(53, 53, 53));
+        jPanel1.setBackground(new java.awt.Color(102, 0, 0));
 
         btnBack.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/back.png"))); // NOI18N
         btnBack.setBorderPainted(false);
@@ -250,58 +250,57 @@ btnBack.setIcon(
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
-        jPanel4.setBackground(new java.awt.Color(60, 109, 113));
+        jPanel4.setBackground(new java.awt.Color(102, 0, 0));
 
-        lessShadowLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        lessShadowLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lessShadowLabel1.setText("FOUND ITEM");
-        lessShadowLabel1.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(220, 186, 44));
+        jLabel1.setText("FOUND ITEM");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(171, 171, 171)
-                .addComponent(lessShadowLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(158, 158, 158)
+                .addComponent(jLabel1)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addComponent(lessShadowLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(14, 14, 14)
+                .addComponent(jLabel1)
                 .addContainerGap(15, Short.MAX_VALUE))
         );
 
         lblItem.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblItem.setForeground(new java.awt.Color(40, 74, 99));
+        lblItem.setForeground(new java.awt.Color(102, 0, 0));
         lblItem.setText("Item name");
 
         txtItem.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         lblColor.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblColor.setForeground(new java.awt.Color(40, 74, 99));
+        lblColor.setForeground(new java.awt.Color(102, 0, 0));
         lblColor.setText("Color");
 
         txtColor.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         lblAmount.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblAmount.setForeground(new java.awt.Color(40, 74, 99));
+        lblAmount.setForeground(new java.awt.Color(102, 0, 0));
         lblAmount.setText("Amount(if monetary)");
 
         lblBrand.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblBrand.setForeground(new java.awt.Color(40, 74, 99));
+        lblBrand.setForeground(new java.awt.Color(102, 0, 0));
         lblBrand.setText("Brand/Model");
 
         txtBrand.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         lblUnique.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblUnique.setForeground(new java.awt.Color(40, 74, 99));
+        lblUnique.setForeground(new java.awt.Color(102, 0, 0));
         lblUnique.setText("Unique identifier");
 
         jLabel7.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(40, 74, 99));
+        jLabel7.setForeground(new java.awt.Color(102, 0, 0));
         jLabel7.setText("Date");
 
         txtLocation.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -311,7 +310,7 @@ btnBack.setIcon(
         jLabel8.setText("Location");
 
         jLabel15.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        jLabel15.setForeground(new java.awt.Color(40, 74, 99));
+        jLabel15.setForeground(new java.awt.Color(102, 0, 0));
         jLabel15.setText("Time");
 
         jdcDate.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
@@ -357,13 +356,13 @@ btnBack.setIcon(
                     .addComponent(txtColor)
                     .addComponent(txtItem)
                     .addComponent(txtLocation))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(38, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(30, 30, 30)
+                .addGap(34, 34, 34)
                 .addComponent(lblItem)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(txtItem, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -402,54 +401,53 @@ btnBack.setIcon(
 
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
 
-        jPanel7.setBackground(new java.awt.Color(60, 109, 113));
+        jPanel7.setBackground(new java.awt.Color(102, 0, 0));
 
-        lessShadowLabel2.setForeground(new java.awt.Color(255, 255, 255));
-        lessShadowLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lessShadowLabel2.setText("FOUND ITEM");
-        lessShadowLabel2.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(220, 186, 44));
+        jLabel2.setText("FOUND ITEM");
 
         javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
         jPanel7.setLayout(jPanel7Layout);
         jPanel7Layout.setHorizontalGroup(
             jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel7Layout.createSequentialGroup()
-                .addGap(171, 171, 171)
-                .addComponent(lessShadowLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(158, 158, 158)
+                .addComponent(jLabel2)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel7Layout.setVerticalGroup(
             jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel7Layout.createSequentialGroup()
-                .addGap(15, 15, 15)
-                .addComponent(lessShadowLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(14, 14, 14)
+                .addComponent(jLabel2)
                 .addContainerGap(15, Short.MAX_VALUE))
         );
 
         jLabel9.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        jLabel9.setForeground(new java.awt.Color(40, 74, 99));
+        jLabel9.setForeground(new java.awt.Color(102, 0, 0));
         jLabel9.setText("Description");
 
         jLabel10.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        jLabel10.setForeground(new java.awt.Color(40, 74, 99));
+        jLabel10.setForeground(new java.awt.Color(102, 0, 0));
         jLabel10.setText("Person who surrendered");
 
         txtSurrenderedBy.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         jLabel11.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        jLabel11.setForeground(new java.awt.Color(40, 74, 99));
+        jLabel11.setForeground(new java.awt.Color(102, 0, 0));
         jLabel11.setText("Storage Location (Cabinet, Shelf, Box)");
 
         txtStorageLocation.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         jLabel12.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        jLabel12.setForeground(new java.awt.Color(40, 74, 99));
+        jLabel12.setForeground(new java.awt.Color(102, 0, 0));
         jLabel12.setText("Student ID");
 
         txtStudentId.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
         jLabel13.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        jLabel13.setForeground(new java.awt.Color(40, 74, 99));
+        jLabel13.setForeground(new java.awt.Color(102, 0, 0));
         jLabel13.setText("Attach Image");
 
         btnChooseImage.setText("Choose Image");
@@ -458,7 +456,8 @@ btnBack.setIcon(
         lblImageName.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lblImageName.setText("No image selected");
 
-        btnsave.setBackground(new java.awt.Color(40, 74, 99));
+        btnsave.setBackground(new java.awt.Color(102, 0, 0));
+        btnsave.setForeground(new java.awt.Color(220, 186, 44));
         btnsave.setText("SAVE");
         btnsave.setFont(new java.awt.Font("Segoe UI Black", 1, 30)); // NOI18N
         btnsave.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -531,7 +530,7 @@ btnBack.setIcon(
                     .addComponent(lblImageName))
                 .addGap(60, 60, 60)
                 .addComponent(btnsave, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(95, Short.MAX_VALUE))
+                .addContainerGap(96, Short.MAX_VALUE))
         );
 
         getContentPane().add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(830, 100, 570, 760));
@@ -845,7 +844,7 @@ else{
     }//GEN-LAST:event_btnsaveActionPerformed
 private final int HOVER_OFFSET = 5;
     private void btnsaveMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnsaveMouseEntered
-        btnsave.setBackground(new Color(70,130,174));
+        btnsave.setBackground(new Color(158,0,0));
         btnsave.setLocation(
         btnsave.getX(),
         btnsave.getY() - HOVER_OFFSET
@@ -854,7 +853,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnsaveMouseEntered
 
     private void btnsaveMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnsaveMouseExited
-        btnsave.setBackground(new Color(40,74,99));
+        btnsave.setBackground(new Color(102,0,0));
         btnsave.setLocation(
         btnsave.getX(),
         btnsave.getY() + HOVER_OFFSET
@@ -908,11 +907,13 @@ private final int HOVER_OFFSET = 5;
     private javax.swing.JButton btnBack;
     private javax.swing.JButton btnChooseImage;
     private Swing.RoundedButton btnsave;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel15;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
@@ -931,8 +932,6 @@ private final int HOVER_OFFSET = 5;
     private javax.swing.JLabel lblImageName;
     private javax.swing.JLabel lblItem;
     private javax.swing.JLabel lblUnique;
-    private Swing.LessShadowLabel lessShadowLabel1;
-    private Swing.LessShadowLabel lessShadowLabel2;
     private javax.swing.JSpinner spnTime;
     private javax.swing.JTextField txtAmount;
     private javax.swing.JTextField txtBrand;

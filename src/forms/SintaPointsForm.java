@@ -30,7 +30,7 @@ public class SintaPointsForm extends javax.swing.JFrame {
      */
     public SintaPointsForm() {
         initComponents();
-        getContentPane().setBackground(new java.awt.Color(217, 217, 217));
+        getContentPane().setBackground(new java.awt.Color(237, 237, 237));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
         
         setback();
@@ -52,7 +52,7 @@ public class SintaPointsForm extends javax.swing.JFrame {
 
         setIconImage(icons.getImage());
     
-    getContentPane().setBackground(new java.awt.Color(217, 217, 217));
+    getContentPane().setBackground(new java.awt.Color(237, 237, 237));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
         
         setback();
@@ -199,7 +199,7 @@ lblLogo.setIcon(
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBackground(new java.awt.Color(53, 53, 53));
+        jPanel1.setBackground(new java.awt.Color(102, 0, 0));
 
         lblCategory.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
         lblCategory.setForeground(new java.awt.Color(255, 255, 255));
@@ -242,9 +242,9 @@ lblLogo.setIcon(
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel4.setBackground(new java.awt.Color(60, 109, 113));
+        jPanel4.setBackground(new java.awt.Color(102, 0, 0));
 
-        shadowLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        shadowLabel1.setForeground(new java.awt.Color(220, 186, 44));
         shadowLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         shadowLabel1.setText("SINTA POINTS");
         shadowLabel1.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
@@ -281,22 +281,22 @@ lblLogo.setIcon(
         jPanel3.add(lblRewardCategory, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 370, 510, 30));
 
         lblColor.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblColor.setForeground(new java.awt.Color(40, 74, 99));
+        lblColor.setForeground(new java.awt.Color(102, 0, 0));
         lblColor.setText("Item Found");
         jPanel3.add(lblColor, new org.netbeans.lib.awtextra.AbsoluteConstraints(32, 179, -1, -1));
 
         lblBrand.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblBrand.setForeground(new java.awt.Color(40, 74, 99));
+        lblBrand.setForeground(new java.awt.Color(102, 0, 0));
         lblBrand.setText("Item Points");
         jPanel3.add(lblBrand, new org.netbeans.lib.awtextra.AbsoluteConstraints(32, 259, -1, -1));
 
         lblUnique.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblUnique.setForeground(new java.awt.Color(40, 74, 99));
+        lblUnique.setForeground(new java.awt.Color(102, 0, 0));
         lblUnique.setText("Reward Category");
         jPanel3.add(lblUnique, new org.netbeans.lib.awtextra.AbsoluteConstraints(32, 339, -1, -1));
 
         lblUnique1.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblUnique1.setForeground(new java.awt.Color(40, 74, 99));
+        lblUnique1.setForeground(new java.awt.Color(102, 0, 0));
         lblUnique1.setText("Signature/Acknowledgement");
         jPanel3.add(lblUnique1, new org.netbeans.lib.awtextra.AbsoluteConstraints(32, 419, -1, -1));
 
@@ -317,7 +317,7 @@ lblLogo.setIcon(
         jPanel3.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 450, 510, 60));
 
         lblItem1.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblItem1.setForeground(new java.awt.Color(40, 74, 99));
+        lblItem1.setForeground(new java.awt.Color(102, 0, 0));
         lblItem1.setText("Student Name");
         jPanel3.add(lblItem1, new org.netbeans.lib.awtextra.AbsoluteConstraints(32, 99, -1, -1));
 
@@ -341,7 +341,8 @@ lblLogo.setIcon(
 
         getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 90, 570, 530));
 
-        btnsave.setBackground(new java.awt.Color(40, 74, 99));
+        btnsave.setBackground(new java.awt.Color(102, 0, 0));
+        btnsave.setForeground(new java.awt.Color(220, 186, 44));
         btnsave.setText("CONFIRM");
         btnsave.setFont(new java.awt.Font("Segoe UI Black", 1, 30)); // NOI18N
         btnsave.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -365,7 +366,7 @@ lblLogo.setIcon(
     }//GEN-LAST:event_btnsaveActionPerformed
 private final int HOVER_OFFSET = 5;
     private void btnsaveMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnsaveMouseEntered
-        btnsave.setBackground(new Color(70,130,174));
+        btnsave.setBackground(new Color(158,0,0));
         btnsave.setLocation(
         btnsave.getX(),
         btnsave.getY() - HOVER_OFFSET
@@ -373,7 +374,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnsaveMouseEntered
 
     private void btnsaveMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnsaveMouseExited
-        btnsave.setBackground(new Color(40,74,99));
+        btnsave.setBackground(new Color(102,0,0));
         btnsave.setLocation(
         btnsave.getX(),
         btnsave.getY() + HOVER_OFFSET

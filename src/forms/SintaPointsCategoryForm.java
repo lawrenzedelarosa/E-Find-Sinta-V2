@@ -25,7 +25,7 @@ public class SintaPointsCategoryForm extends javax.swing.JFrame {
      */
     public SintaPointsCategoryForm() {
         initComponents();
-        getContentPane().setBackground(new java.awt.Color(217, 217, 217));
+        getContentPane().setBackground(new java.awt.Color(237, 237, 237));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
         
         setFood();
@@ -47,7 +47,7 @@ public class SintaPointsCategoryForm extends javax.swing.JFrame {
 
         setIconImage(icons.getImage());
     
-    getContentPane().setBackground(new java.awt.Color(217, 217, 217));
+    getContentPane().setBackground(new java.awt.Color(237, 237, 237));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
         
         setFood();
@@ -125,7 +125,7 @@ lblSchool.setIcon(
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBackground(new java.awt.Color(53, 53, 53));
+        jPanel1.setBackground(new java.awt.Color(102, 0, 0));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -140,7 +140,7 @@ lblSchool.setIcon(
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1540, 70));
 
-        shadowLabel2.setForeground(new java.awt.Color(53, 53, 53));
+        shadowLabel2.setForeground(new java.awt.Color(102, 0, 0));
         shadowLabel2.setText("SINTA POINTS");
         shadowLabel2.setFont(new java.awt.Font("Segoe UI", 1, 72)); // NOI18N
         getContentPane().add(shadowLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 180, 500, 90));
@@ -203,11 +203,11 @@ lblSchool.setIcon(
         });
 
         lblFood1.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblFood1.setForeground(new java.awt.Color(255, 255, 255));
+        lblFood1.setForeground(new java.awt.Color(102, 0, 0));
         lblFood1.setText("Food/Drink");
 
         lblFood2.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblFood2.setForeground(new java.awt.Color(255, 255, 255));
+        lblFood2.setForeground(new java.awt.Color(102, 0, 0));
         lblFood2.setText("Voucher");
 
         lblFood.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/foodlogo.png"))); // NOI18N
@@ -241,7 +241,7 @@ lblSchool.setIcon(
 
         getContentPane().add(pnlFood, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 490, 330, 140));
 
-        btnFood.setBackground(new java.awt.Color(60, 109, 113));
+        btnFood.setBackground(new java.awt.Color(220, 186, 44));
         btnFood.addActionListener(this::btnFoodActionPerformed);
         getContentPane().add(btnFood, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 490, 330, 140));
 
@@ -260,11 +260,11 @@ lblSchool.setIcon(
         });
 
         lblPrint1.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblPrint1.setForeground(new java.awt.Color(255, 255, 255));
+        lblPrint1.setForeground(new java.awt.Color(102, 0, 0));
         lblPrint1.setText("Printing");
 
         lblPrint2.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblPrint2.setForeground(new java.awt.Color(255, 255, 255));
+        lblPrint2.setForeground(new java.awt.Color(102, 0, 0));
         lblPrint2.setText("Credits");
 
         lblPrint.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/printlogo.png"))); // NOI18N
@@ -298,7 +298,7 @@ lblSchool.setIcon(
 
         getContentPane().add(pnlPrint, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 490, 330, 140));
 
-        btnPrint.setBackground(new java.awt.Color(60, 109, 113));
+        btnPrint.setBackground(new java.awt.Color(220, 186, 44));
         btnPrint.addActionListener(this::btnPrintActionPerformed);
         getContentPane().add(btnPrint, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 490, 330, 140));
 
@@ -317,11 +317,11 @@ lblSchool.setIcon(
         });
 
         lblSchool1.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblSchool1.setForeground(new java.awt.Color(255, 255, 255));
+        lblSchool1.setForeground(new java.awt.Color(102, 0, 0));
         lblSchool1.setText("School");
 
         lblSchool2.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        lblSchool2.setForeground(new java.awt.Color(255, 255, 255));
+        lblSchool2.setForeground(new java.awt.Color(102, 0, 0));
         lblSchool2.setText("Supplies");
 
         lblSchool.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/foodlogo.png"))); // NOI18N
@@ -355,7 +355,7 @@ lblSchool.setIcon(
 
         getContentPane().add(pnlSchool, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 490, 330, 140));
 
-        btnSchool.setBackground(new java.awt.Color(60, 109, 113));
+        btnSchool.setBackground(new java.awt.Color(220, 186, 44));
         btnSchool.addActionListener(this::btnSchoolActionPerformed);
         getContentPane().add(btnSchool, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 490, 330, 140));
 
@@ -375,7 +375,7 @@ lblSchool.setIcon(
     }//GEN-LAST:event_btnSchoolActionPerformed
 private final int HOVER_OFFSET = 5;
     private void pnlPrintMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlPrintMouseEntered
-        btnPrint.setBackground(new Color(88,160,166));
+        btnPrint.setBackground(new Color(225,197,80));
         btnPrint.setLocation(
         btnPrint.getX(),
         btnPrint.getY() - HOVER_OFFSET
@@ -397,7 +397,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_pnlPrintMouseEntered
 
     private void pnlPrintMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlPrintMouseExited
-        btnPrint.setBackground(new Color(60,109,113));
+        btnPrint.setBackground(new Color(220,186,44));
         btnPrint.setLocation(
         btnPrint.getX(),
         btnPrint.getY() + HOVER_OFFSET
@@ -419,7 +419,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_pnlPrintMouseExited
 
     private void pnlSchoolMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlSchoolMouseEntered
-        btnSchool.setBackground(new Color(88,160,166));
+        btnSchool.setBackground(new Color(225,197,80));
         btnSchool.setLocation(
         btnSchool.getX(),
         btnSchool.getY() - HOVER_OFFSET
@@ -440,7 +440,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_pnlSchoolMouseEntered
 
     private void pnlSchoolMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlSchoolMouseExited
-        btnSchool.setBackground(new Color(60,109,113));
+        btnSchool.setBackground(new Color(220,186,44));
         btnSchool.setLocation(
         btnSchool.getX(),
         btnSchool.getY() + HOVER_OFFSET
@@ -461,7 +461,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_pnlSchoolMouseExited
 
     private void pnlFoodMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlFoodMouseEntered
-        btnFood.setBackground(new Color(88,160,166));
+        btnFood.setBackground(new Color(225,197,80));
         btnFood.setLocation(
         btnFood.getX(),
         btnFood.getY() - HOVER_OFFSET
@@ -482,7 +482,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_pnlFoodMouseEntered
 
     private void pnlFoodMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlFoodMouseExited
-        btnFood.setBackground(new Color(60,109,113));
+        btnFood.setBackground(new Color(220,186,44));
         btnFood.setLocation(
         btnFood.getX(),
         btnFood.getY() + HOVER_OFFSET

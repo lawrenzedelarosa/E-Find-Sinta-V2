@@ -16,26 +16,28 @@ import java.sql.ResultSet;
 
 public class SettingsDAO {
 
-    public String getUnclaimedPin() {
-        String pin = "";
+    public String getSetting(String key) {
 
-        String sql = "SELECT setting_value FROM system_settings WHERE setting_key = ?";
+    String value = null;
 
-        try (Connection conn = DBConnection.connect();
-             PreparedStatement pst = conn.prepareStatement(sql)) {
+    String sql =
+        "SELECT setting_value FROM system_settings WHERE setting_key = ?";
 
-            pst.setString(1, "unclaimed_pin");
+    try (Connection conn = DBConnection.connect();
+         PreparedStatement pst = conn.prepareStatement(sql)) {
 
-            ResultSet rs = pst.executeQuery();
+        pst.setString(1, key);
 
-            if (rs.next()) {
-                pin = rs.getString("setting_value");
-            }
+        ResultSet rs = pst.executeQuery();
 
-        } catch (Exception e) {
-            e.printStackTrace();
+        if(rs.next()){
+            value = rs.getString("setting_value");
         }
 
-        return pin;
+    } catch(Exception e){
+        e.printStackTrace();
     }
+
+    return value;
+}
 }

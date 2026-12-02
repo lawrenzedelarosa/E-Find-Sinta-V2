@@ -46,7 +46,7 @@ public class ClaimedItemsForm extends javax.swing.JFrame {
      */
     public ClaimedItemsForm() {
         initComponents();
-        getContentPane().setBackground(new java.awt.Color(217, 217, 217));
+        getContentPane().setBackground(new java.awt.Color(237, 237, 237));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
         
         setback();
@@ -76,7 +76,7 @@ public class ClaimedItemsForm extends javax.swing.JFrame {
 
         setIconImage(icons.getImage());
     
-        getContentPane().setBackground(new java.awt.Color(217, 217, 217));
+        getContentPane().setBackground(new java.awt.Color(237, 237, 237));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
         
         setback();
@@ -366,13 +366,14 @@ btnBack.setIcon(
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lessRoundedButton1.setBackground(new java.awt.Color(60, 109, 113));
+        lessRoundedButton1.setBackground(new java.awt.Color(102, 0, 0));
+        lessRoundedButton1.setForeground(new java.awt.Color(220, 186, 44));
         lessRoundedButton1.setText("CLAIMED ITEMS");
         lessRoundedButton1.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
         lessRoundedButton1.addActionListener(this::lessRoundedButton1ActionPerformed);
         getContentPane().add(lessRoundedButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 100, 390, 70));
 
-        jPanel1.setBackground(new java.awt.Color(53, 53, 53));
+        jPanel1.setBackground(new java.awt.Color(102, 0, 0));
 
         btnBack.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/back.png"))); // NOI18N
         btnBack.setBorderPainted(false);

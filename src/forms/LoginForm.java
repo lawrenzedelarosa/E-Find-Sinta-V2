@@ -57,8 +57,8 @@ revalidate();
 Image img = icon.getImage();
 
 Image scaledImg = img.getScaledInstance(
-        420,
-        280,
+        180,
+        180,
         Image.SCALE_SMOOTH);
 
 lblLogo.setIcon(
@@ -107,7 +107,7 @@ lblLogo.setIcon(
         setSize(new java.awt.Dimension(1200, 700));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBackground(new java.awt.Color(53, 53, 53));
+        jPanel1.setBackground(new java.awt.Color(102, 0, 0));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -123,11 +123,11 @@ lblLogo.setIcon(
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1540, 70));
 
         lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logoll.png"))); // NOI18N
-        getContentPane().add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 160, 330, 250));
+        getContentPane().add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 160, 330, 250));
 
         jPanel2.setOpaque(false);
 
-        btnGuard.setBackground(new java.awt.Color(60, 109, 113));
+        btnGuard.setBackground(new java.awt.Color(102, 0, 0));
         btnGuard.setText("Guard");
         btnGuard.setFont(new java.awt.Font("Segoe UI Black", 1, 28)); // NOI18N
         btnGuard.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -140,7 +140,7 @@ lblLogo.setIcon(
         });
         btnGuard.addActionListener(this::btnGuardActionPerformed);
 
-        btnOSA.setBackground(new java.awt.Color(60, 109, 113));
+        btnOSA.setBackground(new java.awt.Color(220, 186, 44));
         btnOSA.setText("O.S.A");
         btnOSA.setFont(new java.awt.Font("Segoe UI Black", 1, 28)); // NOI18N
         btnOSA.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -194,7 +194,7 @@ dispose();            // TODO add your handling code here:
     }//GEN-LAST:event_btnOSAActionPerformed
 private final int HOVER_OFFSET = 5;
     private void btnGuardMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnGuardMouseEntered
-        btnGuard.setBackground(new Color(88,160,166));
+        btnGuard.setBackground(new Color(158,0,0));
         btnGuard.setLocation(
             btnGuard.getX(),
             btnGuard.getY() - HOVER_OFFSET
@@ -205,7 +205,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnGuardMouseEntered
 
     private void btnGuardMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnGuardMouseExited
-        btnGuard.setBackground(new Color(60,109,113));
+        btnGuard.setBackground(new Color(102,0,0));
         btnGuard.setLocation(
             btnGuard.getX(),
             btnGuard.getY() + HOVER_OFFSET
@@ -214,7 +214,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnGuardMouseExited
 
     private void btnOSAMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnOSAMouseEntered
-        btnOSA.setBackground(new Color(88,160,166));
+        btnOSA.setBackground(new Color(192, 165, 50));
         btnOSA.setLocation(
             btnOSA.getX(),
             btnOSA.getY() - HOVER_OFFSET
@@ -223,7 +223,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnOSAMouseEntered
 
     private void btnOSAMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnOSAMouseExited
-        btnOSA.setBackground(new Color(60,109,113));
+        btnOSA.setBackground(new Color(220,186,44));
         btnOSA.setLocation(
             btnOSA.getX(),
             btnOSA.getY() + HOVER_OFFSET

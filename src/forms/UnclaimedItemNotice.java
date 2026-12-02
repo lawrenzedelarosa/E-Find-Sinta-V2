@@ -23,7 +23,7 @@ public class UnclaimedItemNotice extends javax.swing.JFrame {
      */
     public UnclaimedItemNotice() {
         initComponents();
-        getContentPane().setBackground(new java.awt.Color(217, 217, 217));
+        getContentPane().setBackground(new java.awt.Color(237, 237, 237));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
         
         setback();
@@ -43,7 +43,7 @@ public class UnclaimedItemNotice extends javax.swing.JFrame {
 
         setIconImage(icons.getImage());
         
-        getContentPane().setBackground(new java.awt.Color(217, 217, 217));
+        getContentPane().setBackground(new java.awt.Color(237, 237, 237));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
         
         setback();
@@ -82,22 +82,23 @@ btnBack.setIcon(
         jPanel1 = new javax.swing.JPanel();
         lblCategory = new javax.swing.JLabel();
         btnBack = new javax.swing.JButton();
-        shadowLabel2 = new Swing.ShadowLabel();
-        lblElec = new Swing.ShadowLabel();
-        lblElec1 = new Swing.ShadowLabel();
-        lblElec2 = new Swing.ShadowLabel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        lblPersonal = new javax.swing.JLabel();
+        lblPerso = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
         btnElectronics = new Swing.LessRoundedButton();
         lblElec3 = new Swing.ShadowLabel();
-        lblElec4 = new Swing.ShadowLabel();
         btnDocuments = new Swing.LessRoundedButton();
-        lblPerso = new Swing.LessShadowLabel();
-        lblPersonal = new Swing.LessShadowLabel();
         btnPersonal = new Swing.LessRoundedButton();
+        jLabel5 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBackground(new java.awt.Color(53, 53, 53));
+        jPanel1.setBackground(new java.awt.Color(102, 0, 0));
 
         lblCategory.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
         lblCategory.setForeground(new java.awt.Color(255, 255, 255));
@@ -137,27 +138,42 @@ btnBack.setIcon(
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1540, 70));
 
-        shadowLabel2.setForeground(new java.awt.Color(53, 53, 53));
-        shadowLabel2.setText("UNCLAIMED ITEMS");
-        shadowLabel2.setFont(new java.awt.Font("Segoe UI", 1, 72)); // NOI18N
-        getContentPane().add(shadowLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 180, 660, 90));
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(220, 186, 44));
+        jLabel1.setText("FOUND");
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 500, -1, -1));
 
-        lblElec.setForeground(new java.awt.Color(255, 255, 255));
-        lblElec.setText("UNCLAIMED");
-        lblElec.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        getContentPane().add(lblElec, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 490, -1, -1));
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(220, 186, 44));
+        jLabel2.setText("OF SEM");
+        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 440, -1, -1));
 
-        lblElec1.setForeground(new java.awt.Color(255, 255, 255));
-        lblElec1.setText("FOUND");
-        lblElec1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        getContentPane().add(lblElec1, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 490, -1, -1));
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(220, 186, 44));
+        jLabel3.setText("DAY 0");
+        getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 400, -1, -1));
 
-        lblElec2.setForeground(new java.awt.Color(255, 255, 255));
-        lblElec2.setText("DAY 0");
-        lblElec2.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        getContentPane().add(lblElec2, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 390, -1, -1));
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(220, 186, 44));
+        jLabel4.setText("UNCLAIMED");
+        getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 500, -1, -1));
 
-        btnElectronics.setBackground(new java.awt.Color(60, 109, 113));
+        lblPersonal.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
+        lblPersonal.setForeground(new java.awt.Color(102, 0, 0));
+        lblPersonal.setText("DONATION");
+        getContentPane().add(lblPersonal, new org.netbeans.lib.awtextra.AbsoluteConstraints(1110, 500, -1, -1));
+
+        lblPerso.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
+        lblPerso.setForeground(new java.awt.Color(102, 0, 0));
+        lblPerso.setText("NEW SEM");
+        getContentPane().add(lblPerso, new org.netbeans.lib.awtextra.AbsoluteConstraints(1120, 400, -1, -1));
+
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(220, 186, 44));
+        jLabel6.setText("DAY 1 - LAST DAY");
+        getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 400, -1, -1));
+
+        btnElectronics.setBackground(new java.awt.Color(102, 0, 0));
         btnElectronics.setForeground(new java.awt.Color(102, 0, 25));
         btnElectronics.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         btnElectronics.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -172,16 +188,10 @@ btnBack.setIcon(
         getContentPane().add(btnElectronics, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 380, 330, 200));
 
         lblElec3.setForeground(new java.awt.Color(255, 255, 255));
-        lblElec3.setText("DAY 1 - LAST DAY");
-        lblElec3.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        getContentPane().add(lblElec3, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 390, -1, -1));
+        lblElec3.setFont(new java.awt.Font("Segoe UI", 1, 30)); // NOI18N
+        getContentPane().add(lblElec3, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 470, -1, -1));
 
-        lblElec4.setForeground(new java.awt.Color(255, 255, 255));
-        lblElec4.setText("OF SEM");
-        lblElec4.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        getContentPane().add(lblElec4, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 430, -1, -1));
-
-        btnDocuments.setBackground(new java.awt.Color(60, 109, 113));
+        btnDocuments.setBackground(new java.awt.Color(102, 0, 0));
         btnDocuments.setForeground(new java.awt.Color(102, 0, 25));
         btnDocuments.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         btnDocuments.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -195,17 +205,7 @@ btnBack.setIcon(
         btnDocuments.addActionListener(this::btnDocumentsActionPerformed);
         getContentPane().add(btnDocuments, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 380, 330, 200));
 
-        lblPerso.setForeground(new java.awt.Color(255, 255, 255));
-        lblPerso.setText("DONATION");
-        lblPerso.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        getContentPane().add(lblPerso, new org.netbeans.lib.awtextra.AbsoluteConstraints(1090, 490, -1, -1));
-
-        lblPersonal.setForeground(new java.awt.Color(255, 255, 255));
-        lblPersonal.setText("NEW SEM");
-        lblPersonal.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
-        getContentPane().add(lblPersonal, new org.netbeans.lib.awtextra.AbsoluteConstraints(1100, 390, -1, -1));
-
-        btnPersonal.setBackground(new java.awt.Color(40, 74, 99));
+        btnPersonal.setBackground(new java.awt.Color(220, 186, 44));
         btnPersonal.setForeground(new java.awt.Color(102, 0, 25));
         btnPersonal.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         btnPersonal.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -218,6 +218,11 @@ btnBack.setIcon(
         });
         btnPersonal.addActionListener(this::btnPersonalActionPerformed);
         getContentPane().add(btnPersonal, new org.netbeans.lib.awtextra.AbsoluteConstraints(1023, 380, 330, 200));
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 70)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(102, 0, 0));
+        jLabel5.setText("UNCLAIMED ITEMS");
+        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 190, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -254,7 +259,7 @@ btnBack.setIcon(
     }//GEN-LAST:event_btnDocumentsActionPerformed
 private final int HOVER_OFFSET = 5;
     private void btnPersonalMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnPersonalMouseEntered
-        btnPersonal.setBackground(new Color(70,130,174));
+        btnPersonal.setBackground(new Color(225,197,80));
         btnPersonal.setLocation(
             btnPersonal.getX(),
             btnPersonal.getY() - HOVER_OFFSET
@@ -272,7 +277,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnPersonalMouseEntered
 
     private void btnPersonalMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnPersonalMouseExited
-        btnPersonal.setBackground(new Color(40,74,99));
+        btnPersonal.setBackground(new Color(220,186,44));
         btnPersonal.setLocation(
             btnPersonal.getX(),
             btnPersonal.getY() + HOVER_OFFSET
@@ -342,15 +347,16 @@ private final int HOVER_OFFSET = 5;
     private Swing.LessRoundedButton btnDocuments;
     private Swing.LessRoundedButton btnElectronics;
     private Swing.LessRoundedButton btnPersonal;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblCategory;
-    private Swing.ShadowLabel lblElec;
-    private Swing.ShadowLabel lblElec1;
-    private Swing.ShadowLabel lblElec2;
     private Swing.ShadowLabel lblElec3;
-    private Swing.ShadowLabel lblElec4;
-    private Swing.LessShadowLabel lblPerso;
-    private Swing.LessShadowLabel lblPersonal;
-    private Swing.ShadowLabel shadowLabel2;
+    private javax.swing.JLabel lblPerso;
+    private javax.swing.JLabel lblPersonal;
     // End of variables declaration//GEN-END:variables
 }
