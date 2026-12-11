@@ -214,7 +214,7 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnGuardMouseExited
 
     private void btnOSAMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnOSAMouseEntered
-        btnOSA.setBackground(new Color(192, 165, 50));
+        btnOSA.setBackground(new Color(225,197,80));
         btnOSA.setLocation(
             btnOSA.getX(),
             btnOSA.getY() - HOVER_OFFSET

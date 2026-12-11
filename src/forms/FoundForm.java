@@ -61,7 +61,7 @@ spnTime.setEditor(editor);
     this.currentUser = user;
     this.category = category;
 
-    lblCategory.setText(category);
+    
     ImageIcon icons = new ImageIcon(
         getClass().getResource("/images/lgg.png"));
 
@@ -73,6 +73,8 @@ spnTime.setEditor(editor);
         
         setback();
         applyCategoryRules();
+        
+        jdcDate.setMaxSelectableDate(new java.util.Date());
         
         btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
         btnChooseImage.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -291,7 +293,7 @@ btnBack.setIcon(
 
         lblBrand.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         lblBrand.setForeground(new java.awt.Color(102, 0, 0));
-        lblBrand.setText("Brand/Model");
+        lblBrand.setText("Brand & Model");
 
         txtBrand.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 

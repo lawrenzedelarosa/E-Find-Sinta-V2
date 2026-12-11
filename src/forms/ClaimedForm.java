@@ -75,6 +75,8 @@ spnTime.setEditor(editor);
         
         setback();
         
+        jdcDate.setMaxSelectableDate(new java.util.Date());
+        
         btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
         btnChooseID.setCursor(new Cursor(Cursor.HAND_CURSOR));
         btnProof.setCursor(new Cursor(Cursor.HAND_CURSOR));

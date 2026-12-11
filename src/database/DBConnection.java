@@ -12,7 +12,7 @@ public class DBConnection {
     public static Connection connect() {
         try {
             Connection con = DriverManager.getConnection(
-                "jdbc:mysql://localhost:3306/efindsinta_V2",
+                "jdbc:mysql://localhost:3306/efindsinta_v2",
                 "efindsinta_user",
                 "EFindSinta2026!"
             );

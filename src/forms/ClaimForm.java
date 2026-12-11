@@ -63,6 +63,8 @@ public class ClaimForm extends javax.swing.JFrame {
         
         setback();
         
+        jdcDate.setMaxSelectableDate(new java.util.Date());
+        
         btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
         btnChooseImage.setCursor(new Cursor(Cursor.HAND_CURSOR));
         btnImageID.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -575,10 +577,13 @@ btnBack.setIcon(
     ClaimDAO dao =
             new ClaimDAO();
 
-    boolean success =
-            dao.addClaim(claim);
+    int claimId =
+        dao.addClaim(claim);
 
-    if(success){
+    if(claimId > 0){
+        
+        claim.setClaimId(
+            claimId);
 
         JOptionPane.showMessageDialog(
                 this,

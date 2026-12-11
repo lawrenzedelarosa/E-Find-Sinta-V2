@@ -19,10 +19,10 @@ import java.io.File;
 
 public class ClaimDAO {
 
-    public boolean addClaim(
-            Claim claim) {
+    public int addClaim(
+        Claim claim) {
 
-        String sql =
+    String sql =
     "INSERT INTO claims (" +
     "item_id," +
     "claimant_name," +
@@ -37,66 +37,83 @@ public class ClaimDAO {
     "proof_data" +
     ") VALUES (?,?,?,?,?,?,?,?,?,?,?)";
 
-        try {
+    try {
 
-            Connection con =
-                    DBConnection.connect();
+        Connection con =
+                DBConnection.connect();
 
-            PreparedStatement pst =
-                    con.prepareStatement(sql);
+        PreparedStatement pst =
+                con.prepareStatement(
+                        sql,
+                        java.sql.Statement.RETURN_GENERATED_KEYS);
 
-            pst.setInt(
-                    1,
-                    claim.getItemId());
+        pst.setInt(
+                1,
+                claim.getItemId());
 
-            pst.setString(
-                    2,
-                    claim.getClaimantName());
+        pst.setString(
+                2,
+                claim.getClaimantName());
 
-            pst.setString(
-                    3,
-                    claim.getItemDescription());
+        pst.setString(
+                3,
+                claim.getItemDescription());
 
-            pst.setString(
-                    4,
-                    claim.getDateLost());
+        pst.setString(
+                4,
+                claim.getDateLost());
 
-            pst.setString(
-                    5,
-                    claim.getTimeLost());
+        pst.setString(
+                5,
+                claim.getTimeLost());
 
-            pst.setString(
-                    6,
-                    claim.getLocationLost());
+        pst.setString(
+                6,
+                claim.getLocationLost());
 
-            pst.setString(
-                    7,
-                    claim.getClaimStatus());
-            
-            pst.setInt(
-                    8,
-                    claim.getApprovedBy());
+        pst.setString(
+                7,
+                claim.getClaimStatus());
 
-            pst.setString(
-                    9,
-                    claim.getApprovedDate());
-            
-            pst.setBytes(
-                    10,
-                    claim.getStudentIdData());
+        pst.setInt(
+                8,
+                claim.getApprovedBy());
 
-            pst.setBytes(
-                    11,
-                    claim.getProofData());
+        pst.setString(
+                9,
+                claim.getApprovedDate());
 
-            return pst.executeUpdate() > 0;
+        pst.setBytes(
+                10,
+                claim.getStudentIdData());
 
-        } catch(Exception e) {
+        pst.setBytes(
+                11,
+                claim.getProofData());
 
-            e.printStackTrace();
-            return false;
+        int rowsAffected =
+                pst.executeUpdate();
+
+        if(rowsAffected > 0) {
+
+            ResultSet rs =
+                    pst.getGeneratedKeys();
+
+            if(rs.next()) {
+
+                return rs.getInt(1);
+            }
         }
+
+        return -1;
+
+    } catch(Exception e) {
+
+        e.printStackTrace();
+
+        return -1;
     }
+}
     
     public int getClaimsToday() {
 

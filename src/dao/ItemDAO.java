@@ -37,14 +37,13 @@ public class ItemDAO {
     "surrendered_by," +
     "surrendered_student_id," +
     "storage_location," +
-    "receiver," +
     "date_found," +
     "time_found," +
     "location_found," +
     "status," +
     "reported_by," +
     "image_data" +
-    ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+    ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
 
     try {
 
@@ -69,16 +68,15 @@ public class ItemDAO {
         pst.setString(8, item.getSurrenderedBy());
         pst.setString(9, item.getSurrenderedStudentId());
         pst.setString(10, item.getStorageLocation());
-        pst.setString(11, item.getReceiver());
 
-        pst.setString(12, item.getDateFound());
-        pst.setString(13, item.getTimeFound());
-        pst.setString(14, item.getLocationFound());
-        pst.setString(15, item.getStatus());
+        pst.setString(11, item.getDateFound());
+        pst.setString(12, item.getTimeFound());
+        pst.setString(13, item.getLocationFound());
+        pst.setString(14, item.getStatus());
 
-        pst.setInt(16, item.getReportedBy());
+        pst.setInt(15, item.getReportedBy());
         
-        pst.setBytes(17, item.getImageData());
+        pst.setBytes(16, item.getImageData());
 
         int rowsAffected =
         pst.executeUpdate();
@@ -165,9 +163,6 @@ return -1;
 
     item.setStorageLocation(
             rs.getString("storage_location"));
-
-    item.setReceiver(
-            rs.getString("receiver"));
 
     item.setDateFound(
             rs.getString("date_found"));

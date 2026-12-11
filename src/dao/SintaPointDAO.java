@@ -13,10 +13,11 @@ import models.SintaPoint;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 
 public class SintaPointDAO {
 
-    public boolean addSintaPoint(
+    public int addSintaPoint(
             SintaPoint point) {
 
         String sql =
@@ -35,7 +36,9 @@ public class SintaPointDAO {
                     DBConnection.connect();
 
             PreparedStatement pst =
-                    con.prepareStatement(sql);
+                con.prepareStatement(
+                        sql,
+                        java.sql.Statement.RETURN_GENERATED_KEYS);
 
             pst.setString(
                     1,
@@ -61,12 +64,28 @@ public class SintaPointDAO {
                     6,
                     point.getDateAwarded());
 
-            return pst.executeUpdate() > 0;
+            int rowsAffected =
+                pst.executeUpdate();
 
-        } catch(Exception e) {
+        if(rowsAffected > 0) {
 
-            e.printStackTrace();
-            return false;
+            ResultSet rs =
+                    pst.getGeneratedKeys();
+
+            if(rs.next()) {
+
+                return rs.getInt(1);
+            }
         }
+
+        return -1;
+
+    } catch(Exception e) {
+
+        e.printStackTrace();
+
+        return -1;
     }
 }
+}
+    

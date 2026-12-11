@@ -20,7 +20,6 @@ public class Item {
     private String surrenderedBy;
     private String surrenderedStudentId;
     private String storageLocation;
-    private String receiver;
     private String dateFound;
     private String timeFound;
     private String locationFound;
@@ -119,16 +118,7 @@ public class Item {
     public void setStorageLocation(String storageLocation) {
         this.storageLocation = storageLocation;
     }
-
-    public String getReceiver() {
-        return receiver;
-    }
-
-    public void setReceiver(String receiver) {
-        this.receiver = receiver;
-    }
     
-
     public String getDateFound() {
         return dateFound;
     }

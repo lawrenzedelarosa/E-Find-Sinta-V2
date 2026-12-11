@@ -15,6 +15,12 @@ import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.awt.image.BufferedImage;
+import java.awt.Graphics2D;
+import javax.imageio.ImageIO;
+import javax.swing.JFileChooser;
+import java.io.File;
+
 
 
 
@@ -50,12 +56,18 @@ private Claim claim;
     
         ImageIcon icons = new ImageIcon(
         getClass().getResource("/images/lgg.png"));
+        
+        lblClaimId.setText(
+        String.format(
+                "CLM-%05d",
+                claim.getClaimId()));
 
         setIconImage(icons.getImage());
         
         getContentPane().setBackground(new java.awt.Color(237, 237, 237));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
         btnsave3.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        btnSaveImage.setCursor(new Cursor(Cursor.HAND_CURSOR));
         
         setlogo();
         
@@ -109,10 +121,11 @@ lblDateTime.setText(
 
         jPanel1 = new javax.swing.JPanel();
         btnsave3 = new Swing.RoundedButton();
-        jPanel3 = new javax.swing.JPanel();
+        pnlReceipt = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         lblLogo = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
+        lblClaimId = new javax.swing.JLabel();
         lblReleasedby = new javax.swing.JLabel();
         lblColor = new javax.swing.JLabel();
         lblBrand = new javax.swing.JLabel();
@@ -125,6 +138,7 @@ lblDateTime.setText(
         lblDateTime = new javax.swing.JLabel();
         lblItem2 = new javax.swing.JLabel();
         lblClaimantName = new javax.swing.JLabel();
+        btnSaveImage = new Swing.RoundedButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -157,10 +171,10 @@ lblDateTime.setText(
             }
         });
         btnsave3.addActionListener(this::btnsave3ActionPerformed);
-        getContentPane().add(btnsave3, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 740, -1, -1));
+        getContentPane().add(btnsave3, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 790, -1, -1));
 
-        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        pnlReceipt.setBackground(new java.awt.Color(255, 255, 255));
+        pnlReceipt.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel4.setBackground(new java.awt.Color(102, 0, 0));
 
@@ -169,6 +183,10 @@ lblDateTime.setText(
         jLabel1.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(220, 186, 44));
         jLabel1.setText("CLAIM RECEIPT");
+
+        lblClaimId.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblClaimId.setForeground(new java.awt.Color(220, 186, 44));
+        lblClaimId.setText("CLM-");
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -179,45 +197,50 @@ lblDateTime.setText(
                 .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(74, 74, 74)
                 .addComponent(jLabel1)
-                .addContainerGap(141, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblClaimId, javax.swing.GroupLayout.DEFAULT_SIZE, 117, Short.MAX_VALUE)
+                .addGap(12, 12, 12))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel1)
-                    .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblLogo, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel1))
                 .addContainerGap(14, Short.MAX_VALUE))
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addComponent(lblClaimId, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
-        jPanel3.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 570, 70));
+        pnlReceipt.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 570, 70));
 
         lblReleasedby.setBackground(new java.awt.Color(255, 255, 255));
         lblReleasedby.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         lblReleasedby.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         lblReleasedby.setOpaque(true);
-        jPanel3.add(lblReleasedby, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 450, 510, 30));
+        pnlReceipt.add(lblReleasedby, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 450, 510, 30));
 
         lblColor.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         lblColor.setForeground(new java.awt.Color(102, 0, 0));
         lblColor.setText("Storage Location (Cabinet, Shelf, Box)");
-        jPanel3.add(lblColor, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 260, -1, -1));
+        pnlReceipt.add(lblColor, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 260, -1, -1));
 
         lblBrand.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         lblBrand.setForeground(new java.awt.Color(102, 0, 0));
         lblBrand.setText("Date and Time Claimed");
-        jPanel3.add(lblBrand, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 340, -1, -1));
+        pnlReceipt.add(lblBrand, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 340, -1, -1));
 
         lblUnique.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         lblUnique.setForeground(new java.awt.Color(102, 0, 0));
         lblUnique.setText("Released By");
-        jPanel3.add(lblUnique, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 420, -1, -1));
+        pnlReceipt.add(lblUnique, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 420, -1, -1));
 
         lblUnique1.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         lblUnique1.setForeground(new java.awt.Color(102, 0, 0));
         lblUnique1.setText("Signature/Acknowledgement");
-        jPanel3.add(lblUnique1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 500, -1, -1));
+        pnlReceipt.add(lblUnique1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 500, -1, -1));
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
         jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
@@ -233,43 +256,58 @@ lblDateTime.setText(
             .addGap(0, 58, Short.MAX_VALUE)
         );
 
-        jPanel3.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 530, 510, 60));
+        pnlReceipt.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 530, 510, 60));
 
         lblItem1.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         lblItem1.setForeground(new java.awt.Color(102, 0, 0));
         lblItem1.setText("Item Name");
-        jPanel3.add(lblItem1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 180, -1, -1));
+        pnlReceipt.add(lblItem1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 180, -1, -1));
 
         lblItemName.setBackground(new java.awt.Color(255, 255, 255));
         lblItemName.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         lblItemName.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         lblItemName.setOpaque(true);
-        jPanel3.add(lblItemName, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 210, 510, 30));
+        pnlReceipt.add(lblItemName, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 210, 510, 30));
 
         lblItemNumber.setBackground(new java.awt.Color(255, 255, 255));
         lblItemNumber.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         lblItemNumber.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         lblItemNumber.setOpaque(true);
-        jPanel3.add(lblItemNumber, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 290, 510, 30));
+        pnlReceipt.add(lblItemNumber, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 290, 510, 30));
 
         lblDateTime.setBackground(new java.awt.Color(255, 255, 255));
         lblDateTime.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         lblDateTime.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         lblDateTime.setOpaque(true);
-        jPanel3.add(lblDateTime, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 370, 510, 30));
+        pnlReceipt.add(lblDateTime, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 370, 510, 30));
 
         lblItem2.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         lblItem2.setForeground(new java.awt.Color(102, 0, 0));
         lblItem2.setText("Claimant Name");
-        jPanel3.add(lblItem2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 100, -1, -1));
+        pnlReceipt.add(lblItem2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 100, -1, -1));
 
         lblClaimantName.setBackground(new java.awt.Color(255, 255, 255));
         lblClaimantName.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         lblClaimantName.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         lblClaimantName.setOpaque(true);
-        jPanel3.add(lblClaimantName, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 130, 510, 30));
+        pnlReceipt.add(lblClaimantName, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 130, 510, 30));
 
-        getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 90, 570, 630));
+        getContentPane().add(pnlReceipt, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 90, 570, 630));
+
+        btnSaveImage.setBackground(new java.awt.Color(102, 0, 0));
+        btnSaveImage.setForeground(new java.awt.Color(220, 186, 44));
+        btnSaveImage.setText("Save Image");
+        btnSaveImage.setFont(new java.awt.Font("Segoe UI Black", 1, 30)); // NOI18N
+        btnSaveImage.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btnSaveImageMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btnSaveImageMouseExited(evt);
+            }
+        });
+        btnSaveImage.addActionListener(this::btnSaveImageActionPerformed);
+        getContentPane().add(btnSaveImage, new org.netbeans.lib.awtextra.AbsoluteConstraints(685, 730, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -305,6 +343,83 @@ private final int HOVER_OFFSET = 5;
 // TODO add your handling code here:
     }//GEN-LAST:event_btnsave3MouseExited
 
+    private void btnSaveImageMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnSaveImageMouseEntered
+        btnSaveImage.setBackground(new Color(158,0,0));
+        btnSaveImage.setLocation(
+        btnSaveImage.getX(),
+        btnSaveImage.getY() - HOVER_OFFSET
+);
+// TODO add your handling code here:
+    }//GEN-LAST:event_btnSaveImageMouseEntered
+
+    private void btnSaveImageMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnSaveImageMouseExited
+        btnSaveImage.setBackground(new Color(102,0,0));
+        btnSaveImage.setLocation(
+        btnSaveImage.getX(),
+        btnSaveImage.getY() + HOVER_OFFSET
+);// TODO add your handling code here:
+    }//GEN-LAST:event_btnSaveImageMouseExited
+
+    private void btnSaveImageActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveImageActionPerformed
+        try {
+
+    JFileChooser chooser =
+            new JFileChooser();
+
+    String receiptName =
+        String.format(
+                "ClaimReceipt_CLM-%05d.png",
+                claim.getClaimId());
+
+chooser.setSelectedFile(
+        new File(
+                receiptName));
+
+    int result =
+            chooser.showSaveDialog(
+                    this);
+
+    if(result ==
+            JFileChooser.APPROVE_OPTION) {
+
+        File file =
+                chooser.getSelectedFile();
+
+        BufferedImage image =
+                new BufferedImage(
+                        pnlReceipt.getWidth(),
+                        pnlReceipt.getHeight(),
+                        BufferedImage.TYPE_INT_RGB);
+
+        Graphics2D g2 =
+                image.createGraphics();
+
+        pnlReceipt.paint(g2);
+
+        g2.dispose();
+
+        ImageIO.write(
+                image,
+                "png",
+                file);
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Receipt saved successfully.");
+    }
+
+} catch(Exception e) {
+
+    e.printStackTrace();
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Failed to save receipt.");
+}
+
+// TODO add your handling code here:
+    }//GEN-LAST:event_btnSaveImageActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -331,13 +446,14 @@ private final int HOVER_OFFSET = 5;
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private Swing.RoundedButton btnSaveImage;
     private Swing.RoundedButton btnsave3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JLabel lblBrand;
+    private javax.swing.JLabel lblClaimId;
     private javax.swing.JLabel lblClaimantName;
     private javax.swing.JLabel lblColor;
     private javax.swing.JLabel lblDateTime;
@@ -349,5 +465,6 @@ private final int HOVER_OFFSET = 5;
     private javax.swing.JLabel lblReleasedby;
     private javax.swing.JLabel lblUnique;
     private javax.swing.JLabel lblUnique1;
+    private javax.swing.JPanel pnlReceipt;
     // End of variables declaration//GEN-END:variables
 }
