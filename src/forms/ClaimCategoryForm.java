@@ -480,8 +480,21 @@ dispose();
     }//GEN-LAST:event_btnClaimedMouseExited
 
     private void btnClaimedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClaimedActionPerformed
-        JPasswordField pf = new JPasswordField();
+        if ("Admin".equalsIgnoreCase(
+        currentUser.getRole())) {
 
+    ClaimedItemsForm form =
+            new ClaimedItemsForm(currentUser);
+
+    form.setVisible(true);
+
+    dispose();
+
+    return;
+}
+        
+        JPasswordField pf = new JPasswordField();
+        
 int option = JOptionPane.showConfirmDialog(
         this,
         pf,

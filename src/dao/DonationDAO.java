@@ -19,44 +19,48 @@ import java.sql.ResultSet;
 
 public class DonationDAO {
 
-    public boolean addDonation(
-            Donation donation) {
+    public boolean addDonation(Donation donation) {
 
-        String sql =
+    String sql =
             "INSERT INTO donations (" +
-            "item_id," +
-            "donation_date," +
-            "remarks" +
-            ") VALUES (?,?,?)";
+            "item_id, " +
+            "donation_date, " +
+            "remarks, " +
+            "authorized_by" +
+            ") VALUES (?,?,?,?)";
 
-        try {
+    try {
 
-            Connection con =
-                    DBConnection.connect();
+        Connection con =
+                DBConnection.connect();
 
-            PreparedStatement pst =
-                    con.prepareStatement(sql);
+        PreparedStatement pst =
+                con.prepareStatement(sql);
 
-            pst.setInt(
-                    1,
-                    donation.getItemId());
+        pst.setInt(
+                1,
+                donation.getItemId());
 
-            pst.setString(
-                    2,
-                    donation.getDonationDate());
+        pst.setString(
+                2,
+                donation.getDonationDate());
 
-            pst.setString(
-                    3,
-                    donation.getRemarks());
+        pst.setString(
+                3,
+                donation.getRemarks());
 
-            return pst.executeUpdate() > 0;
+        pst.setInt(
+                4,
+                donation.getAuthorizedBy());
 
-        } catch(Exception e) {
+        return pst.executeUpdate() > 0;
 
-            e.printStackTrace();
-            return false;
-        }
+    } catch(Exception e) {
+
+        e.printStackTrace();
+        return false;
     }
+}
     
     public Donation getDonationByItemId(
         int itemId) {
@@ -94,6 +98,9 @@ public class DonationDAO {
 
             donation.setRemarks(
                     rs.getString("remarks"));
+            
+            donation.setAuthorizedBy(
+                    rs.getInt("authorized_by"));
 
             return donation;
         }
@@ -132,6 +139,45 @@ public class DonationDAO {
     }
 }
     
+    public String getAuthorizedByName(int donationId) {
+
+    String sql =
+            "SELECT u.full_name " +
+            "FROM donations d " +
+            "LEFT JOIN users u " +
+            "ON d.authorized_by = u.user_id " +
+            "WHERE d.donation_id = ?";
+
+    try {
+
+        Connection con =
+                DBConnection.connect();
+
+        PreparedStatement pst =
+                con.prepareStatement(sql);
+
+        pst.setInt(1, donationId);
+
+        ResultSet rs =
+                pst.executeQuery();
+
+        if(rs.next()) {
+
+            String name =
+                    rs.getString("full_name");
+
+            return name != null
+                    ? name
+                    : "Not recorded";
+        }
+
+    } catch(Exception e) {
+
+        e.printStackTrace();
+    }
+
+    return "Not recorded";
+}
     
 }
     

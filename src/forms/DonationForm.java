@@ -20,6 +20,7 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
 
+
 import models.Item;
 import models.User;
 import models.Donation;
@@ -60,19 +61,43 @@ public class DonationForm extends javax.swing.JFrame {
         setlogo();
         setback();
         loadDonationDetails();
+        javax.swing.SwingUtilities.invokeLater(() -> {
+    adjustDonationLayout();
+    });
+        
+        boolean isDonated =
+        item.getStatus().equals("Donated");
+
+        lblAuthorizedBy.setVisible(isDonated);
+        lblAuthorized.setVisible(isDonated);
+        
+        lblBrand.setVisible(isDonated);
+        lblDonationDate.setVisible(isDonated);
+        
+        btnDonate.setVisible(!isDonated);
+        btnNotDonated.setVisible(isDonated);
+        
+        txtRemarks.setEditable(!isDonated);
+        
+        
+        
         
         btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
         btnDonate.setCursor(new Cursor(Cursor.HAND_CURSOR));
         btnNotDonated.setCursor(new Cursor(Cursor.HAND_CURSOR));
         
-        if(item.getStatus().equals("Donated")) {
+        addComponentListener(
+        new java.awt.event.ComponentAdapter() {
 
-        txtRemarks.setEditable(false);
+    @Override
+    public void componentResized(
+            java.awt.event.ComponentEvent evt) {
 
-        btnDonate.setVisible(false);
-}else{
-            btnNotDonated.setVisible(false);
+        adjustDonationLayout();
         }
+    });
+        
+        
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -160,9 +185,18 @@ lblDonationDate.setText(
                     item.getItemId());
 
     if(donation != null) {
+        
+        
 
         txtRemarks.setText(
             donation.getRemarks());
+        
+        String authorizedName =
+        dao.getAuthorizedByName(
+                donation.getDonationId());
+
+        lblAuthorizedBy.setText(
+            authorizedName);
 
     LocalDate donatedDate =
             LocalDate.parse(
@@ -174,6 +208,71 @@ lblDonationDate.setText(
                             "MMM dd, yyyy")));
     }
 }
+}
+    
+    private void adjustDonationLayout() {
+
+    if(item == null) {
+        return;
+    }
+
+    boolean isDonated =
+            "Donated".equals(item.getStatus());
+
+    int panelWidth = 570;
+    int panelHeight = isDonated ? 690 : 530;
+    int panelY = isDonated ? 90 : 110;
+
+    int contentWidth =
+            getContentPane().getWidth();
+
+    int panelX =
+            (contentWidth - panelWidth) / 2;
+
+    org.netbeans.lib.awtextra.AbsoluteLayout layout =
+            (org.netbeans.lib.awtextra.AbsoluteLayout)
+            getContentPane().getLayout();
+
+    // Resize and position panel
+    layout.addLayoutComponent(
+            jPanel3,
+            new org.netbeans.lib.awtextra.AbsoluteConstraints(
+                    panelX,
+                    panelY,
+                    panelWidth,
+                    panelHeight
+            ));
+
+    // Button dimensions
+    int buttonHeight = 48;
+    int donateWidth = 170;
+    int notDonatedWidth = 260;
+
+
+    // Button position
+    int buttonY =
+            panelY + panelHeight + 20;
+
+    layout.addLayoutComponent(
+            btnDonate,
+            new org.netbeans.lib.awtextra.AbsoluteConstraints(
+                    (contentWidth - donateWidth) / 2,
+                    buttonY,
+                    donateWidth,
+                    buttonHeight
+            ));
+
+    layout.addLayoutComponent(
+            btnNotDonated,
+            new org.netbeans.lib.awtextra.AbsoluteConstraints(
+                    (contentWidth - notDonatedWidth) / 2,
+                    buttonY,
+                    notDonatedWidth,
+                    buttonHeight
+            ));
+
+    getContentPane().revalidate();
+    getContentPane().repaint();
 }
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -195,6 +294,8 @@ lblDonationDate.setText(
         lblItem2 = new javax.swing.JLabel();
         lblItemName = new javax.swing.JLabel();
         txtRemarks = new javax.swing.JTextField();
+        lblAuthorized = new javax.swing.JLabel();
+        lblAuthorizedBy = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         btnBack = new javax.swing.JButton();
         lblCategory = new javax.swing.JLabel();
@@ -243,73 +344,85 @@ lblDonationDate.setText(
         lblDaysUnclaimed.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         lblDaysUnclaimed.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         lblDaysUnclaimed.setOpaque(true);
-        jPanel3.add(lblDaysUnclaimed, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 450, 510, 30));
+        jPanel3.add(lblDaysUnclaimed, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 350, 510, 30));
 
         lblColor.setBackground(new java.awt.Color(60, 109, 113));
         lblColor.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         lblColor.setForeground(new java.awt.Color(102, 0, 0));
         lblColor.setText("Date Found");
-        jPanel3.add(lblColor, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 260, -1, -1));
+        jPanel3.add(lblColor, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 240, -1, -1));
 
         lblBrand.setBackground(new java.awt.Color(60, 109, 113));
         lblBrand.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         lblBrand.setForeground(new java.awt.Color(102, 0, 0));
         lblBrand.setText("Donation Date");
-        jPanel3.add(lblBrand, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 340, -1, -1));
+        jPanel3.add(lblBrand, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 480, -1, 30));
 
         lblUnique.setBackground(new java.awt.Color(60, 109, 113));
         lblUnique.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         lblUnique.setForeground(new java.awt.Color(102, 0, 0));
         lblUnique.setText("Days Unclaimed");
-        jPanel3.add(lblUnique, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 420, -1, -1));
+        jPanel3.add(lblUnique, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 320, -1, -1));
 
         lblUnique1.setBackground(new java.awt.Color(60, 109, 113));
         lblUnique1.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         lblUnique1.setForeground(new java.awt.Color(102, 0, 0));
         lblUnique1.setText("Remarks");
-        jPanel3.add(lblUnique1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 500, -1, -1));
+        jPanel3.add(lblUnique1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 400, -1, -1));
 
         lblItem1.setBackground(new java.awt.Color(60, 109, 113));
         lblItem1.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         lblItem1.setForeground(new java.awt.Color(102, 0, 0));
         lblItem1.setText("Storage Location (Cabinet, Shelf, Box)");
-        jPanel3.add(lblItem1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 180, -1, -1));
+        jPanel3.add(lblItem1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 160, -1, -1));
 
         lblStorageLocation.setBackground(new java.awt.Color(255, 255, 255));
         lblStorageLocation.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         lblStorageLocation.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         lblStorageLocation.setOpaque(true);
-        jPanel3.add(lblStorageLocation, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 210, 510, 30));
+        jPanel3.add(lblStorageLocation, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 190, 510, 30));
 
         lblDateFound.setBackground(new java.awt.Color(255, 255, 255));
         lblDateFound.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         lblDateFound.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         lblDateFound.setOpaque(true);
-        jPanel3.add(lblDateFound, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 290, 510, 30));
+        jPanel3.add(lblDateFound, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 270, 510, 30));
 
         lblDonationDate.setBackground(new java.awt.Color(255, 255, 255));
         lblDonationDate.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         lblDonationDate.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         lblDonationDate.setOpaque(true);
-        jPanel3.add(lblDonationDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 370, 510, 30));
+        jPanel3.add(lblDonationDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 510, 510, 30));
 
         lblItem2.setBackground(new java.awt.Color(60, 109, 113));
         lblItem2.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
         lblItem2.setForeground(new java.awt.Color(102, 0, 0));
         lblItem2.setText("Item Name");
-        jPanel3.add(lblItem2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 100, -1, -1));
+        jPanel3.add(lblItem2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 80, -1, -1));
 
         lblItemName.setBackground(new java.awt.Color(255, 255, 255));
         lblItemName.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         lblItemName.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         lblItemName.setOpaque(true);
-        jPanel3.add(lblItemName, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 130, 510, 30));
+        jPanel3.add(lblItemName, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 110, 510, 30));
 
         txtRemarks.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         txtRemarks.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        jPanel3.add(txtRemarks, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 540, 510, -1));
+        jPanel3.add(txtRemarks, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 430, 510, 30));
 
-        getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 90, 570, 630));
+        lblAuthorized.setBackground(new java.awt.Color(60, 109, 113));
+        lblAuthorized.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        lblAuthorized.setForeground(new java.awt.Color(102, 0, 0));
+        lblAuthorized.setText("Authorized by");
+        jPanel3.add(lblAuthorized, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 560, -1, -1));
+
+        lblAuthorizedBy.setBackground(new java.awt.Color(255, 255, 255));
+        lblAuthorizedBy.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
+        lblAuthorizedBy.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lblAuthorizedBy.setOpaque(true);
+        jPanel3.add(lblAuthorizedBy, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 590, 510, 30));
+
+        getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 90, 570, 660));
 
         jPanel1.setBackground(new java.awt.Color(102, 0, 0));
 
@@ -365,7 +478,7 @@ lblDonationDate.setText(
             }
         });
         btnDonate.addActionListener(this::btnDonateActionPerformed);
-        getContentPane().add(btnDonate, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 740, 150, -1));
+        getContentPane().add(btnDonate, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 780, 170, -1));
 
         btnNotDonated.setBackground(new java.awt.Color(102, 0, 0));
         btnNotDonated.setBorder(null);
@@ -381,7 +494,7 @@ lblDonationDate.setText(
             }
         });
         btnNotDonated.addActionListener(this::btnNotDonatedActionPerformed);
-        getContentPane().add(btnNotDonated, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 740, 260, -1));
+        getContentPane().add(btnNotDonated, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 780, 260, -1));
 
         lblBackground.setBackground(new java.awt.Color(255, 255, 255));
         getContentPane().add(lblBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 1540, 820));
@@ -415,6 +528,9 @@ donation.setDonationDate(
 
 donation.setRemarks(
         txtRemarks.getText().trim());
+
+donation.setAuthorizedBy(
+        currentUser.getUserId());
 
 DonationDAO dao =
         new DonationDAO();
@@ -582,6 +698,8 @@ private final int HOVER_OFFSET = 5;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
+    private javax.swing.JLabel lblAuthorized;
+    private javax.swing.JLabel lblAuthorizedBy;
     private javax.swing.JLabel lblBackground;
     private javax.swing.JLabel lblBrand;
     private javax.swing.JLabel lblCategory;

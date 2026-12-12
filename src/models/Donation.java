@@ -16,6 +16,7 @@ public class Donation {
     private int itemId;
     private String donationDate;
     private String remarks;
+    private int authorizedBy;
 
     public Donation() {
     }
@@ -51,4 +52,12 @@ public class Donation {
     public void setRemarks(String remarks) {
         this.remarks = remarks;
     }
+    
+    public int getAuthorizedBy() {
+    return authorizedBy;
+}
+
+    public void setAuthorizedBy(int authorizedBy) {
+    this.authorizedBy = authorizedBy;
+}
 }

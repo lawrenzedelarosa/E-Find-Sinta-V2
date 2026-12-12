@@ -459,7 +459,19 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnClaimActionPerformed
 
     private void btnUnclaimedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUnclaimedActionPerformed
-            
+        
+        if ("Admin".equalsIgnoreCase(
+        currentUser.getRole())) {
+
+    UnclaimedCategoryForm category =
+        new UnclaimedCategoryForm(currentUser);
+
+        category.setVisible(true);
+
+        dispose();
+
+    return;
+}
         
         JPasswordField pf = new JPasswordField();
 
