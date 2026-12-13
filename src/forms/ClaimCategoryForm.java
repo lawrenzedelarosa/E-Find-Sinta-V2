@@ -15,6 +15,7 @@ import java.awt.Image;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
+import javax.swing.SwingUtilities;
 import models.User;
 public class ClaimCategoryForm extends javax.swing.JFrame {
     private User currentUser;
@@ -495,10 +496,12 @@ dispose();
         
         JPasswordField pf = new JPasswordField();
         
+      
+        
 int option = JOptionPane.showConfirmDialog(
         this,
         pf,
-        "PIN Requied.",
+        "PIN Required.",
         JOptionPane.OK_CANCEL_OPTION,
         JOptionPane.PLAIN_MESSAGE
 );
@@ -512,7 +515,8 @@ if (option == JOptionPane.OK_OPTION) {
     String correctPin =
         settingsDAO.getSetting("claim_records_pin");
 
-    if (enteredPin.equals(correctPin)) {
+    if (correctPin != null
+            && enteredPin.equals(correctPin)) {
 
         ClaimedItemsForm claimed =
         new ClaimedItemsForm(

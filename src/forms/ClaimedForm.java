@@ -99,6 +99,43 @@ JSpinner.DateEditor editor =
 
 spnTime.setEditor(editor);
 loadClaimDetails();
+
+if ("Guard".equalsIgnoreCase(
+        currentUser.getRole())) {
+
+        btnSave.setVisible(false);
+        btnDelete.setVisible(false);
+        btnProof.setVisible(false);
+        btnChooseID.setVisible(false);
+        
+        txtClaimantName.setEditable(false);
+        txtDescription.setEditable(false);
+        txtWhereLost.setEditable(false);
+        
+        javax.swing.JTextField dateField =
+        (javax.swing.JTextField)
+        jdcDate.getDateEditor().getUiComponent();
+
+        dateField.setEditable(false);
+        dateField.setBackground(Color.WHITE);
+        dateField.setForeground(Color.BLACK);
+
+jdcDate.getCalendarButton().setVisible(false);
+
+        
+        spnTime.getEditor();
+
+        editor.getTextField().setEditable(false);
+        editor.getTextField().setBackground(Color.WHITE);
+        editor.getTextField().setForeground(Color.BLACK);
+        for(java.awt.Component component :
+        spnTime.getComponents()) {
+
+    if(component instanceof javax.swing.JButton) {
+        component.setEnabled(false);
+    }
+}     
+}
     }
     /**
      * This method is called from within the constructor to initialize the form.

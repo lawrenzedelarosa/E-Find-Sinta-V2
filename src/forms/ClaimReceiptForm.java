@@ -160,7 +160,7 @@ lblDateTime.setText(
 
         btnsave3.setBackground(new java.awt.Color(102, 0, 0));
         btnsave3.setForeground(new java.awt.Color(220, 186, 44));
-        btnsave3.setText("CONFIRM");
+        btnsave3.setText("Confirm");
         btnsave3.setFont(new java.awt.Font("Segoe UI Black", 1, 30)); // NOI18N
         btnsave3.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
@@ -171,7 +171,7 @@ lblDateTime.setText(
             }
         });
         btnsave3.addActionListener(this::btnsave3ActionPerformed);
-        getContentPane().add(btnsave3, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 790, -1, -1));
+        getContentPane().add(btnsave3, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 790, -1, -1));
 
         pnlReceipt.setBackground(new java.awt.Color(255, 255, 255));
         pnlReceipt.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());

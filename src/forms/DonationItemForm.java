@@ -281,25 +281,23 @@ lblDays.setFont(
     private void searchItems() {
 
     String keyword =
-            txtSearch.getText().trim();
+        txtSearch.getText().trim();
 
-    if(keyword.isEmpty()) {
-
-        
-
-        loadItems();
-
-        return;
-    }
+    if (keyword.equalsIgnoreCase("Search item name...")) {
+    keyword = "";
+}
 
     
 
-    ItemDAO dao =
-            new ItemDAO();
+    
 
-    ArrayList<Item> items =
-            dao.searchDonationItems(
-        txtSearch.getText().trim());
+    String status =
+        cmbStatus.getSelectedItem().toString();
+
+        ItemDAO dao = new ItemDAO();
+
+        ArrayList<Item> items =
+        dao.searchDonationItems(keyword, status);
 
     pnlItems.removeAll();
 
@@ -371,6 +369,7 @@ btnBack.setIcon(
         lblCategory = new javax.swing.JLabel();
         lessRoundedButton1 = new Swing.LessRoundedButton();
         txtSearch = new javax.swing.JTextField();
+        cmbStatus = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -479,6 +478,12 @@ btnBack.setIcon(
         });
         getContentPane().add(txtSearch, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 130, 310, -1));
 
+        cmbStatus.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
+        cmbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Statuses", "Found", "Donated" }));
+        cmbStatus.setBorder(null);
+        cmbStatus.addActionListener(this::cmbStatusActionPerformed);
+        getContentPane().add(cmbStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 130, 150, -1));
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -513,6 +518,11 @@ btnBack.setIcon(
         dispose();  // TODO add your handling code here:
     }//GEN-LAST:event_btnBackActionPerformed
 
+    private void cmbStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbStatusActionPerformed
+        searchItems();
+// TODO add your handling code here:
+    }//GEN-LAST:event_cmbStatusActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -540,6 +550,7 @@ btnBack.setIcon(
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBack;
+    private javax.swing.JComboBox<String> cmbStatus;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;

@@ -374,7 +374,7 @@ lblLogo.setIcon(
 
         btnsave.setBackground(new java.awt.Color(102, 0, 0));
         btnsave.setForeground(new java.awt.Color(220, 186, 44));
-        btnsave.setText("CONFIRM");
+        btnsave.setText("Confirm");
         btnsave.setFont(new java.awt.Font("Segoe UI Black", 1, 30)); // NOI18N
         btnsave.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
@@ -385,7 +385,7 @@ lblLogo.setIcon(
             }
         });
         btnsave.addActionListener(this::btnsaveActionPerformed);
-        getContentPane().add(btnsave, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 640, -1, -1));
+        getContentPane().add(btnsave, new org.netbeans.lib.awtextra.AbsoluteConstraints(715, 640, -1, -1));
 
         btnSaveImage.setBackground(new java.awt.Color(102, 0, 0));
         btnSaveImage.setForeground(new java.awt.Color(220, 186, 44));

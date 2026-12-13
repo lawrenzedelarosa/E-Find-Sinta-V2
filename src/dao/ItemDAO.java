@@ -685,68 +685,52 @@ return -1;
 }
     
     public ArrayList<Item> searchDonationItems(
-        String keyword){
+        String keyword,
+        String status) {
 
-    ArrayList<Item> items =
-            new ArrayList<>();
+    ArrayList<Item> items = new ArrayList<>();
 
-            String sql =
+    String sql =
             "SELECT * FROM items " +
-            "WHERE status = 'Found' " +
+            "WHERE item_name LIKE ? " +
             "AND DATEDIFF(CURDATE(), date_found) >= 105 " +
-            "AND item_name LIKE ?";
-            
-    
+            "AND status IN ('Found', 'Donated') ";
+
+    if (!status.equals("All Statuses")) {
+        sql += "AND status = ? ";
+    }
 
     try {
-        
-        Connection con =
-                DBConnection.connect();
+
+        Connection con = DBConnection.connect();
 
         PreparedStatement pst =
                 con.prepareStatement(sql);
 
-        
+        pst.setString(1, "%" + keyword + "%");
 
-        pst.setString(
-        1,
-        "%" + keyword + "%");
+        if (!status.equals("All Statuses")) {
+            pst.setString(2, status);
+        }
 
-        ResultSet rs =
-                pst.executeQuery();
+        ResultSet rs = pst.executeQuery();
 
-        while(rs.next()) {
+        while (rs.next()) {
 
-            Item item =
-                    new Item();
+            Item item = new Item();
 
-            item.setItemId(
-                    rs.getInt("item_id"));
-
-            item.setCategory(
-                    rs.getString("category"));
-
-            item.setItemName(
-                    rs.getString("item_name"));
-
-            item.setDescription(
-                    rs.getString("description"));
-
-            item.setDateFound(
-                    rs.getString("date_found"));
-
-            item.setStatus(
-                    rs.getString("status"));
-            
-            item.setImageData(
-            rs.getBytes(
-                "image_data"));
+            item.setItemId(rs.getInt("item_id"));
+            item.setCategory(rs.getString("category"));
+            item.setItemName(rs.getString("item_name"));
+            item.setDescription(rs.getString("description"));
+            item.setDateFound(rs.getString("date_found"));
+            item.setStatus(rs.getString("status"));
+            item.setImageData(rs.getBytes("image_data"));
 
             items.add(item);
         }
 
-    } catch(Exception e) {
-
+    } catch (Exception e) {
         e.printStackTrace();
     }
 

@@ -10,6 +10,8 @@ import java.awt.Image;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
+import javax.swing.SwingUtilities;
+
 
 import models.User;
 import dao.ItemDAO;
@@ -459,7 +461,6 @@ private final int HOVER_OFFSET = 5;
     }//GEN-LAST:event_btnClaimActionPerformed
 
     private void btnUnclaimedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUnclaimedActionPerformed
-        
         if ("Admin".equalsIgnoreCase(
         currentUser.getRole())) {
 
@@ -471,34 +472,41 @@ private final int HOVER_OFFSET = 5;
         dispose();
 
     return;
-}
+}        
+        
         
         JPasswordField pf = new JPasswordField();
+
+
 
 int option = JOptionPane.showConfirmDialog(
         this,
         pf,
-        "PIN Requied.",
+        "PIN Required",
         JOptionPane.OK_CANCEL_OPTION,
         JOptionPane.PLAIN_MESSAGE
 );
 
+
+
 if (option == JOptionPane.OK_OPTION) {
 
-    String enteredPin = new String(pf.getPassword());
+    String enteredPin =
+            new String(pf.getPassword());
 
-    SettingsDAO settingsDAO = new SettingsDAO();
+    SettingsDAO settingsDAO =
+            new SettingsDAO();
 
     String correctPin =
-        settingsDAO.getSetting("unclaimed_pin");
+            settingsDAO.getSetting("unclaimed_pin");
 
-    if (enteredPin.equals(correctPin)) {
+    if (correctPin != null
+            && enteredPin.equals(correctPin)) {
 
         UnclaimedCategoryForm category =
-        new UnclaimedCategoryForm(currentUser);
+                new UnclaimedCategoryForm(currentUser);
 
         category.setVisible(true);
-
         dispose();
 
     } else {
@@ -509,7 +517,6 @@ if (option == JOptionPane.OK_OPTION) {
                 "Access Denied",
                 JOptionPane.ERROR_MESSAGE
         );
-
     }
 }
 

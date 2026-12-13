@@ -95,6 +95,65 @@ JSpinner.DateEditor editor =
 spnTime.setEditor(editor);
 applyCategoryRules();
 loadItemDetails(); 
+
+        if ("Guard".equalsIgnoreCase(
+        currentUser.getRole())) {
+
+        btnSave.setVisible(false);
+        btnDelete.setVisible(false);
+        btnChooseImage.setVisible(false);
+        
+        txtItem.setEditable(false);
+        txtColor.setEditable(false);
+        txtBrand.setEditable(false);
+        txtAmount.setEditable(false);
+        txtUniqueIdentifier.setEditable(false);
+        
+        javax.swing.JTextField dateField =
+        (javax.swing.JTextField)
+        jdcDate.getDateEditor().getUiComponent();
+
+        dateField.setEditable(false);
+        dateField.setBackground(Color.WHITE);
+        dateField.setForeground(Color.BLACK);
+
+jdcDate.getCalendarButton().setVisible(false);
+
+        
+        spnTime.getEditor();
+
+        editor.getTextField().setEditable(false);
+        editor.getTextField().setBackground(Color.WHITE);
+        editor.getTextField().setForeground(Color.BLACK);
+        for(java.awt.Component component :
+        spnTime.getComponents()) {
+
+    if(component instanceof javax.swing.JButton) {
+        component.setEnabled(false);
+    }
+}
+
+        txtLocation.setEditable(false);
+        txtDescription.setEditable(false);
+        
+        cmbCategory.setEnabled(true);
+        cmbCategory.setForeground(Color.BLACK);
+        cmbCategory.setBackground(Color.WHITE);
+
+        cmbCategory.setFocusable(false);
+
+        cmbCategory.addActionListener(e -> {
+                cmbCategory.setSelectedItem(item.getCategory());
+        });
+        
+        txtSurrenderedBy.setEditable(false);
+        
+        txtStudentId.setEditable(false);
+        txtStorageLocation.setEditable(false);
+        
+        
+        
+}
     }
     /**
      * This method is called from within the constructor to initialize the form.
