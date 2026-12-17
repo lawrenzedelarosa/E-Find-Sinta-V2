@@ -21,6 +21,9 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import javax.swing.JOptionPane;
 
+import models.ActivityLog;
+import dao.ActivityLogDAO;
+
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 
@@ -815,6 +818,53 @@ int itemId =
 item.setItemId(itemId);
 
 if(itemId != -1){
+    
+    
+        ActivityLog log = new ActivityLog();
+
+        log.setUserId(
+                currentUser.getUserId());
+
+        log.setEmployeeName(
+                currentUser.getFullName());
+
+        log.setUserRole(
+                currentUser.getRole());
+
+        log.setAction("CREATE");
+
+        log.setModule("Items");
+
+        log.setRecordId(itemId);
+
+        log.setRecordName(
+                item.getItemName());
+
+        log.setOldValues(null);
+
+        log.setNewValues(
+                "Item Name: " + item.getItemName() +
+                "\nCategory: " + item.getCategory() +
+                "\nStatus: " + item.getStatus() +
+                "\nStorage Location: " + item.getStorageLocation());
+
+        log.setDescription(
+                "Added a new found item: " +
+                item.getItemName());
+
+        ActivityLogDAO logDAO =
+                new ActivityLogDAO();
+
+        boolean logged =
+                logDAO.addActivityLog(log);
+
+        if (!logged) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Item was saved, but the activity log could not be recorded.",
+                    "Activity Log Warning",
+                    JOptionPane.WARNING_MESSAGE);
+        }
 
     System.out.println(
         "Generated Item ID: "

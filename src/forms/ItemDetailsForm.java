@@ -20,6 +20,9 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+import models.ActivityLog;
+import dao.ActivityLogDAO;
+import java.util.Objects;
 
 /**
  *
@@ -102,6 +105,8 @@ loadItemDetails();
         btnSave.setVisible(false);
         btnDelete.setVisible(false);
         btnChooseImage.setVisible(false);
+        lblChangeImage.setVisible(false);
+        lblImageName.setVisible(false);
         
         txtItem.setEditable(false);
         txtColor.setEditable(false);
@@ -336,6 +341,27 @@ btnBack.setIcon(
     e.printStackTrace();
 }
 }
+    
+    private void appendChange(
+        StringBuilder oldValues,
+        StringBuilder newValues,
+        String field,
+        String oldValue,
+        String newValue) {
+
+    if (!Objects.equals(oldValue, newValue)) {
+
+        oldValues.append(field)
+                .append(": ")
+                .append(oldValue)
+                .append("\n");
+
+        newValues.append(field)
+                .append(": ")
+                .append(newValue)
+                .append("\n");
+    }
+}
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -376,7 +402,7 @@ btnBack.setIcon(
         cmbCategory = new javax.swing.JComboBox<>();
         jScrollPane2 = new javax.swing.JScrollPane();
         txtDescription = new javax.swing.JTextArea();
-        jLabel13 = new javax.swing.JLabel();
+        lblChangeImage = new javax.swing.JLabel();
         btnChooseImage = new javax.swing.JButton();
         lblImageName = new javax.swing.JLabel();
 
@@ -669,10 +695,10 @@ btnBack.setIcon(
 
         getContentPane().add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 100, 490, 650));
 
-        jLabel13.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
-        jLabel13.setForeground(new java.awt.Color(102, 0, 0));
-        jLabel13.setText("Change Image");
-        getContentPane().add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 500, -1, -1));
+        lblChangeImage.setFont(new java.awt.Font("Segoe UI Black", 1, 24)); // NOI18N
+        lblChangeImage.setForeground(new java.awt.Color(102, 0, 0));
+        lblChangeImage.setText("Change Image");
+        getContentPane().add(lblChangeImage, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 500, -1, -1));
 
         btnChooseImage.setText("Choose Image");
         btnChooseImage.addActionListener(this::btnChooseImageActionPerformed);
@@ -699,23 +725,81 @@ btnBack.setIcon(
     }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
-        int confirm =
-        JOptionPane.showConfirmDialog(
-                this,
-                "Are you sure you want to delete this item?",
-                "Confirm Delete",
-                JOptionPane.YES_NO_OPTION);
-        
-        if(confirm == JOptionPane.YES_OPTION) {
+     
+    int confirm =
+            JOptionPane.showConfirmDialog(
+                    this,
+                    "Are you sure you want to delete this item?",
+                    "Confirm Delete",
+                    JOptionPane.YES_NO_OPTION);
 
-    ItemDAO dao =
-            new ItemDAO();
+    if (confirm != JOptionPane.YES_OPTION) {
+        return;
+    }
+
+    
+    int deletedItemId = item.getItemId();
+    String deletedItemName = item.getItemName();
+
+    String oldValues =
+            "Item ID: " + item.getItemId() +
+            "\nItem Name: " + item.getItemName() +
+            "\nCategory: " + item.getCategory() +
+            "\nDescription: " + item.getDescription() +
+            "\nStatus: " + item.getStatus() +
+            "\nStorage Location: " + item.getStorageLocation() +
+            "\nDate Found: " + item.getDateFound();
+
+    
+    ItemDAO itemDAO = new ItemDAO();
 
     boolean success =
-            dao.deleteItem(
-                    item.getItemId());
+            itemDAO.deleteItem(deletedItemId);
 
-    if(success){
+    if (success) {
+
+        
+        ActivityLog log = new ActivityLog();
+
+        log.setUserId(
+                currentUser.getUserId());
+
+        log.setEmployeeName(
+                currentUser.getFullName());
+
+        log.setUserRole(
+                currentUser.getRole());
+
+        log.setAction("DELETE");
+
+        log.setModule("Items");
+
+        log.setRecordId(deletedItemId);
+
+        log.setRecordName(deletedItemName);
+
+        log.setOldValues(oldValues);
+
+        log.setNewValues(null);
+
+        log.setDescription(
+                "Deleted item: " + deletedItemName +
+                " (Item ID: " + deletedItemId + ")");
+
+        ActivityLogDAO logDAO =
+                new ActivityLogDAO();
+
+        boolean logged =
+                logDAO.addActivityLog(log);
+
+        if (!logged) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Item deleted, but the activity log could not be saved.",
+                    "Activity Log Warning",
+                    JOptionPane.WARNING_MESSAGE);
+        }
 
         JOptionPane.showMessageDialog(
                 this,
@@ -736,7 +820,8 @@ btnBack.setIcon(
                 this,
                 "Failed to delete item.");
     }
-}
+
+ 
         // TODO add your handling code here:
     }//GEN-LAST:event_btnDeleteActionPerformed
 
@@ -946,6 +1031,118 @@ SimpleDateFormat tf =
 updatedItem.setTimeFound(
         tf.format(time));
 
+        StringBuilder oldValues =
+        new StringBuilder();
+
+StringBuilder newValues =
+        new StringBuilder();
+
+appendChange(
+        oldValues,
+        newValues,
+        "Item Name",
+        item.getItemName(),
+        updatedItem.getItemName());
+
+appendChange(
+        oldValues,
+        newValues,
+        "Category",
+        item.getCategory(),
+        updatedItem.getCategory());
+
+appendChange(
+        oldValues,
+        newValues,
+        "Description",
+        item.getDescription(),
+        updatedItem.getDescription());
+
+appendChange(
+        oldValues,
+        newValues,
+        "Color",
+        item.getColor(),
+        updatedItem.getColor());
+
+appendChange(
+        oldValues,
+        newValues,
+        "Brand/Model",
+        item.getBrandModel(),
+        updatedItem.getBrandModel());
+
+appendChange(
+        oldValues,
+        newValues,
+        "Unique Identifier",
+        item.getUniqueIdentifier(),
+        updatedItem.getUniqueIdentifier());
+
+appendChange(
+        oldValues,
+        newValues,
+        "Storage Location",
+        item.getStorageLocation(),
+        updatedItem.getStorageLocation());
+
+appendChange(
+        oldValues,
+        newValues,
+        "Location Found",
+        item.getLocationFound(),
+        updatedItem.getLocationFound());
+
+appendChange(
+        oldValues,
+        newValues,
+        "Surrendered By",
+        item.getSurrenderedBy(),
+        updatedItem.getSurrenderedBy());
+
+appendChange(
+        oldValues,
+        newValues,
+        "Student ID",
+        item.getSurrenderedStudentId(),
+        updatedItem.getSurrenderedStudentId());
+
+appendChange(
+        oldValues,
+        newValues,
+        "Date Found",
+        item.getDateFound(),
+        updatedItem.getDateFound());
+
+appendChange(
+        oldValues,
+        newValues,
+        "Time Found",
+        item.getTimeFound(),
+        updatedItem.getTimeFound());
+
+if (Double.compare(
+        item.getAmount(),
+        updatedItem.getAmount()) != 0) {
+
+    appendChange(
+            oldValues,
+            newValues,
+            "Amount",
+            String.valueOf(item.getAmount()),
+            String.valueOf(updatedItem.getAmount()));
+}
+
+if (imageData != null) {
+
+    appendChange(
+            oldValues,
+            newValues,
+            "Item Image",
+            "Previous image",
+            "Replaced image");
+}
+
 ItemDAO dao =
         new ItemDAO();
 
@@ -954,6 +1151,56 @@ boolean success =
                 updatedItem);
 
 if(success){
+    
+    if (oldValues.length() > 0) {
+
+    ActivityLog log =
+            new ActivityLog();
+
+    log.setUserId(
+            currentUser.getUserId());
+
+    log.setEmployeeName(
+            currentUser.getFullName());
+
+    log.setUserRole(
+            currentUser.getRole());
+
+    log.setAction("UPDATE");
+
+    log.setModule("Items");
+
+    log.setRecordId(
+            item.getItemId());
+
+    log.setRecordName(
+            updatedItem.getItemName());
+
+    log.setOldValues(
+            oldValues.toString());
+
+    log.setNewValues(
+            newValues.toString());
+
+    log.setDescription(
+            "Updated item details: " +
+            updatedItem.getItemName());
+
+    ActivityLogDAO logDAO =
+            new ActivityLogDAO();
+
+    boolean logged =
+            logDAO.addActivityLog(log);
+
+    if (!logged) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Item updated, but the activity log could not be saved.",
+                "Activity Log Warning",
+                JOptionPane.WARNING_MESSAGE);
+    }
+}
 
     UnclaimedItemForm form =
         new UnclaimedItemForm(
@@ -1118,7 +1365,6 @@ private final int HOVER_OFFSET = 5;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel7;
@@ -1133,6 +1379,7 @@ private final int HOVER_OFFSET = 5;
     private javax.swing.JLabel lblAmount;
     private javax.swing.JLabel lblBrand;
     private javax.swing.JLabel lblCategory;
+    private javax.swing.JLabel lblChangeImage;
     private javax.swing.JLabel lblColor;
     private javax.swing.JLabel lblImage;
     private javax.swing.JLabel lblImageName;

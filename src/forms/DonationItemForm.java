@@ -366,7 +366,6 @@ btnBack.setIcon(
         jScrollPane1 = new javax.swing.JScrollPane();
         pnlItems = new javax.swing.JPanel();
         lblCategory1 = new javax.swing.JLabel();
-        lblCategory = new javax.swing.JLabel();
         lessRoundedButton1 = new Swing.LessRoundedButton();
         txtSearch = new javax.swing.JTextField();
         cmbStatus = new javax.swing.JComboBox<>();
@@ -444,22 +443,15 @@ btnBack.setIcon(
         lblCategory1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
         lblCategory1.setForeground(new java.awt.Color(220, 186, 44));
         lblCategory1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblCategory1.setText("UNCLAIMED ITEMS");
+        lblCategory1.setText("DONATION ITEMS");
         lblCategory1.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        getContentPane().add(lblCategory1, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 90, 390, 40));
-
-        lblCategory.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        lblCategory.setForeground(new java.awt.Color(220, 186, 44));
-        lblCategory.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblCategory.setText("Back");
-        lblCategory.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
-        getContentPane().add(lblCategory, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 130, 390, 30));
+        getContentPane().add(lblCategory1, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 110, 390, 40));
 
         lessRoundedButton1.setBackground(new java.awt.Color(102, 0, 0));
         lessRoundedButton1.setForeground(new java.awt.Color(220, 186, 44));
         lessRoundedButton1.setFont(new java.awt.Font("Segoe UI Black", 1, 36)); // NOI18N
         lessRoundedButton1.addActionListener(this::lessRoundedButton1ActionPerformed);
-        getContentPane().add(lessRoundedButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 80, 390, 90));
+        getContentPane().add(lessRoundedButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 100, 390, 60));
 
         txtSearch.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
         txtSearch.setText("Search item name...");
@@ -554,7 +546,6 @@ btnBack.setIcon(
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JLabel lblCategory;
     private javax.swing.JLabel lblCategory1;
     private javax.swing.JLabel lblCategory2;
     private javax.swing.JLabel lblTotalDonated;

@@ -22,6 +22,8 @@ import java.util.Date;
 import dao.ItemDAO;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+import models.ActivityLog;
+import dao.ActivityLogDAO;
 
 /**
  *
@@ -581,6 +583,61 @@ btnBack.setIcon(
         dao.addClaim(claim);
 
     if(claimId > 0){
+        
+        
+ActivityLog log = new ActivityLog();
+
+log.setUserId(
+        currentUser.getUserId());
+
+log.setEmployeeName(
+        currentUser.getFullName());
+
+log.setUserRole(
+        currentUser.getRole());
+
+log.setAction("CREATE");
+
+log.setModule("Claims");
+
+log.setRecordId(claimId);
+
+log.setRecordName(
+        item.getItemName());
+
+log.setOldValues(null);
+
+log.setNewValues(
+        "Claim ID: " + claimId +
+        "\nItem ID: " + item.getItemId() +
+        "\nItem Name: " + item.getItemName() +
+        "\nClaimant: " + claim.getClaimantName() +
+        "\nDescription: " + claim.getItemDescription() +
+        "\nDate Lost: " + claim.getDateLost() +
+        "\nTime Lost: " + claim.getTimeLost() +
+        "\nLocation Lost: " + claim.getLocationLost() +
+        "\nClaim Status: " + claim.getClaimStatus());
+
+log.setDescription(
+        "Created claim CLM-" +
+        String.format("%05d", claimId) +
+        " for item #" + item.getItemId() +
+        " (" + item.getItemName() + ")");
+
+ActivityLogDAO logDAO =
+        new ActivityLogDAO();
+
+boolean logged =
+        logDAO.addActivityLog(log);
+
+if (!logged) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Claim saved, but its activity log could not be recorded.",
+            "Activity Log Warning",
+            JOptionPane.WARNING_MESSAGE);
+}
         
         claim.setClaimId(
             claimId);

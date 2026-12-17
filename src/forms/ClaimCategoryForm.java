@@ -17,6 +17,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import javax.swing.SwingUtilities;
 import models.User;
+
 public class ClaimCategoryForm extends javax.swing.JFrame {
     private User currentUser;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(ClaimCategoryForm.class.getName());
@@ -26,7 +27,7 @@ public class ClaimCategoryForm extends javax.swing.JFrame {
      */
     public ClaimCategoryForm() {
         initComponents();
-    getContentPane().setBackground(new java.awt.Color(237, 237, 237));
+        getContentPane().setBackground(new java.awt.Color(237, 237, 237));
         setExtendedState(java.awt.Frame.MAXIMIZED_BOTH);
         
         setback();

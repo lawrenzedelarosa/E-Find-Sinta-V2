@@ -18,6 +18,8 @@ import java.time.format.DateTimeFormatter;
 import javax.swing.*;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import models.ActivityLog;
+import dao.ActivityLogDAO;
 
 
 
@@ -61,6 +63,8 @@ public class DonationForm extends javax.swing.JFrame {
         setlogo();
         setback();
         loadDonationDetails();
+        
+        
         javax.swing.SwingUtilities.invokeLater(() -> {
     adjustDonationLayout();
     });
@@ -78,6 +82,14 @@ public class DonationForm extends javax.swing.JFrame {
         btnNotDonated.setVisible(isDonated);
         
         txtRemarks.setEditable(!isDonated);
+        
+        if ("Guard".equalsIgnoreCase(
+        currentUser.getRole())) {
+            btnDonate.setVisible(false);
+            btnNotDonated.setVisible(false);
+            txtRemarks.setEditable(false);
+            
+        }
         
         
         
@@ -552,6 +564,60 @@ JOptionPane.showMessageDialog(
         this,
         "Item donated successfully.");
 
+        // Record DONATE activity
+ActivityLog log = new ActivityLog();
+
+log.setUserId(
+        currentUser.getUserId());
+
+log.setEmployeeName(
+        currentUser.getFullName());
+
+log.setUserRole(
+        currentUser.getRole());
+
+log.setAction("DONATE");
+
+log.setModule("Donations");
+
+log.setRecordId(
+        item.getItemId());
+
+log.setRecordName(
+        item.getItemName());
+
+log.setOldValues(
+        "Item ID: " + item.getItemId() +
+        "\nItem Status: Found" +
+        "\nDonation Record: None");
+
+log.setNewValues(
+        "Item ID: " + item.getItemId() +
+        "\nItem Status: Donated" +
+        "\nDonation Date: " + donation.getDonationDate() +
+        "\nRemarks: " + donation.getRemarks() +
+        "\nAuthorized By: " + currentUser.getFullName());
+
+log.setDescription(
+        "Donated item #" +
+        item.getItemId() +
+        " (" + item.getItemName() + ")");
+
+ActivityLogDAO logDAO =
+        new ActivityLogDAO();
+
+boolean logged =
+        logDAO.addActivityLog(log);
+
+if (!logged) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Donation completed, but its activity log could not be saved.",
+            "Activity Log Warning",
+            JOptionPane.WARNING_MESSAGE);
+}
+
 DonationItemForm donations =
         new DonationItemForm(
                 currentUser);
@@ -629,6 +695,61 @@ private final int HOVER_OFFSET = 5;
                     "Found");
             
             item.setStatus("Found");
+            
+            // Record donation reversal
+ActivityLog log = new ActivityLog();
+
+log.setUserId(
+        currentUser.getUserId());
+
+log.setEmployeeName(
+        currentUser.getFullName());
+
+log.setUserRole(
+        currentUser.getRole());
+
+log.setAction("REVERSE DONATION");
+
+log.setModule("Donations");
+
+log.setRecordId(
+        item.getItemId());
+
+log.setRecordName(
+        item.getItemName());
+
+log.setOldValues(
+        "Item ID: " + item.getItemId() +
+        "\nDonation ID: " + donation.getDonationId() +
+        "\nItem Status: Donated" +
+        "\nDonation Date: " + donation.getDonationDate() +
+        "\nRemarks: " + donation.getRemarks() +
+        "\nAuthorized By User ID: " + donation.getAuthorizedBy());
+
+log.setNewValues(
+        "Item ID: " + item.getItemId() +
+        "\nItem Status: Found" +
+        "\nDonation Record: Deleted");
+
+log.setDescription(
+        "Reversed donation for item #" +
+        item.getItemId() +
+        " (" + item.getItemName() + ")");
+
+ActivityLogDAO logDAO =
+        new ActivityLogDAO();
+
+boolean logged =
+        logDAO.addActivityLog(log);
+
+if (!logged) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Donation reversed, but its activity log could not be saved.",
+            "Activity Log Warning",
+            JOptionPane.WARNING_MESSAGE);
+}
 
             JOptionPane.showMessageDialog(
                     this,

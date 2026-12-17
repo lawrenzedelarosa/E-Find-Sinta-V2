@@ -15,6 +15,8 @@ import java.awt.Graphics2D;
 import javax.imageio.ImageIO;
 import javax.swing.JFileChooser;
 import java.io.File;
+import models.ActivityLog;
+import dao.ActivityLogDAO;
 
 import models.User;
 import models.Item;
@@ -170,6 +172,49 @@ lblLogo.setIcon(
 
     point.setPointId(
             pointId);
+    
+    ActivityLog log = new ActivityLog();
+
+log.setUserId(currentUser.getUserId());
+log.setEmployeeName(currentUser.getFullName());
+log.setUserRole(currentUser.getRole());
+
+log.setAction("CREATE");
+log.setModule("Sinta Points");
+
+log.setRecordId(pointId);
+log.setRecordName(item.getItemName());
+
+log.setOldValues(null);
+
+log.setNewValues(
+        "Sinta Points ID: " + pointId +
+        "\nItem ID: " + item.getItemId() +
+        "\nStudent Name: " + point.getStudentName() +
+        "\nStudent ID: " + point.getStudentId() +
+        "\nPoints Awarded: " + point.getPointsAwarded() +
+        "\nReward Category: " + point.getRedemptionCategory() +
+        "\nDate Awarded: " + point.getDateAwarded());
+
+log.setDescription(
+        "Awarded " + point.getPointsAwarded() +
+        " Sinta Points for item #" +
+        item.getItemId() +
+        " (" + item.getItemName() + ")");
+
+ActivityLogDAO logDAO = new ActivityLogDAO();
+
+boolean logged =
+        logDAO.addActivityLog(log);
+
+if (!logged) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Sinta Points saved, but the activity log could not be recorded.",
+            "Activity Log Warning",
+            JOptionPane.WARNING_MESSAGE);
+}
     
     lblSintaId.setText(
         String.format(

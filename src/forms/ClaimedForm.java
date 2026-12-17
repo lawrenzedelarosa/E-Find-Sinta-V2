@@ -13,6 +13,9 @@ import java.io.File;
 import javax.swing.JOptionPane;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import models.ActivityLog;
+import dao.ActivityLogDAO;
+import java.util.Objects;
 
 import models.Item;
 import models.User;
@@ -249,6 +252,27 @@ btnBack.setIcon(
             "Image loaded from database");
 }
     }
+    
+    private void appendChange(
+        StringBuilder oldValues,
+        StringBuilder newValues,
+        String field,
+        String oldValue,
+        String newValue) {
+
+    if (!Objects.equals(oldValue, newValue)) {
+
+        oldValues.append(field)
+                .append(": ")
+                .append(oldValue)
+                .append("\n");
+
+        newValues.append(field)
+                .append(": ")
+                .append(newValue)
+                .append("\n");
+    }
+}
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -710,6 +734,67 @@ btnBack.setIcon(
 
     updatedClaim.setTimeLost(
             tf.format(time));
+    
+    StringBuilder oldValues =
+        new StringBuilder();
+
+StringBuilder newValues =
+        new StringBuilder();
+
+appendChange(
+        oldValues,
+        newValues,
+        "Claimant Name",
+        claim.getClaimantName(),
+        updatedClaim.getClaimantName());
+
+appendChange(
+        oldValues,
+        newValues,
+        "Item Description",
+        claim.getItemDescription(),
+        updatedClaim.getItemDescription());
+
+appendChange(
+        oldValues,
+        newValues,
+        "Date Lost",
+        claim.getDateLost(),
+        updatedClaim.getDateLost());
+
+appendChange(
+        oldValues,
+        newValues,
+        "Time Lost",
+        claim.getTimeLost(),
+        updatedClaim.getTimeLost());
+
+appendChange(
+        oldValues,
+        newValues,
+        "Location Lost",
+        claim.getLocationLost(),
+        updatedClaim.getLocationLost());
+
+if (studentIdData != null) {
+
+    appendChange(
+            oldValues,
+            newValues,
+            "Student ID Image",
+            "Previous image",
+            "Replaced image");
+}
+
+if (proofData != null) {
+
+    appendChange(
+            oldValues,
+            newValues,
+            "Proof of Ownership",
+            "Previous image",
+            "Replaced image");
+}
 
     ClaimDAO dao =
             new ClaimDAO();
@@ -719,6 +804,61 @@ btnBack.setIcon(
                     updatedClaim);
 
     if(success){
+        
+        if (oldValues.length() > 0) {
+
+    ActivityLog log =
+            new ActivityLog();
+
+    log.setUserId(
+            currentUser.getUserId());
+
+    log.setEmployeeName(
+            currentUser.getFullName());
+
+    log.setUserRole(
+            currentUser.getRole());
+
+    log.setAction("UPDATE");
+
+    log.setModule("Claims");
+
+    log.setRecordId(
+            claim.getClaimId());
+
+    log.setRecordName(
+            item.getItemName());
+
+    log.setOldValues(
+            oldValues.toString());
+
+    log.setNewValues(
+            newValues.toString());
+
+    log.setDescription(
+            "Updated claim CLM-" +
+            String.format(
+                    "%05d",
+                    claim.getClaimId()) +
+            " for item #" +
+            item.getItemId() +
+            " (" + item.getItemName() + ")");
+
+    ActivityLogDAO logDAO =
+            new ActivityLogDAO();
+
+    boolean logged =
+            logDAO.addActivityLog(log);
+
+    if (!logged) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Claim updated, but its activity log could not be recorded.",
+                "Activity Log Warning",
+                JOptionPane.WARNING_MESSAGE);
+    }
+}
 
         JOptionPane.showMessageDialog(
                 this,
@@ -762,6 +902,64 @@ dispose();
                         claim.getClaimId());
 
         if(success) {
+            
+            
+            ActivityLog log = new ActivityLog();
+
+log.setUserId(
+        currentUser.getUserId());
+
+log.setEmployeeName(
+        currentUser.getFullName());
+
+log.setUserRole(
+        currentUser.getRole());
+
+log.setAction("DELETE");
+
+log.setModule("Claims");
+
+log.setRecordId(
+        claim.getClaimId());
+
+log.setRecordName(
+        item.getItemName());
+
+log.setOldValues(
+        "Claim ID: " + claim.getClaimId() +
+        "\nItem ID: " + item.getItemId() +
+        "\nClaimant: " + claim.getClaimantName() +
+        "\nDescription: " + claim.getItemDescription() +
+        "\nDate Lost: " + claim.getDateLost() +
+        "\nTime Lost: " + claim.getTimeLost() +
+        "\nLocation Lost: " + claim.getLocationLost() +
+        "\nClaim Status: " + claim.getClaimStatus() +
+        "\nItem Status: Claimed");
+
+log.setNewValues(
+        "Claim Record: Deleted" +
+        "\nItem Status: Found");
+
+log.setDescription(
+        "Deleted claim CLM-" +
+        String.format("%05d", claim.getClaimId()) +
+        " for item #" + item.getItemId() +
+        " (" + item.getItemName() + ")");
+
+ActivityLogDAO logDAO =
+        new ActivityLogDAO();
+
+boolean logged =
+        logDAO.addActivityLog(log);
+
+if (!logged) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "Claim deleted, but its activity log could not be saved.",
+            "Activity Log Warning",
+            JOptionPane.WARNING_MESSAGE);
+}
 
             ItemDAO itemDAO =
                     new ItemDAO();

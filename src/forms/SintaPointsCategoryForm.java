@@ -100,7 +100,6 @@ lblSchool.setIcon(
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        shadowLabel2 = new Swing.ShadowLabel();
         jPanel2 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
@@ -121,6 +120,7 @@ lblSchool.setIcon(
         lblSchool2 = new javax.swing.JLabel();
         lblSchool = new javax.swing.JLabel();
         btnSchool = new Swing.LessRoundedButton();
+        jLabel5 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -140,53 +140,45 @@ lblSchool.setIcon(
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1540, 70));
 
-        shadowLabel2.setForeground(new java.awt.Color(102, 0, 0));
-        shadowLabel2.setText("SINTA POINTS");
-        shadowLabel2.setFont(new java.awt.Font("Segoe UI", 1, 72)); // NOI18N
-        getContentPane().add(shadowLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 180, 500, 90));
-
         jPanel2.setOpaque(false);
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel2.setText("A big appreciation to our students who showed kindness, honesty, and responsibility by");
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel2.setText("A  big  appreciation  to  our  students  who  showed  kindness,  honesty,  and  responsibility  by  surrendering  lost items.   ");
+        jLabel2.setVerticalTextPosition(javax.swing.SwingConstants.TOP);
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel3.setText("surrendering lost items. As a token of appreciation, they receive SINTA Points that can be");
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        jLabel3.setText("As   a  token   of   appreciation,  they   receive   SINTA  Points  that  can  be  redeemed   for   exciting   rewards   such  as         ");
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel4.setText("redeemed for exciting rewards such as school supplies, printing services, food, and drinks");
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        jLabel4.setText("school     suplies,      printing     services,      food,     and      drinks     depending      on      their      accumulated      points. ");
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel1.setText("depending on their accumulated points.");
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel2)
-                    .addComponent(jLabel3)
-                    .addComponent(jLabel4)
-                    .addComponent(jLabel1))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+            .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel3)
+                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel4)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel1)
-                .addGap(105, 105, 105))
+                .addGap(298, 298, 298))
         );
 
-        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 290, 780, 130));
+        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 270, 1130, 150));
 
         pnlFood.setBackground(new java.awt.Color(60, 109, 113));
         pnlFood.setOpaque(false);
@@ -239,11 +231,11 @@ lblSchool.setIcon(
                 .addContainerGap(45, Short.MAX_VALUE))
         );
 
-        getContentPane().add(pnlFood, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 490, 330, 140));
+        getContentPane().add(pnlFood, new org.netbeans.lib.awtextra.AbsoluteConstraints(1010, 450, 330, 140));
 
         btnFood.setBackground(new java.awt.Color(220, 186, 44));
         btnFood.addActionListener(this::btnFoodActionPerformed);
-        getContentPane().add(btnFood, new org.netbeans.lib.awtextra.AbsoluteConstraints(1000, 490, 330, 140));
+        getContentPane().add(btnFood, new org.netbeans.lib.awtextra.AbsoluteConstraints(1010, 450, 330, 140));
 
         pnlPrint.setBackground(new java.awt.Color(60, 109, 113));
         pnlPrint.setOpaque(false);
@@ -296,11 +288,11 @@ lblSchool.setIcon(
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        getContentPane().add(pnlPrint, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 490, 330, 140));
+        getContentPane().add(pnlPrint, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 450, 330, 140));
 
         btnPrint.setBackground(new java.awt.Color(220, 186, 44));
         btnPrint.addActionListener(this::btnPrintActionPerformed);
-        getContentPane().add(btnPrint, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 490, 330, 140));
+        getContentPane().add(btnPrint, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 450, 330, 140));
 
         pnlSchool.setBackground(new java.awt.Color(60, 109, 113));
         pnlSchool.setOpaque(false);
@@ -343,21 +335,26 @@ lblSchool.setIcon(
             pnlSchoolLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlSchoolLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(lblSchool, javax.swing.GroupLayout.PREFERRED_SIZE, 128, Short.MAX_VALUE)
+                .addComponent(lblSchool, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
                 .addContainerGap())
             .addGroup(pnlSchoolLayout.createSequentialGroup()
                 .addGap(36, 36, 36)
                 .addComponent(lblSchool1, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(lblSchool2)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(40, Short.MAX_VALUE))
         );
 
-        getContentPane().add(pnlSchool, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 490, 330, 140));
+        getContentPane().add(pnlSchool, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 450, 330, 140));
 
         btnSchool.setBackground(new java.awt.Color(220, 186, 44));
         btnSchool.addActionListener(this::btnSchoolActionPerformed);
-        getContentPane().add(btnSchool, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 490, 330, 140));
+        getContentPane().add(btnSchool, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 450, 330, 140));
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 85)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(102, 0, 0));
+        jLabel5.setText("SINTA POINTS");
+        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 110, -1, 120));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -575,6 +572,7 @@ dispose();
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JLabel lblFood;
@@ -589,6 +587,5 @@ dispose();
     private javax.swing.JPanel pnlFood;
     private javax.swing.JPanel pnlPrint;
     private javax.swing.JPanel pnlSchool;
-    private Swing.ShadowLabel shadowLabel2;
     // End of variables declaration//GEN-END:variables
 }
